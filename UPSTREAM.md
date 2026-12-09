@@ -5,7 +5,12 @@ fetching files, so when checking upstream for changes, look at these paths
 and ignore the rest (player, radio, podcasts, lyrics, Link, Cast, desktop,
 themes, home feeds).
 
-Check with:
+A weekly GitHub Action (`.github/workflows/upstream-watch.yml`) does this check and
+opens an issue when the watched paths changed. Its path list is
+`.github/upstream-watch-paths.txt`; keep it in step with this file. After
+porting, write the upstream commit you reviewed into `.github/upstream-synced`.
+
+To check by hand:
 
 ```bash
 git fetch upstream

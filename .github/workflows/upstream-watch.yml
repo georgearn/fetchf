@@ -1,0 +1,81 @@
+name: Watch upstream
+
+# Weekly check of mornyeapp/Mornye for changes to the code FetchF cares about:
+# extensions, repos, searching and fetching. The paths are in
+# .github/upstream-watch-paths.txt. When something changed, one issue lists
+# the commits and files. After porting, put the upstream commit you reviewed
+# into .github/upstream-synced to start the next check from there.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare upstream with the watched paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/mornyeapp/Mornye.git
+          git fetch --quiet upstream main
+          head=$(git rev-parse upstream/main)
+          if [ -s .github/upstream-synced ]; then
+            base=$(tr -d '[:space:]' < .github/upstream-synced)
+          else
+            base=$(git merge-base HEAD upstream/main)
+          fi
+          mapfile -t paths < <(grep -v '^[[:space:]]*\(#\|$\)' .github/upstream-watch-paths.txt)
+
+          commits=$(git log --no-merges --format='- `%h` %s (%an, %ad)' --date=short \
+            "$base..upstream/main" -- "${paths[@]}")
+          if [ -z "$commits" ]; then
+            echo "Nothing changed upstream in the watched paths since ${base:0:9}."
+            exit 0
+          fi
+          files=$(git diff --stat=100 "$base" upstream/main -- "${paths[@]}" | tail -n 60)
+          risky=$(git log --no-merges -i -E --grep='break|migrat|rename|remov|protocol|schema|api|deprecat' \
+            --format='- `%h` %s' "$base..upstream/main" -- "${paths[@]}" || true)
+          count=$(printf '%s\n' "$commits" | wc -l)
+
+          {
+            echo "Upstream \`${head:0:9}\` has **$count** commit(s) touching watched paths since \`${base:0:9}\`."
+            echo
+            if [ -n "$risky" ]; then
+              echo "### Likely to need attention"
+              echo "$risky"
+              echo
+            fi
+            echo "### Commits"
+            echo "$commits"
+            echo
+            echo "### Files"
+            echo '```'
+            echo "$files"
+            echo '```'
+            echo
+            echo "Compare: https://github.com/mornyeapp/Mornye/compare/${base:0:12}...${head:0:12}"
+            echo
+            echo "After porting, write \`$head\` into \`.github/upstream-synced\`."
+          } > body.md
+
+          title="Upstream changes to review"
+          number=$(gh issue list --state open --search "\"$title\" in:title" \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+            echo "Updated issue #$number"
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi
