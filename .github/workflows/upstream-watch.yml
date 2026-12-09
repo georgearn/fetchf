@@ -49,8 +49,7 @@ jobs:
           fi
           files=$(git diff --stat=100 "$base" upstream/main -- "${paths[@]}" \
             ':(exclude)lib/utils/audio_conversion_utils.dart' | tail -n 60)
-          risky=$(printf '%s
-' "$commits" | grep -iE 'break|migrat|rename|remov|protocol|schema|api|deprecat' || true)
+          risky=$(printf '%s\n' "$commits" | grep -iE 'break|migrat|rename|remov|protocol|schema|api|deprecat' || true)
           count=$(printf '%s\n' "$commits" | wc -l)
 
           {
