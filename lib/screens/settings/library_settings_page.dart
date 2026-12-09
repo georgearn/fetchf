@@ -38,7 +38,6 @@ import 'package:mornye/widgets/expressive_button.dart';
 import 'package:mornye/widgets/app_sliver_header.dart';
 import 'package:mornye/widgets/ios_library_folder_sheet.dart';
 import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/queue_swipe.dart';
 
 part 'library_settings_page_widgets.dart';
 
@@ -548,39 +547,6 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
                   lastScannedAt: libraryState.lastScannedAt,
                 );
               },
-            ),
-          ),
-
-          SliverToBoxAdapter(
-            child: SettingsGroup(
-              connected: true,
-              children: [
-                SettingsSwitchItem(
-                  icon: Icons.account_circle_outlined,
-                  title: context.l10n.libraryArtistPictures,
-                  subtitle: context.l10n.libraryArtistPicturesDescription,
-                  value: settings.libraryArtistPictures,
-                  onChanged: (value) => ref
-                      .read(settingsProvider.notifier)
-                      .setLibraryArtistPictures(value),
-                ),
-                if (queueSwipeOffered && settings.usesBuiltInPlayer)
-                  SettingsSwitchItem(
-                    icon: Icons.queue_music,
-                    title: context.l10n.swipeToQueue,
-                    subtitle: context.l10n.swipeToQueueSubtitle,
-                    value: settings.swipeToQueue,
-                    onChanged: (value) => ref
-                        .read(settingsProvider.notifier)
-                        .setSwipeToQueue(value),
-                  ),
-                _LibrarySongTapChoice(
-                  mode: settings.librarySongTap,
-                  onChanged: (mode) => ref
-                      .read(settingsProvider.notifier)
-                      .setLibrarySongTap(mode),
-                ),
-              ],
             ),
           ),
 
