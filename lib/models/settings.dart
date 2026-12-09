@@ -556,16 +556,8 @@ class AppSettings {
   /// the download and Local Library folders.
   final bool removeEmptyFolders;
   final bool listeningStatisticsEnabled;
-  final bool autoConvertDownloads;
   // Re-download a Hi-Res request at LOSSLESS when the file measures as fake.
   final bool redownloadFakeHiRes;
-  final String autoConvertFormat; // 'mp3', 'aac'/'alac' (M4A), 'opus', 'flac'
-  final String autoConvertBitrate; // '128k', '160k', '192k', '256k', or '320k'
-  final int autoConvertMaxBitDepth; // 0 retains the source bit depth.
-  final int autoConvertMaxSampleRate; // 0 retains the source sample rate.
-  final bool autoConvertSmartDither;
-  // Smart Dither uses high-pass TPDF instead of plain TPDF.
-  final bool autoConvertSmartDitherHighPass;
   final bool
   useAllFilesAccess; // Android 13+ only: enable MANAGE_EXTERNAL_STORAGE
   final bool autoExportFailedDownloads;
@@ -835,14 +827,7 @@ class AppSettings {
     this.folderCoverMaxDimension = 0,
     this.removeEmptyFolders = true,
     this.listeningStatisticsEnabled = true,
-    this.autoConvertDownloads = false,
     this.redownloadFakeHiRes = false,
-    this.autoConvertFormat = 'mp3',
-    this.autoConvertBitrate = '320k',
-    this.autoConvertMaxBitDepth = 16,
-    this.autoConvertMaxSampleRate = 48000,
-    this.autoConvertSmartDither = true,
-    this.autoConvertSmartDitherHighPass = false,
     this.useAllFilesAccess = false,
     this.autoExportFailedDownloads = false,
     this.downloadNetworkMode = 'any',
@@ -1079,14 +1064,7 @@ class AppSettings {
     int? folderCoverMaxDimension,
     bool? removeEmptyFolders,
     bool? listeningStatisticsEnabled,
-    bool? autoConvertDownloads,
     bool? redownloadFakeHiRes,
-    String? autoConvertFormat,
-    String? autoConvertBitrate,
-    int? autoConvertMaxBitDepth,
-    int? autoConvertMaxSampleRate,
-    bool? autoConvertSmartDither,
-    bool? autoConvertSmartDitherHighPass,
     bool? useAllFilesAccess,
     bool? autoExportFailedDownloads,
     String? downloadNetworkMode,
@@ -1325,18 +1303,7 @@ class AppSettings {
       removeEmptyFolders: removeEmptyFolders ?? this.removeEmptyFolders,
       listeningStatisticsEnabled:
           listeningStatisticsEnabled ?? this.listeningStatisticsEnabled,
-      autoConvertDownloads: autoConvertDownloads ?? this.autoConvertDownloads,
       redownloadFakeHiRes: redownloadFakeHiRes ?? this.redownloadFakeHiRes,
-      autoConvertFormat: autoConvertFormat ?? this.autoConvertFormat,
-      autoConvertBitrate: autoConvertBitrate ?? this.autoConvertBitrate,
-      autoConvertMaxBitDepth:
-          autoConvertMaxBitDepth ?? this.autoConvertMaxBitDepth,
-      autoConvertMaxSampleRate:
-          autoConvertMaxSampleRate ?? this.autoConvertMaxSampleRate,
-      autoConvertSmartDither:
-          autoConvertSmartDither ?? this.autoConvertSmartDither,
-      autoConvertSmartDitherHighPass:
-          autoConvertSmartDitherHighPass ?? this.autoConvertSmartDitherHighPass,
       useAllFilesAccess: useAllFilesAccess ?? this.useAllFilesAccess,
       autoExportFailedDownloads:
           autoExportFailedDownloads ?? this.autoExportFailedDownloads,

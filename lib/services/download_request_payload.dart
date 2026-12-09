@@ -25,13 +25,6 @@ class DownloadRequestPayload {
   final bool embedLyrics;
   final bool embedReplayGain;
   final bool postProcessingEnabled;
-  final bool autoConvertDownloads;
-  final String autoConvertFormat;
-  final String autoConvertBitrate;
-  final int autoConvertMaxBitDepth;
-  final int autoConvertMaxSampleRate;
-  final bool autoConvertSmartDither;
-  final bool autoConvertSmartDitherHighPass;
   final int trackNumber;
   final int playlistPosition;
   final int discNumber;
@@ -93,13 +86,6 @@ class DownloadRequestPayload {
     this.embedLyrics = true,
     this.embedReplayGain = false,
     this.postProcessingEnabled = false,
-    this.autoConvertDownloads = false,
-    this.autoConvertFormat = 'mp3',
-    this.autoConvertBitrate = '320k',
-    this.autoConvertMaxBitDepth = 16,
-    this.autoConvertMaxSampleRate = 48000,
-    this.autoConvertSmartDither = true,
-    this.autoConvertSmartDitherHighPass = false,
     this.trackNumber = 0,
     this.playlistPosition = 0,
     this.discNumber = 0,
@@ -165,13 +151,6 @@ class DownloadRequestPayload {
       'embed_lyrics': embedLyrics,
       'embed_replaygain': embedReplayGain,
       'post_processing_enabled': postProcessingEnabled,
-      'auto_convert_downloads': autoConvertDownloads,
-      'auto_convert_format': autoConvertFormat,
-      'auto_convert_bitrate': autoConvertBitrate,
-      'auto_convert_max_bit_depth': autoConvertMaxBitDepth,
-      'auto_convert_max_sample_rate': autoConvertMaxSampleRate,
-      'auto_convert_smart_dither': autoConvertSmartDither,
-      'auto_convert_smart_dither_high_pass': autoConvertSmartDitherHighPass,
       'track_number': trackNumber,
       'playlist_position': playlistPosition,
       'disc_number': discNumber,
@@ -239,13 +218,6 @@ class DownloadRequestPayload {
       embedLyrics: embedLyrics,
       embedReplayGain: embedReplayGain,
       postProcessingEnabled: postProcessingEnabled,
-      autoConvertDownloads: autoConvertDownloads,
-      autoConvertFormat: autoConvertFormat,
-      autoConvertBitrate: autoConvertBitrate,
-      autoConvertMaxBitDepth: autoConvertMaxBitDepth,
-      autoConvertMaxSampleRate: autoConvertMaxSampleRate,
-      autoConvertSmartDither: autoConvertSmartDither,
-      autoConvertSmartDitherHighPass: autoConvertSmartDitherHighPass,
       trackNumber: trackNumber,
       playlistPosition: playlistPosition,
       discNumber: discNumber,

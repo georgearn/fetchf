@@ -26,23 +26,6 @@ extension _DownloadQueueFinalization on DownloadQueueNotifier {
     repairAc4: (path, source) async {
       await PlatformBridge.ensureAC4Config(path, source);
     },
-    convertAudio:
-        ({
-          required inputPath,
-          required targetFormat,
-          required bitrate,
-          required deleteOriginal,
-          required losslessQuality,
-          required losslessProcessing,
-        }) => FFmpegConversion.convertAudioFormat(
-          inputPath: inputPath,
-          targetFormat: targetFormat,
-          bitrate: bitrate,
-          metadata: const {},
-          deleteOriginal: deleteOriginal,
-          losslessQuality: losslessQuality,
-          losslessProcessing: losslessProcessing,
-        ),
     replaceSafFile: _replaceSafFileVia,
     warn: _log.w,
     info: _log.i,
@@ -209,61 +192,6 @@ extension _DownloadQueueFinalization on DownloadQueueNotifier {
       _log.w('Optional motion artwork was not saved: ${error.runtimeType}');
     }
   }
-
-  Future<DownloadConversionOutcome> _autoConvertDownloadedFile({
-    required String itemId,
-    required String filePath,
-    required String? fileName,
-    required String currentQuality,
-    required AppSettings settings,
-    required Track track,
-    required Map<String, dynamic> result,
-    required String downloadService,
-    required String storageMode,
-    String? downloadTreeUri,
-    String? safRelativeDir,
-  }) => _fileFinalizer.autoConvert(
-    result: DownloadResult.fromMap(result),
-    filePath: filePath,
-    fileName: fileName,
-    quality: currentQuality,
-    enabled: settings.autoConvertDownloads,
-    targetFormat: settings.autoConvertFormat,
-    targetBitrate: settings.autoConvertBitrate,
-    losslessProcessing: LosslessConversionProcessing(
-      dither: settings.autoConvertSmartDither ? 'auto' : 'none',
-      highPass: settings.autoConvertSmartDitherHighPass,
-    ),
-    losslessQuality: LosslessConversionQuality(
-      maxBitDepth: settings.autoConvertMaxBitDepth == 0
-          ? null
-          : settings.autoConvertMaxBitDepth,
-      maxSampleRate: settings.autoConvertMaxSampleRate == 0
-          ? null
-          : settings.autoConvertMaxSampleRate,
-    ),
-    useSaf: storageMode == 'saf',
-    treeUri: downloadTreeUri,
-    relativeDir: safRelativeDir ?? '',
-    onStart: () =>
-        updateItemStatus(itemId, DownloadStatus.finalizing, progress: 0.97),
-    embedMetadata: settings.embedMetadata
-        ? (path, format) async {
-            await _embedMetadataToFile(
-              path,
-              track,
-              format: format,
-              genre: result['genre'] as String?,
-              label: result['label'] as String?,
-              copyright: result['copyright'] as String?,
-              comment: result['comment'] as String?,
-              lyricsLrc: result['lyrics_lrc'] as String?,
-              downloadService: downloadService,
-              writeExternalLrc: storageMode != 'saf',
-            );
-          }
-        : null,
-  );
 
   /// Builds the [DownloadHistoryItem] shared by the native-worker and inline
   /// completion paths. Fields whose source/derivation legitimately differs

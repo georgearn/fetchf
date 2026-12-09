@@ -4,16 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mornye/controllers/clickable_metadata.dart';
 import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
 import 'package:mornye/providers/settings_provider.dart';
 import 'package:mornye/providers/extension_provider.dart';
 import 'package:mornye/screens/settings/download_fallback_extensions_page.dart';
 import 'package:mornye/services/local_network_access.dart';
 import 'package:mornye/theme/mornye_theme.dart' show MornyeSettingsTheme;
-import 'package:mornye/utils/audio_format_utils.dart';
 import 'package:mornye/utils/nav_bar_inset.dart';
 import 'package:mornye/widgets/app_bottom_sheet.dart';
-import 'package:mornye/widgets/dither_type_choice.dart';
 import 'package:mornye/widgets/download_service_picker.dart';
 import 'package:mornye/widgets/settings_form.dart';
 import 'package:mornye/widgets/settings_form_choice.dart';
@@ -119,141 +116,6 @@ class _DownloadSettingsPageState extends ConsumerState<DownloadSettingsPage> {
                       .read(settingsProvider.notifier)
                       .setRedownloadFakeHiRes(value),
                 ),
-                SettingsSwitchItem(
-                  icon: Icons.auto_fix_high_outlined,
-                  title: context.l10n.downloadAutoConvert,
-                  subtitle: context.l10n.downloadAutoConvertAllFormatsSubtitle,
-                  value: settings.autoConvertDownloads,
-                  onChanged: (value) => ref
-                      .read(settingsProvider.notifier)
-                      .setAutoConvertDownloads(value),
-                  showDivider: settings.autoConvertDownloads,
-                ),
-                if (settings.autoConvertDownloads) ...[
-                  SettingsChoiceItem<String>(
-                    icon: Icons.audio_file_outlined,
-                    title: context.l10n.downloadAutoConvertFormat,
-                    description: context.l10n.downloadAutoConvertOutputSubtitle,
-                    subtitle: autoConvertFormatLabel(
-                      settings.autoConvertFormat,
-                    ),
-                    selected: normalizeAutoConvertFormat(
-                      settings.autoConvertFormat,
-                    ),
-                    choices: _autoConvertFormatChoices(context),
-                    bottomSpacing: 8,
-                    onSelected: ref
-                        .read(settingsProvider.notifier)
-                        .setAutoConvertFormat,
-                  ),
-                  if (isLosslessAutoConvertFormat(
-                    settings.autoConvertFormat,
-                  )) ...[
-                    SettingsChoiceItem<int>(
-                      icon: Icons.high_quality_outlined,
-                      title: context.l10n.downloadAutoConvertMaxBitDepth,
-                      description:
-                          context.l10n.downloadAutoConvertFlacLimitsSubtitle,
-                      subtitle: losslessBitDepthLabel(
-                        settings.autoConvertMaxBitDepth == 0
-                            ? null
-                            : settings.autoConvertMaxBitDepth,
-                        originalLabel: context.l10n.trackConvertOriginal,
-                      ),
-                      selected: settings.autoConvertMaxBitDepth,
-                      choices: [
-                        for (final depth in [
-                          0,
-                          ...losslessConversionBitDepthOptions,
-                        ])
-                          AppChoice(
-                            depth,
-                            Icons.high_quality_outlined,
-                            losslessBitDepthLabel(
-                              depth == 0 ? null : depth,
-                              originalLabel: context.l10n.trackConvertOriginal,
-                            ),
-                          ),
-                      ],
-                      onSelected: ref
-                          .read(settingsProvider.notifier)
-                          .setAutoConvertMaxBitDepth,
-                    ),
-                    SettingsChoiceItem<int>(
-                      icon: Icons.graphic_eq,
-                      title: context.l10n.downloadAutoConvertMaxSampleRate,
-                      description:
-                          context.l10n.downloadAutoConvertFlacLimitsSubtitle,
-                      subtitle: losslessSampleRateLabel(
-                        settings.autoConvertMaxSampleRate == 0
-                            ? null
-                            : settings.autoConvertMaxSampleRate,
-                        originalLabel: context.l10n.trackConvertOriginal,
-                      ),
-                      selected: settings.autoConvertMaxSampleRate,
-                      choices: [
-                        for (final rate in [
-                          0,
-                          ...losslessConversionSampleRateOptions,
-                        ])
-                          AppChoice(
-                            rate,
-                            Icons.graphic_eq,
-                            losslessSampleRateLabel(
-                              rate == 0 ? null : rate,
-                              originalLabel: context.l10n.trackConvertOriginal,
-                            ),
-                          ),
-                      ],
-                      onSelected: ref
-                          .read(settingsProvider.notifier)
-                          .setAutoConvertMaxSampleRate,
-                    ),
-                    SettingsSwitchItem(
-                      icon: Icons.auto_fix_high_outlined,
-                      title: context.l10n.downloadAutoConvertSmartDither,
-                      subtitle: context.l10n.trackConvertDitherSmartDescription,
-                      value: settings.autoConvertSmartDither,
-                      onChanged: (value) => ref
-                          .read(settingsProvider.notifier)
-                          .setAutoConvertSmartDither(value),
-                    ),
-                    DitherTypeChoice(
-                      title: context.l10n.trackConvertDitherSmartType,
-                      plainDescription:
-                          context.l10n.trackConvertDitherPlainDescription,
-                      highPassDescription:
-                          context.l10n.trackConvertDitherHighPassDescription,
-                      highPass: settings.autoConvertSmartDitherHighPass,
-                      enabled: settings.autoConvertSmartDither,
-                      onChanged: (value) => ref
-                          .read(settingsProvider.notifier)
-                          .setAutoConvertSmartDitherHighPass(value),
-                    ),
-                  ] else
-                    SettingsChoiceItem<String>(
-                      icon: Icons.speed_outlined,
-                      title: context.l10n.downloadAutoConvertBitrate,
-                      description:
-                          context.l10n.downloadAutoConvertBitrateSubtitle,
-                      selected: normalizeAutoConvertBitrate(
-                        settings.autoConvertBitrate,
-                      ),
-                      choices: [
-                        for (final bitrate in autoConvertBitrates)
-                          AppChoice(
-                            bitrate,
-                            Icons.speed_outlined,
-                            bitrate.replaceAll('k', ' kbps'),
-                          ),
-                      ],
-                      bottomSpacing: 8,
-                      onSelected: ref
-                          .read(settingsProvider.notifier)
-                          .setAutoConvertBitrate,
-                      showDivider: false,
-                    ),
-                ],
               ],
             ),
 
@@ -471,26 +333,6 @@ class _DownloadSettingsPageState extends ConsumerState<DownloadSettingsPage> {
     final name = _regionCountryName(context, effective);
     return name == effective ? effective : '$effective - $name';
   }
-
-  List<AppChoice<String>> _autoConvertFormatChoices(BuildContext context) => [
-    for (final format in autoConvertFormats)
-      AppChoice(
-        format,
-        format == 'opus'
-            ? Icons.graphic_eq
-            : format == 'aac'
-            ? Icons.album_outlined
-            : Icons.audiotrack,
-        autoConvertFormatLabel(format),
-        subtitle: switch (format) {
-          'aac' => context.l10n.downloadAutoConvertM4aSubtitle,
-          'opus' => context.l10n.downloadAutoConvertOpusSubtitle,
-          'flac' => context.l10n.downloadAutoConvertFlacSubtitle,
-          'alac' => context.l10n.downloadAutoConvertAlacSubtitle,
-          _ => context.l10n.downloadAutoConvertMp3Subtitle,
-        },
-      ),
-  ];
 
   void _showSongLinkRegionPicker(
     BuildContext context,

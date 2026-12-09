@@ -61,7 +61,6 @@ import 'package:mornye/utils/file_access.dart';
 import 'package:mornye/utils/saf_display_path.dart';
 import 'package:mornye/utils/string_utils.dart';
 import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
 import 'package:mornye/utils/int_utils.dart';
 import 'package:mornye/utils/path_match_keys.dart';
 import 'package:mornye/controllers/extension_auth_launcher.dart';
@@ -626,19 +625,6 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
           ),
       embedReplayGain: settings.embedReplayGain,
       postProcessingEnabled: postProcessingEnabled,
-      autoConvertDownloads: settings.autoConvertDownloads,
-      autoConvertFormat: normalizeAutoConvertFormat(settings.autoConvertFormat),
-      autoConvertBitrate: normalizeAutoConvertBitrate(
-        settings.autoConvertBitrate,
-      ),
-      autoConvertMaxBitDepth: normalizeAutoConvertBitDepth(
-        settings.autoConvertMaxBitDepth,
-      ),
-      autoConvertMaxSampleRate: normalizeAutoConvertSampleRate(
-        settings.autoConvertMaxSampleRate,
-      ),
-      autoConvertSmartDither: settings.autoConvertSmartDither,
-      autoConvertSmartDitherHighPass: settings.autoConvertSmartDitherHighPass,
       trackNumber: normalizedTrackNumber,
       playlistPosition: _validPlaylistPosition(item),
       discNumber: normalizedDiscNumber,

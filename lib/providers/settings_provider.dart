@@ -18,8 +18,6 @@ import 'package:mornye/services/folder_path_template.dart';
 import 'package:mornye/services/download_file_recovery.dart';
 import 'package:mornye/services/secure_storage_options.dart';
 import 'package:mornye/utils/artist_utils.dart';
-import 'package:mornye/utils/audio_format_utils.dart';
-import 'package:mornye/utils/audio_conversion_utils.dart';
 import 'package:mornye/utils/audio_quality_badge_policy.dart';
 import 'package:mornye/utils/file_access.dart';
 import 'package:mornye/utils/logger.dart';
@@ -80,14 +78,6 @@ AppSettings _normalizeLoadedSettings(AppSettings loaded) {
     ),
     libraryQualityLabelMode: normalizeLibraryQualityLabelMode(
       loaded.libraryQualityLabelMode,
-    ),
-    autoConvertFormat: normalizeAutoConvertFormat(loaded.autoConvertFormat),
-    autoConvertBitrate: normalizeAutoConvertBitrate(loaded.autoConvertBitrate),
-    autoConvertMaxBitDepth: normalizeAutoConvertBitDepth(
-      loaded.autoConvertMaxBitDepth,
-    ),
-    autoConvertMaxSampleRate: normalizeAutoConvertSampleRate(
-      loaded.autoConvertMaxSampleRate,
     ),
     embeddedCoverMaxDimension:
         SettingsNotifier._normalizeEmbeddedCoverMaxDimension(
@@ -1312,35 +1302,8 @@ class SettingsNotifier extends Notifier<AppSettings> {
 
   void setLocale(String locale) => _commit(state.copyWith(locale: locale));
 
-  void setAutoConvertDownloads(bool enabled) =>
-      _commit(state.copyWith(autoConvertDownloads: enabled));
-
   void setRedownloadFakeHiRes(bool enabled) =>
       _commit(state.copyWith(redownloadFakeHiRes: enabled));
-
-  void setAutoConvertFormat(String format) => _commit(
-    state.copyWith(autoConvertFormat: normalizeAutoConvertFormat(format)),
-  );
-
-  void setAutoConvertBitrate(String bitrate) => _commit(
-    state.copyWith(autoConvertBitrate: normalizeAutoConvertBitrate(bitrate)),
-  );
-
-  void setAutoConvertMaxBitDepth(int depth) => _commit(
-    state.copyWith(autoConvertMaxBitDepth: normalizeAutoConvertBitDepth(depth)),
-  );
-
-  void setAutoConvertMaxSampleRate(int rate) => _commit(
-    state.copyWith(
-      autoConvertMaxSampleRate: normalizeAutoConvertSampleRate(rate),
-    ),
-  );
-
-  void setAutoConvertSmartDither(bool enabled) =>
-      _commit(state.copyWith(autoConvertSmartDither: enabled));
-
-  void setAutoConvertSmartDitherHighPass(bool enabled) =>
-      _commit(state.copyWith(autoConvertSmartDitherHighPass: enabled));
 
   void setUseAllFilesAccess(bool enabled) =>
       _commit(state.copyWith(useAllFilesAccess: enabled));

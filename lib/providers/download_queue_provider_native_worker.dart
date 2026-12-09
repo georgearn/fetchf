@@ -1453,30 +1453,7 @@ extension _DownloadQueueNativeWorker on DownloadQueueNotifier {
     if (postProcessedPath != null && postProcessedPath.isNotEmpty) {
       filePath = postProcessedPath;
     }
-    final autoConvertOutcome = await _autoConvertDownloadedFile(
-      itemId: item.id,
-      filePath: filePath,
-      fileName: result.fileName ?? context.safFileName,
-      currentQuality: actualQuality,
-      settings: settings,
-      track: trackToDownload,
-      result: result,
-      downloadService: context.item.service,
-      storageMode: context.storageMode,
-      downloadTreeUri: context.downloadTreeUri,
-      safRelativeDir: context.safRelativeDir,
-    );
-    filePath = autoConvertOutcome.filePath;
-    actualQuality = autoConvertOutcome.quality;
-    if (autoConvertOutcome.fileName != null) {
-      result.fileName = autoConvertOutcome.fileName;
-    }
-    if (autoConvertOutcome.converted) {
-      actualBitDepth = result.actualBitDepth;
-      actualSampleRate = result.actualSampleRate;
-      actualFormat = normalizeAutoConvertFormat(settings.autoConvertFormat);
-      actualBitrate = result.bitrateKbps;
-    } else if (settings.embedMetadata &&
+    if (settings.embedMetadata &&
         _isMp4Container(result['file_name']?.toString() ?? filePath)) {
       // Native lossy containers still need tags and lyrics even though their
       // audio is no longer passed through the retired quality conversion.

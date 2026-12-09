@@ -764,28 +764,7 @@ class _DownloadRun {
       );
     }
 
-    final autoConvertInput = filePath;
     stageCompleted('extension hooks');
-    if (!wasExisting && autoConvertInput != null) {
-      final outcome = await n._autoConvertDownloadedFile(
-        itemId: item.id,
-        filePath: autoConvertInput,
-        fileName: finalSafFileName ?? result.fileName,
-        currentQuality: actualQuality,
-        settings: settings,
-        track: trackToDownload,
-        result: result,
-        downloadService: item.service,
-        storageMode: effectiveSafMode ? 'saf' : 'app',
-        downloadTreeUri: settings.downloadTreeUri,
-        safRelativeDir: effectiveOutputDir,
-      );
-      filePath = outcome.filePath;
-      finalSafFileName = outcome.fileName;
-      actualQuality = outcome.quality;
-      if (outcome.converted) probedFinalMetadata = null;
-    }
-    stageCompleted('automatic conversion');
 
     final variantInput = filePath;
     if (variantInput != null && item.preserveQualityVariant) {
