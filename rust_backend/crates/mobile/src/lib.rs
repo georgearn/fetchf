@@ -7,7 +7,6 @@
 
 mod cancellation;
 #[cfg(feature = "uniffi")]
-mod cast;
 mod data_jobs;
 mod extensions;
 mod ffmpeg;
@@ -16,7 +15,6 @@ mod hires;
 #[cfg(feature = "uniffi")]
 mod library_metadata;
 #[cfg(feature = "uniffi")]
-mod link;
 mod logging;
 mod lyrics;
 mod manager;
