@@ -18,6 +18,30 @@ class LibraryQueueSection extends ConsumerWidget {
           i,
     ];
     if (items.isEmpty) return const SizedBox.shrink();
+    final total = state.items.length;
+    final done = state.items
+        .where(
+          (i) =>
+              i.status == DownloadStatus.completed ||
+              i.status == DownloadStatus.skipped,
+        )
+        .length;
+    final failedCount = items
+        .where((i) => i.status == DownloadStatus.failed)
+        .length;
+    final active = items
+        .where((i) => i.status == DownloadStatus.downloading)
+        .toList();
+    final speed = active.fold<double>(0, (a, i) => a + i.speedMBps);
+    final running = items.where(
+      (i) =>
+          i.status == DownloadStatus.downloading ||
+          i.status == DownloadStatus.finalizing,
+    );
+    final partial = running.fold<double>(
+      0,
+      (a, i) => a + (i.progress > 0 ? i.progress.clamp(0.0, 1.0) : 0),
+    );
     final notifier = ref.read(downloadQueueProvider.notifier);
     final scheme = Theme.of(context).colorScheme;
     final failed = items.where((i) => i.status == DownloadStatus.failed);
@@ -34,7 +58,7 @@ class LibraryQueueSection extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Fetching (${items.length})',
+                      'Fetching · $done of $total done',
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                   ),
@@ -47,6 +71,28 @@ class LibraryQueueSection extends ConsumerWidget {
                     tooltip: state.isPaused ? 'Resume' : 'Pause',
                     icon: Icon(state.isPaused ? Icons.play_arrow : Icons.pause),
                     onPressed: notifier.togglePause,
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  LinearProgressIndicator(
+                    value: total == 0 ? null : (done + partial) / total,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    [
+                      '${active.length} downloading',
+                      '${items.length - active.length - failedCount} waiting',
+                      if (failedCount > 0) '$failedCount failed',
+                      if (speed > 0) '${speed.toStringAsFixed(1)} MB/s',
+                      if (state.isPaused) 'paused',
+                    ].join(' · '),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),
