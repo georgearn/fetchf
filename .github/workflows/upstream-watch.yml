@@ -38,15 +38,19 @@ jobs:
           fi
           mapfile -t paths < <(grep -v '^[[:space:]]*\(#\|$\)' .github/upstream-watch-paths.txt)
 
-          commits=$(git log --no-merges --format='- `%h` %s (%an, %ad)' --date=short \
+          # Auto-convert was removed here, so commits about it are skipped.
+          skip=(-i -E --grep='convert|conversion|dither|transcod' --invert-grep)
+
+          commits=$(git log --no-merges "${skip[@]}" --format='- `%h` %s (%an, %ad)' --date=short \
             "$base..upstream/main" -- "${paths[@]}")
           if [ -z "$commits" ]; then
             echo "Nothing changed upstream in the watched paths since ${base:0:9}."
             exit 0
           fi
-          files=$(git diff --stat=100 "$base" upstream/main -- "${paths[@]}" | tail -n 60)
-          risky=$(git log --no-merges -i -E --grep='break|migrat|rename|remov|protocol|schema|api|deprecat' \
-            --format='- `%h` %s' "$base..upstream/main" -- "${paths[@]}" || true)
+          files=$(git diff --stat=100 "$base" upstream/main -- "${paths[@]}" \
+            ':(exclude)lib/utils/audio_conversion_utils.dart' | tail -n 60)
+          risky=$(printf '%s
+' "$commits" | grep -iE 'break|migrat|rename|remov|protocol|schema|api|deprecat' || true)
           count=$(printf '%s\n' "$commits" | wc -l)
 
           {
