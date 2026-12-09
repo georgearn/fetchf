@@ -279,24 +279,6 @@ internal fun Context.readAudioMetadataFromUri(
     retryDirectOnFailure = true,
     onFailure = onFailure,
 ) { path, name ->
-    if (name.endsWith(".dsf", true) || name.endsWith(".dff", true) || name.endsWith(".wv", true)) {
-        DsdSource.open(path)?.use { source ->
-            return@readMetadataFromUri JSONObject().apply {
-                put("trackName", name.substringBeforeLast('.'))
-                put("artistName", "Unknown Artist")
-                put("albumName", "Unknown Album")
-                put("filePath", uri.toString())
-                // The Rust readers stamp their rows; the library import
-                // requires the same scan time on this platform row.
-                put("scannedAt", Instant.now().toString())
-                put("format", name.substringAfterLast('.').lowercase(Locale.ROOT))
-                put("sampleRate", source.rate)
-                put("bitDepth", 1)
-                put("duration", source.durationUs / 1000000)
-                put("hasLyrics", false)
-            }
-        }
-    }
     readAudioMetadataForScan(coreBackend, path, name, coverCacheKey)
 }
 

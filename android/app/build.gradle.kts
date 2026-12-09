@@ -43,7 +43,6 @@ if (keystorePropertiesFile.exists()) {
 }
 
 val rustBackendDir = rootProject.file("../rust_backend")
-val dolbyDecoderDir = layout.buildDirectory.dir("generated/dolbyDecoder")
 val rustAndroidAbis = providers.environmentVariable("MORNYE_RUST_ANDROID_ABIS")
     .orElse("arm64-v8a,armeabi-v7a")
     .get()
@@ -108,16 +107,7 @@ android {
         }
     }
 
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "4.1.2"
-        }
-    }
-
     sourceSets.getByName("main") {
-        java.srcDir(dolbyDecoderDir.get().dir("java").asFile)
-        jniLibs.srcDir(dolbyDecoderDir.get().dir("jni").asFile)
         java.srcDir("src/rust/kotlin")
         java.srcDir(rustBackendDir.resolve("target/bindings/kotlin"))
         jniLibs.srcDir(rustBackendDir.resolve("target/android/jniLibs"))
@@ -160,15 +150,6 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
-        externalNativeBuild {
-            cmake {
-                arguments += listOf(
-                    "-DANDROID_STL=c++_static",
-                    // Oboe's minimum predates the policies removed in CMake 4.
-                    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
-                )
-            }
-        }
 
         ndk {
             abiFilters.clear()
@@ -242,19 +223,7 @@ val buildRustBackend = tasks.register<Exec>("buildRustBackend") {
     outputs.dir(rustBackendDir.resolve("target/bindings/kotlin"))
     outputs.dir(rustBackendDir.resolve("target/android/jniLibs"))
 }
-val buildDolbyDecoder = tasks.register<Exec>("buildDolbyDecoder") {
-    val script = rootProject.file("../scripts/build_android_dolby.sh")
-    val media3 = rootProject.extra["media3Version"].toString()
-    val ndk = android.sdkDirectory.resolve("ndk/${android.ndkVersion}")
-    commandLine(listOf("bash", script.absolutePath, dolbyDecoderDir.get().asFile.absolutePath,
-        ndk.absolutePath, media3) + rustAndroidAbis)
-    inputs.files(script, rootProject.file("../scripts/media3_ac4.patch"))
-    inputs.property("media3", media3)
-    inputs.property("abis", rustAndroidAbis)
-    inputs.property("ndkVersion", android.ndkVersion.orEmpty())
-    outputs.dirs(dolbyDecoderDir.map { it.dir("java") }, dolbyDecoderDir.map { it.dir("jni") })
-}
-tasks.named("preBuild").configure { dependsOn(buildRustBackend, buildDolbyDecoder) }
+tasks.named("preBuild").configure { dependsOn(buildRustBackend) }
 
 flutter {
     source = "../.."
@@ -273,8 +242,6 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
     implementation("androidx.documentfile:documentfile:1.1.0")
     implementation("androidx.activity:activity-ktx:1.13.0")
-    // The root build pins every Media3 module, video_player_android's too.
-    implementation("androidx.media3:media3-exoplayer:${rootProject.extra["media3Version"]}")
     // NativeDownloadFinalizer imports FFmpegKit APIs directly. The Flutter
     // plugin owns the runtime AAR; compileOnly avoids packaging it twice here.
     compileOnly("com.antonkarpenko:ffmpeg-kit-audio:2.3.0")

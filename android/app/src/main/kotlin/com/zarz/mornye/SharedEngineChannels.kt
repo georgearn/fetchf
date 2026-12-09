@@ -19,8 +19,6 @@ internal object SharedEngineChannels {
 
     fun configure(context: Context, engine: FlutterEngine) {
         engine.plugins.add(LocalNetworkPlugin())
-        engine.plugins.add(UsbBitPerfectPlugin())
-        engine.plugins.add(Media3PlayerPlugin())
         engine.plugins.add(MusicHapticsPlugin())
         engine.plugins.add(LockScreenStatePlugin())
         PlayerWidgetBridge.attach(context, engine)
