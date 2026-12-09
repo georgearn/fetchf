@@ -63,9 +63,19 @@ jobs:
 
       - uses: actions/cache@v4
         with:
-          path: ~/.gradle/caches/modules-2
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
+
+      # The Rust backend (fat LTO) is the slowest part of the build. Keeping
+      # its target directory lets Dart-only changes skip recompiling it.
+      - uses: actions/cache@v4
+        with:
+          path: rust_backend/target
+          key: rust-target-${{ hashFiles('rust_backend/Cargo.lock', 'rust_backend/rust-toolchain.toml', 'rust_backend/crates/**/*.rs', 'rust_backend/crates/**/Cargo.toml') }}
+          restore-keys: rust-target-
 
       - name: Get Flutter dependencies
         run: |

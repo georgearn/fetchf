@@ -10,7 +10,6 @@ import 'package:mornye/controllers/library_re_enrich_all.dart';
 import 'package:mornye/l10n/l10n.dart';
 import 'package:mornye/models/library_scan_failure.dart';
 import 'package:mornye/models/settings.dart';
-import 'package:mornye/models/album_track_time.dart';
 import 'package:mornye/theme/app_motion.dart';
 import 'package:mornye/theme/app_tokens.dart';
 import 'package:mornye/theme/mornye_theme.dart';
@@ -556,53 +555,6 @@ class _LibrarySettingsPageState extends ConsumerState<LibrarySettingsPage> {
             child: SettingsGroup(
               connected: true,
               children: [
-                SettingsChoiceItem<String>(
-                  icon: Icons.grid_view_rounded,
-                  title: context.l10n.libraryDefaultView,
-                  subtitle: _getDefaultViewLabel(
-                    context,
-                    settings.defaultLibraryView,
-                  ),
-                  selected: settings.defaultLibraryView,
-                  choices: _defaultViewChoices(context),
-                  onSelected: ref
-                      .read(settingsProvider.notifier)
-                      .setDefaultLibraryView,
-                ),
-                SettingsChoiceItem<String>(
-                  icon: Icons.graphic_eq_rounded,
-                  title: context.l10n.trackAudioQuality,
-                  subtitle: _getQualityLabelModeLabel(
-                    context,
-                    settings.libraryQualityLabelMode,
-                  ),
-                  selected: settings.libraryQualityLabelMode,
-                  choices: _qualityLabelModeChoices(context),
-                  onSelected: ref
-                      .read(settingsProvider.notifier)
-                      .setLibraryQualityLabelMode,
-                ),
-                SettingsSwitchItem(
-                  icon: Icons.audio_file_outlined,
-                  title: context.l10n.albumTrackFormatSetting,
-                  value: settings.showAlbumTrackFormat,
-                  onChanged: ref
-                      .read(settingsProvider.notifier)
-                      .setShowAlbumTrackFormat,
-                ),
-                SettingsSegmentedRow(
-                  icon: Icons.timer_outlined,
-                  title: context.l10n.albumTrackDurationSetting,
-                  labels: {
-                    for (final mode in AlbumTrackTime.values)
-                      mode.name: mode.label(226) ?? context.l10n.audioInfoOff,
-                  },
-                  selected: settings.albumTrackTime.name,
-                  onChanged: (name) => ref
-                      .read(settingsProvider.notifier)
-                      .setAlbumTrackTime(AlbumTrackTime.values.byName(name)),
-                  showDivider: true,
-                ),
                 SettingsSwitchItem(
                   icon: Icons.account_circle_outlined,
                   title: context.l10n.libraryArtistPictures,
