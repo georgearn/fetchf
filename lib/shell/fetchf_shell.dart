@@ -10,6 +10,7 @@ import 'package:mornye/screens/repo_tab.dart';
 import 'package:mornye/screens/library/library_tab.dart';
 import 'package:mornye/screens/settings/settings_tab.dart';
 import 'package:mornye/services/app_navigation_service.dart';
+import 'package:mornye/services/shell_navigation_service.dart';
 
 /// FetchF's one screen: Search, the Library with its downloads, and
 /// Settings. Each tab keeps its own navigator so a page opened from it
@@ -30,6 +31,16 @@ class _FetchFShellState extends ConsumerState<FetchFShell>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    ShellNavigationService.registerTabSelectionHandler(
+      owner: this,
+      handler: (tab) => _select(switch (tab) {
+        ShellTab.search || ShellTab.home => 0,
+        ShellTab.library => 1,
+        ShellTab.repository => 2,
+        ShellTab.settings => 3,
+        ShellTab.radio => 1,
+      }),
+    );
     // Off the startup path: waits for extensions, then installs updates.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -42,6 +53,7 @@ class _FetchFShellState extends ConsumerState<FetchFShell>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    ShellNavigationService.unregisterTabSelectionHandler(this);
     super.dispose();
   }
 

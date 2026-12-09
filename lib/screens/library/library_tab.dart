@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mornye/models/download_history.dart';
 import 'package:mornye/providers/download_history_provider.dart';
 import 'package:mornye/screens/library/library_item_sheet.dart';
+import 'package:mornye/screens/library/library_queue_section.dart';
 import 'package:mornye/utils/nav_bar_inset.dart';
 import 'package:mornye/widgets/app_sliver_header.dart';
 
@@ -79,6 +80,7 @@ class _LibraryTabState extends ConsumerState<LibraryTab> {
           AppSliverHeader.tabRoot(
             title: _selecting ? '${_selected.length} selected' : 'Library',
           ),
+          const SliverToBoxAdapter(child: LibraryQueueSection()),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
