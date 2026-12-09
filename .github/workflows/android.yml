@@ -123,6 +123,10 @@ jobs:
           # A rising version code lets each build install over the last one.
           bash scripts/build_android.sh --lite --build-number=$((1000 + GITHUB_RUN_NUMBER))
 
+      - name: Show what takes the space
+        run: |
+          unzip -lv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk | sort -k1 -n -r | head -40
+
       - name: Name the APK
         run: |
           mkdir -p dist
