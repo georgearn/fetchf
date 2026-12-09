@@ -12,7 +12,6 @@ import 'package:mornye/theme/app_tokens.dart';
 import 'package:mornye/theme/mornye_theme.dart';
 import 'package:mornye/widgets/app_slider.dart';
 import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/utils/adaptive_layout.dart';
 import 'package:mornye/utils/desktop_platform.dart';
 import 'package:mornye/utils/nav_bar_inset.dart';
 import 'package:mornye/widgets/settings_choice_item.dart';
@@ -22,7 +21,6 @@ import 'package:mornye/widgets/settings_group.dart';
 import 'package:mornye/widgets/settings_percent_slider.dart';
 import 'package:mornye/widgets/app_icon.dart';
 import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/custom_font_setting.dart';
 
 part 'appearance_settings_page_widgets.dart';
 
@@ -40,140 +38,6 @@ class AppearanceSettingsPage extends ConsumerWidget {
         body: CustomScrollView(
           slivers: [
             AppSliverHeader.page(title: context.l10n.appearanceTitle),
-
-            // The preview draws a phone's tab bar, which the desktop window
-            // does not have, so a computer's Settings leaves it out.
-            if (!MornyeSettingsForm.of(context) &&
-                !MornyeSettingsTheme.desktopList(context))
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16 + wideListInset(context),
-                    vertical: 8,
-                  ),
-                  child: _ThemePreviewCard(),
-                ),
-              ),
-
-            if (themeSettings.style == AppThemeStyle.mornye)
-              ...settingsSectionSlivers(
-                title: context.l10n.sectionColor,
-                children: [
-                  _MornyeAccentPicker(
-                    selected: themeSettings.mornyeAccent,
-                    onChanged: ref.read(themeProvider.notifier).setMornyeAccent,
-                  ),
-                  const _MornyeGlassClaritySlider(),
-                  SettingsSwitchItem(
-                    key: const ValueKey('mornye-glass-outlines'),
-                    icon: Icons.rounded_corner,
-                    title: context.l10n.appearanceGlassOutlines,
-                    subtitle: context.l10n.appearanceGlassOutlinesSubtitle,
-                    value: themeSettings.mornyeGlassOutlines,
-                    onChanged: ref
-                        .read(themeProvider.notifier)
-                        .setMornyeGlassOutlines,
-                    showDivider: false,
-                  ),
-                ],
-              )
-            else ...[
-              ...settingsSectionSlivers(
-                title: context.l10n.sectionColor,
-                children: [
-                  SettingsSwitchItem(
-                    icon: Icons.wallpaper,
-                    title: context.l10n.appearanceDynamicColor,
-                    subtitle: context.l10n.appearanceDynamicColorSubtitle,
-                    value: themeSettings.useDynamicColor,
-                    onChanged: (value) => ref
-                        .read(themeProvider.notifier)
-                        .setUseDynamicColor(value),
-                    showDivider: false,
-                  ),
-                ],
-              ),
-              if (!themeSettings.useDynamicColor)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      16 + wideListInset(context),
-                      12,
-                      16 + wideListInset(context),
-                      0,
-                    ),
-                    child: _ColorPalettePicker(
-                      currentColor: themeSettings.seedColorValue,
-                      onColorSelected: (color) =>
-                          ref.read(themeProvider.notifier).setSeedColor(color),
-                    ),
-                  ),
-                ),
-            ],
-
-            ...settingsSectionSlivers(
-              title: context.l10n.sectionTheme,
-              connected: true,
-              children: [
-                _ThemeModeSelector(
-                  currentMode: themeSettings.themeMode,
-                  onChanged: (mode) =>
-                      ref.read(themeProvider.notifier).setThemeMode(mode),
-                ),
-                // Mornye phones are black in the dark already; a Mornye
-                // computer is graphite unless this is on.
-                if ((themeSettings.style == AppThemeStyle.material ||
-                        isDesktopPlatform) &&
-                    Theme.of(context).brightness == Brightness.dark)
-                  SettingsSwitchItem(
-                    icon: Icons.brightness_2,
-                    title: context.l10n.appearanceAmoledDark,
-                    subtitle: context.l10n.appearanceAmoledDarkSubtitle,
-                    value: themeSettings.useAmoled,
-                    onChanged: (value) =>
-                        ref.read(themeProvider.notifier).setUseAmoled(value),
-                    showDivider: false,
-                  ),
-              ],
-            ),
-
-            SliverToBoxAdapter(
-              child: SettingsGroup(
-                connected: true,
-                children: [
-                  SettingsSwitchItem(
-                    icon: Icons.font_download_outlined,
-                    title: context.l10n.appearanceUseSystemFont,
-                    subtitle: context.l10n.appearanceUseSystemFontSubtitle,
-                    value: themeSettings.useSystemFont,
-                    onChanged: ref
-                        .read(themeProvider.notifier)
-                        .setUseSystemFont,
-                  ),
-                  SettingsSwitchItem(
-                    icon: Icons.animation,
-                    title: context.l10n.appearanceHeroAnimations,
-                    subtitle: context.l10n.appearanceHeroAnimationsSubtitle,
-                    value: settings.heroAnimationsEnabled,
-                    onChanged: (value) => ref
-                        .read(settingsProvider.notifier)
-                        .setHeroAnimationsEnabled(value),
-                  ),
-                  const _AnimationSpeedSlider(),
-                  const CustomFontSetting(),
-                  SettingsSwitchItem(
-                    icon: Icons.blur_on,
-                    title: context.l10n.appearanceForceBlur,
-                    subtitle: context.l10n.appearanceForceBlurSubtitle,
-                    value: settings.forceBackdropBlur,
-                    onChanged: (value) => ref
-                        .read(settingsProvider.notifier)
-                        .setForceBackdropBlur(value),
-                    showDivider: false,
-                  ),
-                ],
-              ),
-            ),
 
             ...settingsSectionSlivers(
               title: context.l10n.sectionLanguage,

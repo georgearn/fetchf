@@ -120,7 +120,7 @@ void main() {
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) =>
-              buildAppContent(context, child, heroAnimationsEnabled: true),
+              buildAppContent(context, child),
           home: const Scaffold(body: Text('content')),
         ),
       );

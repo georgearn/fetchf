@@ -494,10 +494,6 @@ class AppSettings {
   /// store check, but only while no download is queued or running.
   final bool autoUpdateExtensions;
 
-  /// Shared-element (Hero) flights, e.g. the mini player artwork expanding
-  /// into the full player. Off skips the flights entirely.
-  final bool heroAnimationsEnabled;
-
   /// Forces the shell's backdrop blur on even when the startup runtime
   /// profile disabled it for this device tier. Off means "follow the
   /// device default".
@@ -818,7 +814,6 @@ class AppSettings {
     this.startupTab = StartupTab.home,
     this.showExtensionStore = true,
     this.autoUpdateExtensions = true,
-    this.heroAnimationsEnabled = true,
     this.forceBackdropBlur = false,
     this.hideStatusBar = false,
     this.desktopSongsTable = true,
@@ -1063,7 +1058,6 @@ class AppSettings {
     StartupTab? startupTab,
     bool? showExtensionStore,
     bool? autoUpdateExtensions,
-    bool? heroAnimationsEnabled,
     bool? forceBackdropBlur,
     bool? hideStatusBar,
     bool? desktopSongsTable,
@@ -1299,8 +1293,6 @@ class AppSettings {
       startupTab: startupTab ?? this.startupTab,
       showExtensionStore: showExtensionStore ?? this.showExtensionStore,
       autoUpdateExtensions: autoUpdateExtensions ?? this.autoUpdateExtensions,
-      heroAnimationsEnabled:
-          heroAnimationsEnabled ?? this.heroAnimationsEnabled,
       forceBackdropBlur: forceBackdropBlur ?? this.forceBackdropBlur,
       hideStatusBar: hideStatusBar ?? this.hideStatusBar,
       desktopSongsTable: desktopSongsTable ?? this.desktopSongsTable,

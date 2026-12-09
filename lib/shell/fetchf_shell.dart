@@ -1,6 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:async';
+
+import 'package:mornye/widgets/app_snack_bar.dart';
 import 'package:mornye/l10n/l10n.dart';
+import 'package:mornye/providers/extension_auto_update_provider.dart';
 import 'package:mornye/screens/home_tab.dart' show HomeTab, HomeTabMode;
 import 'package:mornye/screens/repo_tab.dart';
 import 'package:mornye/screens/library/library_tab.dart';
@@ -17,13 +21,35 @@ class FetchFShell extends ConsumerStatefulWidget {
   ConsumerState<FetchFShell> createState() => _FetchFShellState();
 }
 
-class _FetchFShellState extends ConsumerState<FetchFShell> {
+class _FetchFShellState extends ConsumerState<FetchFShell>
+    with WidgetsBindingObserver {
   int _index = 1;
   final _keys = List.generate(4, (_) => GlobalKey<NavigatorState>());
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Off the startup path: waits for extensions, then installs updates.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(
+        ref.read(extensionAutoUpdateProvider.notifier).checkAfterStartup(),
+      );
+    });
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(ref.read(extensionAutoUpdateProvider.notifier).checkOnResume());
+    }
   }
 
   void _select(int index) {
@@ -43,6 +69,13 @@ class _FetchFShellState extends ConsumerState<FetchFShell> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    ref.listen(extensionAutoUpdateProvider, (_, notice) {
+      if (notice == null) return;
+      showAppSnackBar(
+        context,
+        content: Text(l10n.extensionsAutoUpdatedCount(notice.count)),
+      );
+    });
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {

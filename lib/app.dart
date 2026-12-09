@@ -194,23 +194,12 @@ class _OrientationFadeState extends State<_OrientationFade>
 /// The [MaterialApp.builder] of [MornyeApp]: the app-wide layers around the
 /// router's [child].
 @visibleForTesting
-Widget buildAppContent(
-  BuildContext context,
-  Widget? child, {
-  required bool heroAnimationsEnabled,
-}) {
+Widget buildAppContent(BuildContext context, Widget? child) {
   Widget appContent = AppScaffoldMessenger(
     child: child ?? const SizedBox.shrink(),
   );
   if (!isDesktopPlatform) {
     appContent = _OrientationFade(child: appContent);
-  }
-  // HeroMode only affects heroes below a *route* subtree. At this level it
-  // sits above the router's Navigator, so the controller never encounters it
-  // while collecting heroes. Removing the inherited controller disables
-  // flights on the root Navigator.
-  if (!heroAnimationsEnabled) {
-    appContent = HeroControllerScope.none(child: appContent);
   }
   // Above the root navigator, so shortcuts and the macOS menu bar also reach
   // Now Playing, dialogs and pushed pages. It stays outside every conditional
@@ -275,9 +264,6 @@ class MornyeApp extends ConsumerWidget {
     );
     final router = ref.watch(_routerProvider);
     final localeString = ref.watch(settingsProvider.select((s) => s.locale));
-    final heroAnimationsEnabled = ref.watch(
-      settingsProvider.select((s) => s.heroAnimationsEnabled),
-    );
     // The motion presets read the pace as each animation starts.
     MotionPace.speed = ref.watch(
       settingsProvider.select((s) => s.animationSpeed),
@@ -309,11 +295,7 @@ class MornyeApp extends ConsumerWidget {
               ? Duration.zero
               : themeMotion.duration,
           themeAnimationCurve: themeMotion.curve,
-          builder: (context, child) => buildAppContent(
-            context,
-            child,
-            heroAnimationsEnabled: heroAnimationsEnabled,
-          ),
+          builder: buildAppContent,
           routerConfig: router,
           locale: locale,
           localeResolutionCallback: (deviceLocale, supportedLocales) {
