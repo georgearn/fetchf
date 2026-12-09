@@ -201,7 +201,7 @@ class PlayableMedia {
       album: album.isEmpty ? null : album,
       duration: duration,
       artUri: stored != null
-          ? Uri.file(stored.path)
+          ? Uri.file(stored.path as String)
           : (artwork != null && artwork.isNotEmpty)
           ? Uri.tryParse(artwork)
           : null,

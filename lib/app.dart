@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mornye/constants/app_info.dart';
-import 'package:mornye/screens/main_shell.dart';
+import 'package:mornye/shell/fetchf_shell.dart';
 import 'package:mornye/screens/setup_screen.dart';
 import 'package:mornye/screens/tutorial_screen.dart';
 import 'package:mornye/providers/settings_provider.dart';
@@ -11,14 +11,6 @@ import 'package:mornye/providers/equalizer_provider.dart';
 import 'package:mornye/services/app_navigation_service.dart';
 import 'package:mornye/services/app_orientation.dart';
 import 'package:mornye/services/app_status_bar.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/link_source_presence.dart';
-import 'package:mornye/services/link/sync/link_app_settings_sync.dart';
-import 'package:mornye/services/link/sync/link_profile_sync.dart';
-import 'package:mornye/services/link/sync/link_sound_sync_runner.dart';
-import 'package:mornye/services/link/sync/link_sync_runner.dart';
 import 'package:mornye/theme/app_motion.dart';
 import 'package:mornye/theme/app_scroll_physics.dart';
 import 'package:mornye/theme/dynamic_color_wrapper.dart';
@@ -30,11 +22,7 @@ import 'package:mornye/utils/android_tv.dart';
 import 'package:mornye/utils/desktop_platform.dart';
 import 'package:mornye/widgets/android_keyboard_lifecycle.dart';
 import 'package:mornye/widgets/app_snack_bar.dart';
-import 'package:mornye/widgets/desktop/desktop_shortcuts.dart';
-import 'package:mornye/widgets/desktop/library_drop_target.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
 import 'package:mornye/widgets/mornye_glass_preparation.dart';
-import 'package:mornye/widgets/playback_feedback.dart';
 import 'package:mornye/widgets/tv_navigation.dart';
 
 String initialLocationForAppState({
@@ -66,7 +54,7 @@ final _routerProvider = Provider<GoRouter>((ref) {
     observers: [AppOrientationObserver()],
     initialLocation: initialLocation,
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const MainShell()),
+      GoRoute(path: '/', builder: (context, state) => const FetchFShell()),
       GoRoute(path: '/setup', builder: (context, state) => const SetupScreen()),
       GoRoute(
         path: '/tutorial',
@@ -75,7 +63,7 @@ final _routerProvider = Provider<GoRouter>((ref) {
     ],
     // Safety net: if a deep link URL (e.g. Spotify/Deezer) somehow reaches
     // GoRouter, redirect to home instead of showing "Page Not Found".
-    errorBuilder: (context, state) => const MainShell(),
+    errorBuilder: (context, state) => const FetchFShell(),
   );
 });
 
@@ -212,9 +200,7 @@ Widget buildAppContent(
   required bool heroAnimationsEnabled,
 }) {
   Widget appContent = AppScaffoldMessenger(
-    child: PlaybackFeedback(
-      child: DesktopLibraryDropTarget(child: child ?? const SizedBox.shrink()),
-    ),
+    child: child ?? const SizedBox.shrink(),
   );
   if (!isDesktopPlatform) {
     appContent = _OrientationFade(child: appContent);
@@ -230,9 +216,6 @@ Widget buildAppContent(
   // Now Playing, dialogs and pushed pages. It stays outside every conditional
   // wrapper: remounting it would mount a second macOS menu bar before the
   // first is gone.
-  if (isDesktopPlatform) {
-    appContent = DesktopShortcuts(child: appContent);
-  }
   if (isAndroidTv) {
     appContent = ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
@@ -290,21 +273,6 @@ class MornyeApp extends ConsumerWidget {
       settingsProvider.select((s) => s.hideStatusBar),
       (_, hidden) => AppStatusBar.setAlwaysHidden(hidden),
     );
-    // On phones, keeps the link to a paired computer, its sync and the
-    // remote control features running.
-    if (ref.read(linkClientSupportedProvider)) {
-      ref.listen(linkClientControllerProvider, (_, _) {});
-      ref.listen(linkSyncRunnerProvider, (_, _) {});
-      ref.listen(linkSoundSyncRunnerProvider, (_, _) {});
-      ref.listen(linkProfileSyncRunnerProvider, (_, _) {});
-      ref.listen(linkAppSettingsSyncRunnerProvider, (_, _) {});
-      ref.listen(linkPhoneFeaturesProvider, (_, _) {});
-      ref.listen(linkTransferOfferNoticesProvider, (_, _) {});
-      // Hides a computer's songs while it is not connected.
-      ref.listen(linkSourcePresenceProvider, (_, _) {});
-      // Shares this phone with other phones when the owner turned it on.
-      if (!isDesktopPlatform) ref.listen(linkDesktopHostProvider, (_, _) {});
-    }
     final router = ref.watch(_routerProvider);
     final localeString = ref.watch(settingsProvider.select((s) => s.locale));
     final heroAnimationsEnabled = ref.watch(

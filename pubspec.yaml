@@ -28,8 +28,6 @@ dependencies:
   # v11 removes legacy Android readers, breaking users who skip the v10 migration.
   # Keep the compatibility release until old encrypted installs can be migrated.
   flutter_secure_storage: 10.3.4
-  mornye_discord:
-    path: third_party/mornye_discord
   path_provider: ^2.1.6
   # Windows known-folder lookup for the default desktop Music folder.
   path_provider_windows: ^2.3.0
@@ -74,9 +72,6 @@ dependencies:
 
   # File Picker
   file_picker: ^13.3.2
-  # Desktop: drop music files and folders onto the window to add them.
-  # 0.9 needs cross_file 0.4; file_picker and share_plus still require 0.3.
-  desktop_drop: 0.8.4
 
   # JSON Serialization
   json_annotation: ^4.12.0
@@ -173,24 +168,13 @@ dev_dependencies:
 
 flutter_launcher_icons:
   android: true
-  ios: true
+  ios: false
   image_path: "icon.png"
   image_path_android: "icon_android.png"
   adaptive_icon_background: "#1E4E4F"
   adaptive_icon_foreground: "icon_foreground_android.png"
   adaptive_icon_foreground_inset: 0
   adaptive_icon_monochrome: "icon_monochrome_android.png"
-  ios_content_mode: scaleAspectFill
-  remove_alpha_ios: true
-  background_color_ios: "#1E4E4F"
-  # The macOS source places the badge on Apple's 824 pt icon grid.
-  macos:
-    generate: true
-    image_path: "icon_macos.png"
-  windows:
-    generate: true
-    image_path: "assets/brand/logo/png/mornye-badge@1x.png"
-    icon_size: 256
 
 flutter:
   uses-material-design: true

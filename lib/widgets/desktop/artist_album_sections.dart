@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mornye/l10n/l10n.dart';
 import 'package:mornye/models/unified_library_item.dart';
 import 'package:mornye/providers/library_browse_provider.dart';
-import 'package:mornye/screens/mornye_library_screen.dart'
-    show LibraryBrowseArtwork;
 import 'package:mornye/services/library_database.dart';
 import 'package:mornye/widgets/app_icon.dart';
 import 'package:mornye/utils/library_artist_name.dart';
@@ -576,7 +574,7 @@ class _DesktopArtistAlbumSectionState extends State<DesktopArtistAlbumSection> {
           borderRadius: BorderRadius.circular(DesktopArtistLayout.coverRadius),
           child: SizedBox.square(
             dimension: coverSize,
-            child: LibraryBrowseArtwork(entry: album, cacheWidth: cacheWidth),
+            child: const ColoredBox(color: Color(0x14808080)),
           ),
         ),
       ),

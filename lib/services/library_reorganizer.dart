@@ -5,7 +5,6 @@ import 'package:path/path.dart' as p;
 import 'package:mornye/services/history_database.dart';
 import 'package:mornye/services/library_database.dart';
 import 'package:mornye/services/library_collections_database.dart';
-import 'package:mornye/services/music_player_service.dart';
 import 'package:mornye/services/platform_bridge.dart';
 import 'package:mornye/utils/logger.dart';
 import 'package:mornye/utils/mime_utils.dart';
@@ -272,7 +271,7 @@ class LibraryReorganizer {
   LibraryReorganizer({
     UpdateHistoryFilePath? updateHistoryPath,
     Future<bool> Function(String oldPath, String newPath)? relinkLibraryPath,
-    this.onSourceRelocated = notifyPlaybackSourceRelocated,
+    this.onSourceRelocated = _noPlaybackToRelocate,
     this.saf = LibraryReorganizerSafOps.platform,
   }) : updateHistoryPath = updateHistoryPath ?? _updateHistoryPath,
        relinkLibraryPath = relinkLibraryPath ?? _relinkLibraryPath;
@@ -632,3 +631,6 @@ class LibraryReorganizer {
     }
   }
 }
+
+/// FetchF has no playing song whose file could move.
+Future<void> _noPlaybackToRelocate(String from, String to) async {}

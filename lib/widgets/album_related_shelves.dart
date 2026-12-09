@@ -4,23 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mornye/controllers/clickable_metadata.dart';
 import 'package:mornye/l10n/l10n.dart';
-import 'package:mornye/models/track.dart';
 import 'package:mornye/providers/album_related_provider.dart';
-import 'package:mornye/providers/library_browse_provider.dart';
 import 'package:mornye/providers/library_collections_provider.dart';
 import 'package:mornye/providers/local_library_provider.dart';
 import 'package:mornye/providers/track_provider.dart' show ArtistAlbum;
 import 'package:mornye/routes/mornye_zoom_route.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
 import 'package:mornye/screens/extension_collection_screens.dart'
     show ExtensionAlbumScreen;
-import 'package:mornye/screens/library_artist_screen.dart';
-import 'package:mornye/screens/library_mix_screen.dart';
-import 'package:mornye/screens/library_tracks_folder_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
-import 'package:mornye/screens/mornye_library_screen.dart'
-    show LibraryBrowseArtwork;
-import 'package:mornye/services/library_database.dart';
 import 'package:mornye/theme/app_tokens.dart';
 import 'package:mornye/theme/mornye_icons.dart';
 import 'package:mornye/theme/mornye_theme.dart';
@@ -163,167 +153,6 @@ class CatalogAlbumRelatedShelves extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// Shelves under a Library album's songs, all from this device: the
-/// artist's other Library albums, the user's playlists holding the album's
-/// songs, and other artists' albums in the album's genre. A shelf without
-/// albums is left out.
-class LibraryAlbumRelatedShelves extends ConsumerWidget {
-  const LibraryAlbumRelatedShelves({
-    super.key,
-    required this.albumName,
-    required this.artistName,
-    required this.tracks,
-    this.genres = const [],
-  });
-
-  final String albumName;
-
-  /// The album artist, as the Library groups albums.
-  final String artistName;
-
-  /// The album's songs, as they are added to playlists.
-  final List<Track> tracks;
-
-  /// The genre tags of the album's songs; the most common one picks the
-  /// genre shelf.
-  final Iterable<String?> genres;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final artist = artistName.trim();
-    final moreBy = artist.isEmpty
-        ? const <LibraryBrowseEntry>[]
-        : ref
-              .watch(libraryBrowseProvider(libraryArtistAlbumsRequest(artist)))
-              .maybeWhen(
-                data: (state) => otherLibraryAlbums(
-                  state.entries,
-                  albumName: albumName,
-                  artist: artist,
-                ),
-                orElse: () => const <LibraryBrowseEntry>[],
-              );
-    final playlists = playlistsWithTracks(
-      ref.watch(libraryCollectionsProvider.select((state) => state.playlists)),
-      {for (final track in tracks) trackCollectionKey(track)},
-    );
-    final genre = mostCommonGenre(genres) ?? '';
-    final similar = genre.isEmpty
-        ? const <LibraryBrowseEntry>[]
-        : ref
-              .watch(
-                libraryGenreAlbumsProvider(
-                  LibraryGenreAlbumsRequest(
-                    genre: genre,
-                    albumName: albumName,
-                    artist: artist,
-                  ),
-                ),
-              )
-              .maybeWhen(
-                data: (value) => value,
-                orElse: () => const <LibraryBrowseEntry>[],
-              );
-    return _ShelvesSliver(
-      shelves: [
-        if (moreBy.isNotEmpty)
-          _AlbumShelf(
-            key: const ValueKey('album-more-by'),
-            title: l10n.albumMoreByArtist(artist),
-            showAllLabel: artist,
-            onShowAll: () => pushPage<void>(
-              context,
-              (_) => LibraryArtistScreen(artist: artist),
-            ),
-            items: [
-              for (final album in moreBy)
-                _libraryAlbumItem(context, album, subtitle: album.year),
-            ],
-          ),
-        if (playlists.isNotEmpty)
-          _AlbumShelf(
-            key: const ValueKey('album-featured-on'),
-            title: l10n.albumFeaturedOn,
-            items: [
-              for (final playlist in playlists)
-                _ShelfItem(
-                  id: playlist.id,
-                  title: playlist.name,
-                  subtitle: l10n.tracksCount(playlist.trackCount),
-                  semanticLabel: playlist.name,
-                  cover: (context, size) =>
-                      _PlaylistCover(playlist: playlist, size: size),
-                  onTap: () => pushCardPage<void>(
-                    context,
-                    (_) => LibraryTracksFolderScreen(
-                      mode: LibraryTracksFolderMode.playlist,
-                      playlistId: playlist.id,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        if (similar.isNotEmpty)
-          _AlbumShelf(
-            key: const ValueKey('album-you-might-also-like'),
-            title: l10n.albumYouMightAlsoLike,
-            items: [
-              for (final album in similar)
-                _libraryAlbumItem(context, album, artist: true),
-            ],
-          ),
-      ],
-    );
-  }
-
-  static _ShelfItem _libraryAlbumItem(
-    BuildContext context,
-    LibraryBrowseEntry album, {
-    int? subtitle,
-    bool artist = false,
-  }) => _ShelfItem(
-    id: '${album.source}:${album.key}',
-    title: album.name,
-    subtitle: artist ? album.artist : subtitle?.toString(),
-    semanticLabel: context.l10n.a11yOpenAlbum(album.name),
-    cover: (context, size) => LibraryBrowseArtwork(
-      entry: album,
-      cacheWidth: _decodeWidth(context, size),
-    ),
-    onTap: () => openLibraryAlbum(context, album),
-  );
-}
-
-/// Opens a Library album as the Library's album grid does.
-Future<void> openLibraryAlbum(
-  BuildContext context,
-  LibraryBrowseEntry album,
-) async {
-  await pushCardPage<void>(
-    context,
-    (_) => album.source == 'mixed'
-        ? LibraryMixScreen.album(album: album)
-        : album.source == 'local'
-        ? LocalAlbumScreen(
-            albumName: album.name,
-            artistName: album.artist,
-            coverPath: album.cover,
-            loadTracks: () async => [
-              for (final row
-                  in await LibraryDatabase.instance
-                      .getQueueLocalAlbumTracksByKey(album.key))
-                LocalLibraryItem.fromJson(row),
-            ],
-          )
-        : DownloadedAlbumScreen(
-            albumName: album.name,
-            artistName: album.artist,
-            coverUrl: album.cover,
-          ),
-  );
 }
 
 int _decodeWidth(BuildContext context, double size) {

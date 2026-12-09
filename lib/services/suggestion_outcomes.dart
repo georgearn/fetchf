@@ -1,9 +1,9 @@
 import 'dart:async';
+import 'package:mornye/services/library_mixes.dart';
 
 import 'package:flutter/foundation.dart'
     show ValueListenable, ValueNotifier, visibleForTesting;
 import 'package:mornye/services/autoplay_personalization.dart';
-import 'package:mornye/services/library_mixes.dart' show LibraryMixKind;
 import 'package:mornye/services/listening_statistics.dart' show listeningDay;
 import 'package:mornye/services/sqlite_helpers.dart' as sqlite;
 import 'package:mornye/utils/logger.dart';

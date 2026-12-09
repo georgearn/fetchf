@@ -30,7 +30,6 @@ import 'package:mornye/widgets/playlist_picker_sheet.dart';
 import 'package:mornye/widgets/animation_utils.dart';
 import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
 import 'package:mornye/widgets/cached_cover_image.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
 import 'package:mornye/widgets/motion_header_banner.dart';
 import 'package:mornye/widgets/track_card.dart';
 import 'package:mornye/widgets/track_list_tile.dart';
@@ -408,26 +407,14 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
         if (isDesktopPlatform)
           HeaderToolbarActions(
             actions: (context, ref) => [
-              ?linkDownloadOnDesktopAction(
-                context,
-                ref,
-                _tracks,
-                service: _recommendedDownloadService(),
-                playlistName: _playlistName,
-              ),
+              
             ],
           )
         else
           // Share stays a button; the playlist's other actions share More.
           Consumer(
             builder: (toolbar, ref, _) {
-              final onDesktop = linkDownloadOnDesktopAction(
-                toolbar,
-                ref,
-                _tracks,
-                service: _recommendedDownloadService(),
-                playlistName: _playlistName,
-              );
+              const ContextMenuAction? onDesktop = null;
               return HeaderShareMore(
                 onShare: _tracks.isEmpty ? null : () => _sharePlaylist(toolbar),
                 onMore: (button) =>

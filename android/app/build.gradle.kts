@@ -155,7 +155,7 @@ android {
     defaultConfig {
         applicationId = "com.zarz.mornye"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        minSdk = flutter.minSdkVersion
+        minSdk = 33
         targetSdk = 37
         versionCode = flutter.versionCode
         versionName = flutter.versionName

@@ -807,7 +807,6 @@ class _SearchSongCoverCell extends ConsumerWidget {
                         track: track,
                         size: 28,
                         dense: isDesktopPlatform,
-                        overArtwork: true,
                       ),
                     ),
                     if (isInLocalLibrary)

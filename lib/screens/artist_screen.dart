@@ -43,11 +43,8 @@ import 'package:mornye/utils/nav_bar_inset.dart';
 import 'package:mornye/utils/provider_resource_ids.dart';
 import 'package:mornye/utils/ttl_cache.dart';
 import 'package:mornye/screens/album_screen.dart';
-import 'package:mornye/screens/downloaded_album_screen.dart';
-import 'package:mornye/screens/local_album_screen.dart';
 import 'package:mornye/services/artist_snapshot_store.dart';
 import 'package:mornye/services/history_database.dart';
-import 'package:mornye/services/library_database.dart';
 import 'package:mornye/utils/logger.dart';
 import 'package:mornye/screens/extension_collection_screens.dart'
     show ExtensionAlbumScreen;
@@ -527,51 +524,9 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
     );
   }
 
-  /// Opens a saved page's album from this device when it is there, since
-  /// the provider cannot be reached.
-  Future<bool> _openLibraryAlbum(ArtistAlbum album, TappedCard card) async {
-    try {
-      for (final artist in {widget.artistName, album.artists}) {
-        final downloaded = await HistoryDatabase.instance.getAlbumTracks(
-          album.name,
-          artist,
-        );
-        if (!mounted) return true;
-        if (downloaded.isNotEmpty) {
-          await pushCardPage<void>(
-            context,
-            (_) => DownloadedAlbumScreen(
-              albumName: album.name,
-              artistName: artist,
-              coverUrl: album.coverUrl,
-            ),
-            card: card,
-          );
-          return true;
-        }
-        final local = await LibraryDatabase.instance.getQueueLocalAlbumTracks(
-          album.name,
-          artist,
-        );
-        if (!mounted) return true;
-        if (local.isNotEmpty) {
-          await pushCardPage<void>(
-            context,
-            (_) => LocalAlbumScreen(
-              albumName: album.name,
-              artistName: artist,
-              tracks: local.map(LocalLibraryItem.fromJson).toList(),
-            ),
-            card: card,
-          );
-          return true;
-        }
-      }
-    } catch (error) {
-      _log.w('Could not look up a saved album: ${error.runtimeType}');
-    }
-    return false;
-  }
+  /// FetchF has no saved-album pages: an album opens from its provider.
+  Future<bool> _openLibraryAlbum(ArtistAlbum album, TappedCard card) async =>
+      false;
 
   bool _onAlbumsScroll(ScrollNotification notification) {
     final advancing = switch (notification) {

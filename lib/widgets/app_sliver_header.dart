@@ -329,10 +329,7 @@ class AppSliverHeader extends StatelessWidget {
     // A Mornye tab root on a phone has nothing in its toolbar row, so the
     // large title starts right under the status bar, as on iOS.
     final titleLed =
-        context.isMornye &&
-        !isDesktopPlatform &&
-        !_showLeading &&
-        (actions?.isEmpty ?? true);
+        !isDesktopPlatform && !_showLeading && (actions?.isEmpty ?? true);
     late final lineHeight = _titleLineHeight(
       context,
       title,
@@ -346,6 +343,10 @@ class AppSliverHeader extends StatelessWidget {
         ? math.max(shortened, AppTokens.standard.headerExpandedHeight)
         : context.isMornye && isDesktopPlatform
         ? shortened - _mornyeDesktopRootLift
+        : context.isMornye
+        // The toolbar row plus the title's own line: measured from the text,
+        // not a fixed height, so the title follows the status bar's inset.
+        ? kToolbarHeight + lineHeight + tokens.gapLg
         : shortened;
     // A Mornye computer's tab root keeps no bar either: its title leaves
     // with the page, as on the reference app's Home and Radio.

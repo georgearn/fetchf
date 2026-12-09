@@ -24,9 +24,7 @@ import 'package:mornye/widgets/settings_group.dart';
 import 'package:mornye/widgets/settings_percent_slider.dart';
 import 'package:mornye/widgets/app_icon.dart';
 import 'package:mornye/widgets/app_sliver_header.dart';
-import 'package:mornye/widgets/beta_badge.dart';
 import 'package:mornye/widgets/custom_font_setting.dart';
-import 'package:mornye/widgets/desktop/desktop_window_controls.dart';
 
 part 'appearance_settings_page_widgets.dart';
 
@@ -44,39 +42,6 @@ class AppearanceSettingsPage extends ConsumerWidget {
         body: CustomScrollView(
           slivers: [
             AppSliverHeader.page(title: context.l10n.appearanceTitle),
-
-            if (isDesktopPlatform)
-              const SliverToBoxAdapter(
-                child: SettingsGroup(children: [DesktopWindowModeSetting()]),
-              ),
-
-            ...settingsSectionSlivers(
-              title: context.l10n.appearanceStyle,
-              children: [
-                for (final style in AppThemeStyle.values)
-                  // The standard row, so the pair lines up with every other
-                  // Settings row.
-                  SettingsItem(
-                    title: style == AppThemeStyle.mornye
-                        ? 'Mornye'
-                        : 'Material',
-                    titleTrailing: style == AppThemeStyle.mornye
-                        ? const BetaBadge()
-                        : null,
-                    icon: style == AppThemeStyle.mornye
-                        ? Icons.music_note_outlined
-                        : Icons.palette_outlined,
-                    trailing: SettingsChoiceMark(
-                      selected: themeSettings.style == style,
-                      icon: Icons.check_circle,
-                    ),
-                    selected: themeSettings.style == style,
-                    onTap: () =>
-                        ref.read(themeProvider.notifier).setStyle(style),
-                    showDivider: style != AppThemeStyle.values.last,
-                  ),
-              ],
-            ),
 
             // The preview draws a phone's tab bar, which the desktop window
             // does not have, so a computer's Settings leaves it out.

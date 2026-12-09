@@ -101,7 +101,10 @@ QueueSwipeActions queueEntrySwipe(
   MusicPlayerController controller,
   MediaItem item,
 ) => QueueSwipeActions(
-  ({required playNext}) => controller.playQueuedItemNext(item),
+  ({required playNext}) async {
+    await controller.playQueuedItemNext(item);
+    return true;
+  },
   addToQueue: false,
 );
 

@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:mornye/services/ffmpeg_models.dart';
 import 'package:mornye/services/ffmpeg_replaygain.dart';
-import 'package:mornye/services/music_player_service.dart';
 import 'package:mornye/services/platform_bridge.dart';
 import 'package:mornye/utils/file_access.dart';
 import 'package:mornye/utils/logger.dart';
@@ -226,7 +225,6 @@ class ReplayGainService {
         }
       }
 
-      refreshPlaybackNormalization(filePath);
       _log.i('ReplayGain tags updated and verified: $filePath');
       return true;
     } catch (e) {

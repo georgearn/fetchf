@@ -10,7 +10,6 @@ import 'package:mornye/providers/library_artist_songs_provider.dart';
 import 'package:mornye/providers/settings_provider.dart';
 import 'package:mornye/routes/mornye_zoom_route.dart';
 import 'package:mornye/screens/artist_screen.dart';
-import 'package:mornye/screens/library_artist_screen.dart';
 import 'package:mornye/services/artist_snapshot_store.dart';
 import 'package:mornye/services/connectivity_monitor.dart';
 import 'package:mornye/screens/album_screen.dart';
@@ -355,10 +354,6 @@ Future<void> _openArtistWithoutCatalog(
       _showUnavailable(context, context.l10n.trackArtist);
       return;
     }
-    pushViaPreferredNavigator(
-      context,
-      (context) => LibraryArtistScreen(artist: artist),
-    );
     return;
   }
   pushViaPreferredNavigator(

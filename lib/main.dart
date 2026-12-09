@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:mornye/services/audio_file_open_service.dart';
-import 'package:audio_service/audio_service.dart' show AudioService;
 import 'package:crypto/crypto.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
@@ -15,15 +14,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mornye/app.dart';
 import 'package:mornye/constants/app_info.dart';
 import 'package:mornye/controllers/extension_auth_launcher.dart';
-import 'package:mornye/l10n/supported_locales.dart';
 import 'package:mornye/models/library_database_models.dart';
 import 'package:mornye/models/settings.dart';
 import 'package:mornye/models/theme_settings.dart';
 import 'package:mornye/providers/download_queue_provider.dart';
 import 'package:mornye/providers/extension_provider.dart';
 import 'package:mornye/providers/local_library_provider.dart';
-import 'package:mornye/providers/media_kinds_wiring.dart';
-import 'package:mornye/providers/music_player_provider.dart';
 import 'package:mornye/providers/runtime_profile_provider.dart';
 import 'package:mornye/providers/settings_provider.dart';
 import 'package:mornye/providers/theme_provider.dart';
@@ -33,41 +29,19 @@ import 'package:mornye/services/share_intent_service.dart';
 import 'package:mornye/services/cover_cache_manager.dart';
 import 'package:mornye/services/track_artwork_folder.dart';
 import 'package:mornye/services/app_state_database.dart';
-import 'package:mornye/services/app_navigation_service.dart';
 import 'package:mornye/services/app_orientation.dart';
 import 'package:mornye/services/activity_attachment.dart';
 import 'package:mornye/services/app_crash_service.dart';
-import 'package:mornye/services/background_favorites.dart';
 import 'package:mornye/services/desktop_deep_links.dart';
 import 'package:mornye/services/desktop_diagnostics.dart';
 import 'package:mornye/services/desktop_library_watcher.dart';
-import 'package:mornye/services/media_kit_playback_deck.dart';
-import 'package:mornye/services/link/desktop/link_desktop_host.dart';
-import 'package:mornye/services/link/desktop/link_phone_playback.dart';
-import 'package:mornye/services/link/features/link_phone_features.dart';
-import 'package:mornye/services/link/features/link_remote_playback.dart';
-import 'package:mornye/services/link/link_client_api.dart';
-import 'package:mornye/services/link/link_source_presence.dart';
-import 'package:mornye/services/link/together/link_together_controller.dart';
-import 'package:mornye/services/music_player_service.dart';
-import 'package:mornye/services/playback_notification.dart';
-import 'package:mornye/services/player_widget_service.dart';
-import 'package:mornye/screens/now_playing_screen.dart';
 import 'package:mornye/utils/desktop_platform.dart';
 import 'package:mornye/utils/android_tv.dart';
 import 'package:mornye/utils/local_library_scan_prefs.dart';
 import 'package:mornye/utils/logger.dart';
 import 'package:mornye/utils/raster_snapshots.dart';
 import 'package:mornye/utils/view_display.dart';
-import 'package:mornye/widgets/desktop/desktop_commands.dart'
-    show restoreDesktopSidebar;
-import 'package:mornye/widgets/desktop/desktop_inspector.dart'
-    show bindDesktopFullScreenLyrics;
-import 'package:mornye/widgets/desktop/desktop_table_columns.dart'
-    show restoreDesktopSongsColumns;
 import 'package:mornye/widgets/desktop/desktop_wheel_smoother.dart';
-import 'package:mornye/widgets/desktop/desktop_window.dart'
-    show listenDesktopWindowFullScreen;
 
 final _log = AppLogger('Main');
 _StartupBenchmark? _startupBenchmark;
@@ -113,14 +87,6 @@ void main() {
       final desktopDiagnostics = DesktopDiagnostics.initialize();
       Future<(InstallationState?, Object?)>? installMarker;
       if (Platform.isAndroid) {
-        // A media service can start the engine before MainActivity registers
-        // the backend and platform channels. Calls made earlier would fail or
-        // never be answered, leaving extensions uninitialized. Playback has
-        // its channels on the engine, so a car's media browser that started
-        // the app can browse and play at once.
-        if (!isActivityAttached(binding)) {
-          unawaited(_startBackgroundPlayback());
-        }
         await waitForActivityAttachment(binding);
         unawaited(RasterSnapshots.start());
         // Overlap the install marker IPC with preferences and orientation.
@@ -138,7 +104,6 @@ void main() {
       final dynamicColors = DynamicColors.request();
       // Awaited before runApp, which reports a failure once.
       final orientation = _initializeOrientation()..ignore();
-      if (isDesktopPlatform) MediaKitPlaybackDeck.releaseOutputsOnExit();
       LicenseRegistry.addLicense(() async* {
         yield LicenseEntryWithLineBreaks(
           const [AppInfo.appName],
@@ -229,15 +194,6 @@ void main() {
         bootstrapSettings = loadBootstrapSettings(prefs);
         safValidation = _startSafTreeValidation(bootstrapSettings);
       }
-      musicPlayerRuntime.configure(bootstrapSettings);
-      installMediaKindPlayback();
-      if (Platform.isAndroid) {
-        AudioService.setAndroidBrowserStartHandler(_startBrowserPlayback);
-      }
-      if (isDesktopPlatform) {
-        restoreDesktopSidebar(prefs);
-        restoreDesktopSongsColumns(prefs);
-      }
       final bootstrapTheme = loadBootstrapThemeSettings(prefs);
       final initialSafValidation = safValidation == null
           ? null
@@ -272,32 +228,6 @@ void main() {
             ),
             initialThemeSettingsProvider.overrideWithValue(bootstrapTheme),
             initialDynamicColorsProvider.overrideWithValue(dynamicColors),
-            // While the paired desktop plays in the phone's place, the
-            // player screens show and drive it; on the desktop, the phone
-            // it follows.
-            activeRemotePlaybackProvider.overrideWith(
-              (ref) =>
-                  ref.watch(linkRemotePlaybackProvider) ??
-                  ref.watch(linkFollowedPhonePlaybackProvider),
-            ),
-            // Playing together, this phone sounds while its screens show
-            // the computer: its volume controls stay its own.
-            soundsBesideRemoteProvider.overrideWith(
-              (ref) => ref.watch(
-                linkPlayTogetherProvider.select((state) => state.active),
-              ),
-            ),
-            // Also while songs transfer, so the computer can still ask for
-            // this phone's files and hear how a transfer stands, and while
-            // the two play together.
-            linkKeepConnectedProvider.overrideWith(
-              (ref) =>
-                  ref.watch(linkRemotePlaybackProvider) != null ||
-                  ref.watch(linkPhoneTransfersActiveProvider) ||
-                  ref.watch(
-                    linkPlayTogetherProvider.select((state) => state.active),
-                  ),
-            ),
           ],
           child: EagerInitialization(
             child: MornyeApp(
@@ -306,32 +236,6 @@ void main() {
           ),
         ),
       );
-      musicPlayerRuntime.prepareCovers();
-      // Waits until startup settles, then analyzes how songs sound for
-      // Autoplay. Media browsers that start without the app shell skip it.
-      musicPlayerRuntime.startSongAnalysis();
-      if (Platform.isAndroid || Platform.isIOS) {
-        unawaited(
-          PlayerWidgetService.instance.initialize((command) async {
-            await restorePersistedPlaybackSession();
-            final handler = await initMusicPlayer();
-            if (command == 'open') {
-              await WidgetsBinding.instance.endOfFrame;
-              final navigator =
-                  AppNavigationService.rootNavigatorKey.currentState;
-              if (navigator != null && handler.mediaItem.value != null) {
-                unawaited(
-                  navigator.push<void>(
-                    NowPlayingRoute(child: const NowPlayingScreen()),
-                  ),
-                );
-              }
-            } else {
-              await PlayerWidgetService.control(handler, command);
-            }
-          }),
-        );
-      }
     },
     (error, stack) {
       _log.e('Uncaught zone error: $error');
@@ -411,52 +315,6 @@ class _StartupBenchmark {
       '${support.path}/core-backend-probe-result.json',
     ).writeAsString(jsonEncode({'pid': pid, ...result}), flush: true);
   }
-}
-
-/// The player, its saved session and the media controls, from the stored
-/// settings, for a media browser such as Android Auto that starts the app
-/// without an Activity. The app shell takes the controls over once it opens.
-Future<void> _startBackgroundPlayback() async {
-  try {
-    final prefs = await SharedPreferences.getInstance();
-    // An Activity that attached meanwhile runs the full startup instead.
-    if (isActivityAttached(WidgetsBinding.instance)) return;
-    final settings = loadBootstrapSettings(prefs);
-    final runtime = musicPlayerRuntime
-      ..configure(settings)
-      ..prepareCovers();
-    final l10n = appLocalizationsFor(settings.locale);
-    runtime.updateStrings(
-      unknownTitle: l10n.unknownTitle,
-      unknownArtist: l10n.unknownArtist,
-    );
-    final dependencies = runtime.dependencies;
-    runtime.configureBackgroundNotification(
-      presentation: PlaybackNotification(
-        mornye: loadBootstrapThemeSettings(prefs).style == AppThemeStyle.mornye,
-        favoriteLabel: l10n.trackOptionAddToLoved,
-        unfavoriteLabel: l10n.trackOptionRemoveFromLoved,
-        shuffleOnLabel: l10n.nowPlayingShuffleOn,
-        shuffleOffLabel: l10n.nowPlayingPlayInOrder,
-      ),
-      favorites: BackgroundFavorites(
-        library: dependencies.libraryDatabase,
-        history: dependencies.historyDatabase,
-        collections: dependencies.collectionsDatabase,
-        covers: dependencies.coverStore,
-      ),
-    );
-    installMediaKindPlayback();
-    AudioService.setAndroidBrowserStartHandler(_startBrowserPlayback);
-    await _startBrowserPlayback();
-  } catch (error, stack) {
-    _log.e('Failed to start playback without the app open', error, stack);
-  }
-}
-
-Future<void> _startBrowserPlayback() async {
-  await musicPlayerRuntime.restoreSession();
-  await musicPlayerRuntime.initialize();
 }
 
 /// Resolves Android TV, then the orientation, alongside the other startup
@@ -660,8 +518,6 @@ class _EagerInitializationState extends ConsumerState<EagerInitialization>
   DesktopLibraryWatcher? _desktopLibraryWatcher;
   ProviderSubscription<bool>? _desktopLibraryWatchSub;
   ProviderSubscription<List<LocalLibrarySource>>? _desktopLibrarySourcesSub;
-  ProviderSubscription<Object?>? _stationMovesSub;
-  void Function()? _browserStartsUndo;
 
   @override
   void initState() {
@@ -680,21 +536,9 @@ class _EagerInitializationState extends ConsumerState<EagerInitialization>
             (_) => unawaited(_completeExtensionCallback()),
           );
       // After the callback subscription, so a launch URL is not missed.
-      if (isDesktopPlatform) {
-        _desktopDeepLinks = DesktopDeepLinks()..start();
-        listenDesktopWindowFullScreen();
-        bindDesktopFullScreenLyrics();
-        // Starts the Mornye Link server when the owner turned it on.
-        ref.read(linkDesktopHostProvider);
-        // Hides a phone's songs while it is not connected.
-        ref.read(linkSourcePresenceProvider);
-      }
       _initializeAppServices();
       _initializeExtensions();
       _initializeDeferredProviders();
-      installAppPodcastChapters(ref);
-      _stationMovesSub = watchStationMoves(ref);
-      _browserStartsUndo = noteBrowserStarts(ref);
     });
   }
 
@@ -709,8 +553,6 @@ class _EagerInitializationState extends ConsumerState<EagerInitialization>
     _extensionAuthCallbackSubscription?.cancel();
     unawaited(_desktopDeepLinks?.dispose());
     _desktopLibraryWatchSub?.close();
-    _stationMovesSub?.close();
-    _browserStartsUndo?.call();
     _stopDesktopLibraryWatcher();
     NotificationService().verificationNotifications.setHandler(null);
     super.dispose();

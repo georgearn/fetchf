@@ -28,7 +28,6 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:device_info_plus/device_info_plus.dart';
-import 'package:mornye/services/link/client/link_client_controller.dart';
 import 'package:mornye/services/local_network_access.dart';
 import 'package:mornye/services/saf_migration_prompt_store.dart';
 import 'package:mornye/services/setup_progress_store.dart';
@@ -95,12 +94,9 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
       ? (_asksNearby ? 6 : 5)
       : 4;
 
-  /// Android 17 asks for Nearby devices before LAN access, which Mornye Link
-  /// and network storage need. Earlier releases allow it without asking.
-  bool get _asksNearby =>
-      _platform == TargetPlatform.android &&
-      !isAndroidTv &&
-      _androidSdkVersion >= 37;
+  /// FetchF has no local-network features, so it never asks for Nearby
+  /// devices.
+  bool get _asksNearby => false;
 
   void _setState(VoidCallback fn) => setState(fn);
 
@@ -373,10 +369,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen>
     setState(() => _isLoading = true);
     try {
       await _saveProgress();
-      // Through Link, so discovery that found nothing without it starts over.
-      await ref
-          .read(linkClientControllerProvider.notifier)
-          .requestLocalNetworkAccess();
       if (mounted) setState(() => _nearbyGranted = true);
     } on LocalNetworkPermissionException {
       if (!mounted) return;

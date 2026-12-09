@@ -43,7 +43,6 @@ import 'package:mornye/widgets/animation_utils.dart';
 import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
 import 'package:mornye/widgets/playlist_picker_sheet.dart';
 import 'package:mornye/widgets/cross_extension_share_sheet.dart';
-import 'package:mornye/widgets/link/link_actions.dart';
 import 'package:mornye/widgets/track_card.dart';
 import 'package:mornye/widgets/track_list_tile.dart';
 import 'package:mornye/utils/desktop_platform.dart';
@@ -734,12 +733,7 @@ class _AlbumScreenState extends ConsumerState<AlbumScreen>
               if (isDesktopPlatform)
                 HeaderToolbarActions(
                   actions: (toolbar, ref) => [
-                    ?linkDownloadOnDesktopAction(
-                      toolbar,
-                      ref,
-                      tracks,
-                      service: _recommendedDownloadService(),
-                    ),
+                    
                     ContextMenuAction(
                       icon: Icons.open_in_new_rounded,
                       label: context.l10n.openInOtherServices,
@@ -752,12 +746,7 @@ class _AlbumScreenState extends ConsumerState<AlbumScreen>
                 // Share stays a button; the album's other actions share More.
                 Consumer(
                   builder: (toolbar, ref, _) {
-                    final onDesktop = linkDownloadOnDesktopAction(
-                      toolbar,
-                      ref,
-                      tracks,
-                      service: _recommendedDownloadService(),
-                    );
+                    const ContextMenuAction? onDesktop = null;
                     return HeaderShareMore(
                       onShare: () => _shareAlbum(tracks, artistName),
                       onMore: (button) => _showAlbumMenu(
