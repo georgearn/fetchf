@@ -5,6 +5,7 @@ name: Watch upstream
 # .github/upstream-watch-paths.txt. When something changed, one issue lists
 # the commits and files. After porting, put the upstream commit you reviewed
 # into .github/upstream-synced to start the next check from there.
+# With issues off, the list goes to the run summary and the run fails.
 
 on:
   schedule:
@@ -73,12 +74,7 @@ jobs:
             echo "After porting, write \`$head\` into \`.github/upstream-synced\`."
           } > body.md
 
-          title="Upstream changes to review"
-          number=$(gh issue list --state open --search "\"$title\" in:title" \
-            --json number --jq '.[0].number // empty')
-          if [ -n "$number" ]; then
-            gh issue edit "$number" --body-file body.md
-            echo "Updated issue #$number"
-          else
-            gh issue create --title "$title" --body-file body.md
-          fi
+          # Issues are off in this fork; notify.sh then puts the list in the
+          # run summary and fails the run, so GitHub sends a notification.
+          NOTIFY_MODE=edit bash .github/scripts/notify.sh \
+            "Upstream changes to review" body.md
