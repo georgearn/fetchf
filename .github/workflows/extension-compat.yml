@@ -73,6 +73,7 @@ jobs:
       - name: Fetch Mornye
         run: |
           git remote add upstream https://github.com/mornyeapp/Mornye.git
+          git remote set-url --push upstream no-push
           git fetch --quiet --depth=1 --no-tags upstream main
 
       - name: Check FetchF against Mornye and the registries
