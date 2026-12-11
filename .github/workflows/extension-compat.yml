@@ -1,0 +1,101 @@
+name: Extension compatibility
+
+# FetchF fetches through extensions, and the app refuses an extension
+# that needs a newer app version or runtime feature than FetchF reports.
+# Mornye moves on and extension authors follow it, so this keeps that
+# from breaking fetching without notice:
+# - daily and by hand, scripts/check_extension_compat.py compares
+#   FetchF with Mornye and with every extension in the registries listed
+#   in .github/extension-registries.txt, and reports any gap;
+# - on pushes and pull requests that touch the fetching code, the
+#   extension runtime and network tests run.
+
+on:
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "rust_backend/**"
+      - "lib/constants/app_info.dart"
+      - "scripts/check_extension_compat.py"
+      - ".github/extension-registries.txt"
+      - ".github/workflows/extension-compat.yml"
+  pull_request:
+    paths:
+      - "rust_backend/**"
+      - "lib/constants/app_info.dart"
+      - "scripts/check_extension_compat.py"
+      - ".github/extension-registries.txt"
+      - ".github/workflows/extension-compat.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  runtime-tests:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Activate pinned Rust toolchain
+        working-directory: rust_backend
+        run: rustup show
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust_backend/target
+          key: rust-test-${{ hashFiles('rust_backend/Cargo.lock', 'rust_backend/rust-toolchain.toml') }}
+          restore-keys: rust-test-
+
+      - name: Test the extension runtime and networking
+        working-directory: rust_backend
+        run: cargo test --locked -p mornye-extensions -p mornye-network
+
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Mornye
+        run: |
+          git remote add upstream https://github.com/mornyeapp/Mornye.git
+          git fetch --quiet --depth=1 --no-tags upstream main
+
+      - name: Check FetchF against Mornye and the registries
+        id: check
+        run: |
+          set +e
+          python3 scripts/check_extension_compat.py \
+            --upstream-ref upstream/main --report "$RUNNER_TEMP/compat.md"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/compat.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # 1: an extension or registry can't be used. 2: Mornye is ahead,
+      # which extensions are likely to follow.
+      - name: Report
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.check.outputs.status }}
+          EVENT: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$EVENT" = schedule ] || [ "$EVENT" = workflow_dispatch ]; then
+            { echo "Run: $RUN_URL"; echo; cat "$RUNNER_TEMP/compat.md"; } > "$RUNNER_TEMP/body.md"
+            NOTIFY_MODE=edit GITHUB_STEP_SUMMARY=/dev/null bash .github/scripts/notify.sh \
+              "Extensions need attention" "$RUNNER_TEMP/body.md"
+          fi
+          if [ "$STATUS" = 1 ]; then
+            echo "::error title=Extensions blocked::An extension or registry can't be used by FetchF; see the summary."
+            exit 1
+          fi
+          echo "::warning title=Mornye is ahead::Mornye reports a newer app version or runtime feature; see the summary."

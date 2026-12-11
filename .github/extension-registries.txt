@@ -1,0 +1,4 @@
+# Extension registries FetchF fetches with, one per line, written as in
+# the app's Repo tab: a GitHub repository URL or a direct registry.json
+# URL. scripts/check_extension_compat.py checks every JavaScript
+# extension in them against what FetchF provides.

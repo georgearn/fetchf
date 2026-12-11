@@ -21,6 +21,23 @@ git diff HEAD upstream/main -- <paths below>
 Merge a path only if it changed upstream and FetchF has not diverged there.
 Paths marked (diverged) were edited here, so port the upstream change by hand.
 
+## Keeping extensions working
+
+The app refuses an extension that needs a newer app version
+(`minAppVersion`) or runtime feature (`requiredRuntimeFeatures`) than
+FetchF reports in `lib/constants/app_info.dart` and
+`SUPPORTED_RUNTIME_FEATURES` in
+`rust_backend/crates/extensions/src/environment.rs`. A daily GitHub
+Action (`.github/workflows/extension-compat.yml`, running
+`scripts/check_extension_compat.py`) compares these with Mornye and
+with every extension in the registries listed in
+`.github/extension-registries.txt`, and reports a gap before it stops
+fetching. The same workflow runs the extension runtime and network
+tests on every change to `rust_backend/`.
+
+Raise `AppInfo.version` only once FetchF provides everything that
+Mornye version gives extensions.
+
 ## Extensions
 
 - `rust_backend/crates/extensions/` : the JS runtime, extension loading, the store and repository code
