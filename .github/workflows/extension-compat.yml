@@ -34,6 +34,11 @@ permissions:
   contents: read
   issues: write
 
+env:
+  # gh picks the "upstream" remote over origin when both exist, so pin
+  # every gh call to this fork.
+  GH_REPO: ${{ github.repository }}
+
 jobs:
   runtime-tests:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
