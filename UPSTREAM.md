@@ -5,10 +5,17 @@ fetching files, so when checking upstream for changes, look at these paths
 and ignore the rest (player, radio, podcasts, lyrics, Link, Cast, desktop,
 themes, home feeds).
 
-A weekly GitHub Action (`.github/workflows/upstream-watch.yml`) does this check and
-opens an issue when the watched paths changed. Its path list is
-`.github/upstream-watch-paths.txt`; keep it in step with this file. After
-porting, write the upstream commit you reviewed into `.github/upstream-synced`.
+A GitHub Action (`.github/workflows/upstream-sync.yml`, running
+`.github/scripts/port-upstream.sh`) brings these changes in. For each new
+upstream commit that touches a path in `.github/upstream-watch-paths.txt`
+(keep it in step with this file), it applies only the changes to those
+paths, checks the result (Rust tests, Dart analysis), pushes it to `main`
+and starts an APK build. Commits about the removed converter are skipped.
+If a commit doesn't apply, nothing is pushed and the run fails with the
+commit and files to port by hand. After porting by hand, write the upstream
+commit you reached into `.github/upstream-synced`; the next run starts from
+there. The workflow is started by hand several times a day, with a daily
+timer as a fallback.
 
 To check by hand:
 
@@ -27,7 +34,7 @@ The app refuses an extension that needs a newer app version
 (`minAppVersion`) or runtime feature (`requiredRuntimeFeatures`) than
 FetchF reports in `lib/constants/app_info.dart` and
 `SUPPORTED_RUNTIME_FEATURES` in
-`rust_backend/crates/extensions/src/environment.rs`. A daily GitHub
+`rust_backend/crates/extensions/src/environment.rs`. A weekly GitHub
 Action (`.github/workflows/extension-compat.yml`, running
 `scripts/check_extension_compat.py`) compares these with Mornye and
 with every extension in the registries listed in

@@ -1,0 +1,116 @@
+name: Upstream sync
+
+# Brings upstream mornyeapp/Mornye changes to the fetching code into
+# FetchF. FetchF removed most of Mornye, so instead of a merge each new
+# upstream commit that touches a path in .github/upstream-watch-paths.txt
+# is applied with only its changes to those paths (see
+# .github/scripts/port-upstream.sh). The ported code is checked (Rust
+# tests, Dart analysis), pushed to main, and an APK build is started.
+# If an upstream commit doesn't apply, nothing is pushed and the run
+# fails with the commit and files to port by hand in its summary.
+#
+# Started by hand (workflow_dispatch) on a schedule kept outside GitHub,
+# because GitHub's own timer in forks runs hours late or not at all.
+# The daily timer below stays as a fallback.
+
+on:
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+env:
+  # gh picks the "upstream" remote over origin when both exist, so pin
+  # every gh call to this fork.
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fetch Mornye
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/mornyeapp/Mornye.git
+          git remote set-url --push upstream no-push
+          git fetch --quiet --no-tags upstream main
+
+      - name: Port upstream fetching changes
+        id: port
+        run: |
+          set +e
+          REPORT="$RUNNER_TEMP/report.md" bash .github/scripts/port-upstream.sh
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Activate pinned Rust toolchain
+        if: steps.port.outputs.rust == 'true'
+        working-directory: rust_backend
+        run: rustup show
+
+      - uses: actions/cache@v4
+        if: steps.port.outputs.rust == 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust_backend/target
+          key: rust-test-${{ hashFiles('rust_backend/Cargo.lock', 'rust_backend/rust-toolchain.toml') }}
+          restore-keys: rust-test-
+
+      - name: Test the extension runtime and networking
+        if: steps.port.outputs.rust == 'true'
+        working-directory: rust_backend
+        run: cargo test --locked -p mornye-extensions -p mornye-network
+
+      - uses: subosito/flutter-action@v2
+        if: steps.port.outputs.dart == 'true'
+        with:
+          channel: stable
+          flutter-version-file: .fvmrc
+          cache: true
+
+      - name: Analyze the Dart code
+        if: steps.port.outputs.dart == 'true'
+        run: |
+          flutter pub get
+          dart scripts/gen_l10n.dart
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Push to main
+        if: steps.port.outputs.changed == 'true'
+        run: git push origin HEAD:main
+
+      # Pushes made with the workflow token start no workflows, so start
+      # the APK build here.
+      - name: Start the APK build
+        if: steps.port.outputs.changed == 'true' && (steps.port.outputs.rust == 'true' || steps.port.outputs.dart == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run android.yml --ref main
+
+      - name: Report a failed sync
+        if: failure() || steps.port.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { echo "Run: $RUN_URL"; echo; cat "$RUNNER_TEMP/report.md" 2>/dev/null || echo "The sync failed; see the run log."; } \
+            > "$RUNNER_TEMP/body.md"
+          NOTIFY_MODE=edit GITHUB_STEP_SUMMARY=/dev/null bash .github/scripts/notify.sh \
+            "Upstream sync needs attention" "$RUNNER_TEMP/body.md"

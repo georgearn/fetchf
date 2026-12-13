@@ -4,7 +4,7 @@ name: Extension compatibility
 # that needs a newer app version or runtime feature than FetchF reports.
 # Mornye moves on and extension authors follow it, so this keeps that
 # from breaking fetching without notice:
-# - daily and by hand, scripts/check_extension_compat.py compares
+# - weekly and by hand, scripts/check_extension_compat.py compares
 #   FetchF with Mornye and with every extension in the registries listed
 #   in .github/extension-registries.txt, and reports any gap;
 # - on pushes and pull requests that touch the fetching code, the
@@ -12,7 +12,7 @@ name: Extension compatibility
 
 on:
   schedule:
-    - cron: "47 6 * * *"
+    - cron: "47 6 * * 1"
   workflow_dispatch:
   push:
     branches: [main]
