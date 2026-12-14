@@ -20,7 +20,6 @@ internal object SharedEngineChannels {
     fun configure(context: Context, engine: FlutterEngine) {
         engine.plugins.add(LocalNetworkPlugin())
         engine.plugins.add(MusicHapticsPlugin())
-        engine.plugins.add(LockScreenStatePlugin())
         registerPlaybackBackend(context, MethodChannel(engine.dartExecutor.binaryMessenger, BACKEND_CHANNEL))
         MethodChannel(engine.dartExecutor.binaryMessenger, COVERS_CHANNEL).setMethodCallHandler { call, result ->
             if (call.method == "provider") {
