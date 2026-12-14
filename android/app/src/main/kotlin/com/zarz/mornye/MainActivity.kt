@@ -396,7 +396,6 @@ class MainActivity: FlutterFragmentActivity() {
         requestHighestRefreshRate()
         handleVerificationNotificationIntent(intent)
         handleExtensionOAuthIntent(intent)
-        PlayerWidgetBridge.handleIntent(intent)
     }
 
     /**
@@ -475,7 +474,6 @@ class MainActivity: FlutterFragmentActivity() {
         setIntent(intent)
         handleVerificationNotificationIntent(intent)
         handleExtensionOAuthIntent(intent)
-        PlayerWidgetBridge.handleIntent(intent)
     }
 
     internal fun reportLibraryScanError(path: String, operation: String, message: String) {
