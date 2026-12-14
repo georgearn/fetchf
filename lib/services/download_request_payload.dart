@@ -20,6 +20,7 @@ class DownloadRequestPayload {
   final String filenameFormat;
   final String quality;
   final bool embedMetadata;
+  final List<String> excludedDownloadTags;
   final String artistTagMode;
   final MetadataSeparators metadataSeparators;
   final bool embedLyrics;
@@ -82,6 +83,7 @@ class DownloadRequestPayload {
     required this.filenameFormat,
     this.quality = 'LOSSLESS',
     this.embedMetadata = true,
+    this.excludedDownloadTags = const [],
     this.artistTagMode = 'joined',
     this.metadataSeparators = const MetadataSeparators(),
     this.embedLyrics = true,
@@ -147,6 +149,8 @@ class DownloadRequestPayload {
       'filename_format': filenameFormat,
       'quality': quality,
       'embed_metadata': embedMetadata,
+      if (excludedDownloadTags.isNotEmpty)
+        'excluded_download_tags': excludedDownloadTags,
       'artist_tag_mode': artistTagMode,
       if (!metadataSeparators.isDefault)
         'metadata_separators': metadataSeparators.toJson(),
@@ -218,6 +222,7 @@ class DownloadRequestPayload {
       filenameFormat: filenameFormat,
       quality: quality,
       embedMetadata: embedMetadata,
+      excludedDownloadTags: excludedDownloadTags,
       artistTagMode: artistTagMode,
       metadataSeparators: metadataSeparators,
       embedLyrics: embedLyrics,
