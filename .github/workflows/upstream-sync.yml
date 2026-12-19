@@ -73,6 +73,19 @@ jobs:
           key: rust-test-${{ hashFiles('rust_backend/Cargo.lock', 'rust_backend/rust-toolchain.toml') }}
           restore-keys: rust-test-
 
+      # Upstream's crate changes can add or bump workspace dependencies.
+      # Their Cargo.lock also lists the crates FetchF removed, so it isn't
+      # ported; refresh this fork's own lock file for the new manifests.
+      - name: Refresh Cargo.lock
+        if: steps.port.outputs.rust == 'true'
+        working-directory: rust_backend
+        run: |
+          cargo update --workspace
+          if ! git diff --quiet Cargo.lock; then
+            git add Cargo.lock
+            git commit --quiet -m "chore: Refresh Cargo.lock for upstream crates"
+          fi
+
       - name: Test the extension runtime and networking
         if: steps.port.outputs.rust == 'true'
         working-directory: rust_backend

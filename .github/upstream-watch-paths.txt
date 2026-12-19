@@ -1,3 +1,4 @@
+rust_backend/Cargo.toml
 rust_backend/crates/extensions
 rust_backend/crates/providers
 rust_backend/crates/network
