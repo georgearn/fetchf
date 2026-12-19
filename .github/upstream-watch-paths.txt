@@ -54,3 +54,8 @@ lib/models/settings.g.dart
 lib/services/download_completion_audio.dart
 lib/services/download_connectivity_policy.dart
 lib/utils/desktop_folders.dart
+android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizationPolicy.kt
+android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerHistory.kt
+android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerMedia.kt
+android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerMetadata.kt
+android/app/src/test/kotlin/com/zarz/mornye/NativeFinalizationPolicyTest.kt
