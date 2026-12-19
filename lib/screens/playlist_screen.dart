@@ -165,12 +165,12 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
 
     final playlistId = widget.playlistId;
     if (playlistId != null) {
-      final providerId = _metadataProviderId(playlistId);
+      final providerId = resolvePreferredMetadataProviderId(
+        widget.metadataProviderId,
+        playlistId,
+      );
       if (providerId != null && providerId.isNotEmpty) {
-        return resolveEffectiveDownloadService(
-          providerId,
-          ref.read(extensionProvider),
-        );
+        return providerId;
       }
     }
 
@@ -180,14 +180,7 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
     }
 
     final trackId = _tracks.firstOrNull?.id ?? '';
-    final trackProviderId = legacyProviderIdFromResourceId(trackId);
-    if (trackProviderId != null) {
-      return resolveEffectiveDownloadService(
-        trackProviderId,
-        ref.read(extensionProvider),
-      );
-    }
-    return null;
+    return legacyProviderIdFromResourceId(trackId);
   }
 
   @override
@@ -708,7 +701,6 @@ class _PlaylistScreenState extends ConsumerState<PlaylistScreen>
       artistNameForPicker: _playlistName,
       recommendedService: _recommendedDownloadService(),
       playlistName: _playlistName,
-      resolveDefaultService: false,
     );
   }
 }
