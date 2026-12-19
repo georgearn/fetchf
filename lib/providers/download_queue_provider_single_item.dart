@@ -1755,6 +1755,7 @@ class _DownloadRun {
                   replayGainMetadataScanVersion:
                       lyricsAvailability.replayGainScanVersion,
                 ),
+                requestedTrack: item.track,
                 preserveTrackVariant: item.preserveQualityVariant,
                 existingFile: wasExisting,
               );
