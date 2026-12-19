@@ -49,3 +49,8 @@ lib/controllers/home_search_logic.dart
 android/app/src/main/kotlin/com/zarz/mornye/DownloadService.kt
 android/app/src/main/kotlin/com/zarz/mornye/NativeDownloadFinalizer.kt
 android/app/src/main/kotlin/com/zarz/mornye/ExtensionAuthCallbacks.kt
+lib/models/settings.dart
+lib/models/settings.g.dart
+lib/services/download_completion_audio.dart
+lib/services/download_connectivity_policy.dart
+lib/utils/desktop_folders.dart
