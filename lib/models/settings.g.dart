@@ -257,6 +257,13 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
         unknownValue: BorderlessTitleBarAutoHide.nowPlaying,
       ) ??
       BorderlessTitleBarAutoHide.nowPlaying,
+  desktopCloseBehavior:
+      $enumDecodeNullable(
+        _$DesktopCloseBehaviorEnumMap,
+        json['desktopCloseBehavior'],
+        unknownValue: DesktopCloseBehavior.quit,
+      ) ??
+      DesktopCloseBehavior.quit,
   interfaceScale: json['interfaceScale'] == null
       ? 1
       : interfaceScaleFromJson(json['interfaceScale']),
@@ -500,6 +507,8 @@ Map<String, dynamic> _$AppSettingsToJson(
   'desktopSongsTable': instance.desktopSongsTable,
   'borderlessTitleBarAutoHide':
       _$BorderlessTitleBarAutoHideEnumMap[instance.borderlessTitleBarAutoHide]!,
+  'desktopCloseBehavior':
+      _$DesktopCloseBehaviorEnumMap[instance.desktopCloseBehavior]!,
   'interfaceScale': instance.interfaceScale,
   'animationSpeed': instance.animationSpeed,
   'extensionVerificationBrowserMode': instance.extensionVerificationBrowserMode,
@@ -607,6 +616,12 @@ const _$BorderlessTitleBarAutoHideEnumMap = {
   BorderlessTitleBarAutoHide.never: 'never',
   BorderlessTitleBarAutoHide.nowPlaying: 'nowPlaying',
   BorderlessTitleBarAutoHide.always: 'always',
+};
+
+const _$DesktopCloseBehaviorEnumMap = {
+  DesktopCloseBehavior.quit: 'quit',
+  DesktopCloseBehavior.whileActive: 'whileActive',
+  DesktopCloseBehavior.always: 'always',
 };
 
 const _$LockScreenLyricsPreferenceEnumMap = {
