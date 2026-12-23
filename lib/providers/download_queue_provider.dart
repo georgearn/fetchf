@@ -1681,7 +1681,7 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
         if (Platform.isAndroid) {
           await PlatformBridge.stopDownloadService();
         } else if (Platform.isIOS) {
-          await PlatformBridge.endBackgroundDownloadTask();
+          await _notificationService.endIosDownloadWork(success: false);
         }
         await downloadKeepAwake.end();
       } catch (cleanupError, cleanupStack) {
@@ -1844,7 +1844,13 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
     }
 
     if (Platform.isIOS && _totalQueuedAtStart > 0) {
-      await PlatformBridge.beginBackgroundDownloadTask();
+      await _notificationService.beginIosDownloadWork(
+        count: _totalQueuedAtStart,
+        trackName: state.items
+            .firstWhere((item) => item.status == DownloadStatus.queued)
+            .track
+            .name,
+      );
     }
 
     // Desktop: keep the computer from idle sleeping until the queue stops.
@@ -1918,7 +1924,7 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
         );
         failQueuedDownloads(error: downloadFolderAccessLostErrorMessage);
         state = state.copyWith(isProcessing: false);
-        await PlatformBridge.endBackgroundDownloadTask();
+        await _notificationService.endIosDownloadWork(success: false);
         return;
       }
     }
@@ -1953,7 +1959,9 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
     }
 
     if (Platform.isIOS) {
-      await PlatformBridge.endBackgroundDownloadTask();
+      await _notificationService.endIosDownloadWork(
+        success: !stoppedWhilePaused,
+      );
     }
 
     await downloadKeepAwake.end();
