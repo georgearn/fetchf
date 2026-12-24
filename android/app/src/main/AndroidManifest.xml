@@ -154,6 +154,11 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
+        <!-- Pause, Resume and Cancel on the download notification -->
+        <receiver
+            android:name=".WorkControlReceiver"
+            android:exported="false" />
+
         <!-- Library scans and app update downloads with the screen off -->
         <service
             android:name=".BackgroundWorkService"
