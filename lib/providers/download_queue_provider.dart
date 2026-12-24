@@ -71,6 +71,7 @@ import 'package:mornye/utils/lyrics_metadata_helper.dart';
 import 'package:mornye/utils/progress_stream_poller.dart';
 import 'package:mornye/utils/user_facing_error.dart' show isRateLimitMessage;
 
+import 'package:mornye/providers/deleted_library_files.dart';
 import 'package:mornye/providers/download_history_provider.dart';
 import 'package:mornye/services/native_download_history.dart';
 import 'package:mornye/services/native_download_worker_monitor.dart';
@@ -787,23 +788,34 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
 
   /// Enqueues a selection without album-batch normalization or naming rules.
   /// Equivalent to separate [addToQueue] calls, with one queue publication.
-  void addIndividualTracksToQueue(List<Track> tracks, String service) {
+  /// [replacesMissingFiles] holds the gone file of each track, in order.
+  void addIndividualTracksToQueue(
+    List<Track> tracks,
+    String service, {
+    String? qualityOverride,
+    List<String> replacesMissingFiles = const [],
+  }) {
     if (tracks.isEmpty) return;
     final settings = ref.read(settingsProvider);
     final normalizedService = _normalizeQueuedService(service);
     final takenIds = state.items.map((item) => item.id).toSet();
     final newItems = <DownloadItem>[];
-    for (final track in tracks) {
+    for (final (index, track) in tracks.indexed) {
       final id = _newQueueItemId(track, takenIds: takenIds);
       takenIds.add(id);
+      final replaced = replacesMissingFiles.elementAtOrNull(index) ?? '';
       newItems.add(
         DownloadItem(
           id: id,
           track: queuedDownloadTrack(track),
           service: normalizedService,
           createdAt: DateTime.now(),
-          preserveQualityVariant: settings.allowQualityVariants,
+          qualityOverride: qualityOverride,
+          // A song that lost its file has nothing to stand beside.
+          preserveQualityVariant:
+              replaced.isEmpty && settings.allowQualityVariants,
           networkDownloadFolder: settings.networkDownloadFolder,
+          replacesMissingFile: replaced,
         ),
       );
     }
@@ -936,6 +948,7 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
     if (status == DownloadStatus.completed &&
         current.status != DownloadStatus.completed) {
       _translateLyricsOf(next);
+      unawaited(_dropReplacedEntries(next.replacesMissingFile));
       final settings = ref.read(settingsProvider);
       final path = next.filePath;
       if (Platform.isAndroid &&
@@ -966,6 +979,19 @@ class DownloadQueueNotifier extends Notifier<DownloadQueueState> {
         status == DownloadStatus.failed ||
         status == DownloadStatus.skipped) {
       _saveQueueToStorage();
+    }
+  }
+
+  /// The new file has its own entry, so the one of the gone [path] would be a
+  /// dead second. It stays when the file is back or cannot be asked about.
+  Future<void> _dropReplacedEntries(String path) async {
+    if (path.isEmpty) return;
+    try {
+      if ((await fileExistenceByPath([path]))[path] != false) return;
+      if (!ref.mounted) return;
+      await removeDeletedLibraryFileEntries(ref.container, [path]);
+    } catch (error) {
+      _log.w('Could not remove the entry of a replaced file: $error');
     }
   }
 
