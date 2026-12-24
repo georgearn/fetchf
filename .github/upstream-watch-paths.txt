@@ -59,3 +59,7 @@ android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerHistory.kt
 android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerMedia.kt
 android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerMetadata.kt
 android/app/src/test/kotlin/com/zarz/mornye/NativeFinalizationPolicyTest.kt
+lib/providers/download_progress.dart
+lib/models/download_result.dart
+lib/utils/user_facing_error.dart
+lib/models/library_artist_grouping.dart
