@@ -62,7 +62,7 @@ class _ExtensionDetailsScreenState
     final showRepository =
         storeState.hasMultipleRepositories || merged.sourceMissing;
 
-    final isDownloading = storeState.downloadingId == liveExtension.id;
+    final isDownloading = storeState.busyIds.contains(liveExtension.id);
     final colorScheme = Theme.of(context).colorScheme;
 
     if (context.isMornye && isDesktopPlatform) {

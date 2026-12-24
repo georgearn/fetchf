@@ -456,12 +456,14 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
 
   Future<void> addToHistory(
     DownloadHistoryItem item, {
+    Track? requestedTrack,
     bool preserveTrackVariant = false,
     bool existingFile = false,
   }) => _enqueueHistoryWrite(
     () => _persistHistoryItem(
       item,
       'save to database',
+      requestedTrack: requestedTrack,
       preserveTrackVariant: preserveTrackVariant,
       existingFile: existingFile,
     ),
@@ -495,12 +497,14 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
 
   Future<void> adoptNativeHistoryItem(
     DownloadHistoryItem item, {
+    Track? requestedTrack,
     bool preserveTrackVariant = false,
     bool existingFile = false,
   }) => _enqueueHistoryWrite(
     () => _persistHistoryItem(
       item,
       'adopt native history item',
+      requestedTrack: requestedTrack,
       preserveTrackVariant: preserveTrackVariant,
       existingFile: existingFile,
     ),
@@ -539,6 +543,7 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
   Future<void> _persistHistoryItem(
     DownloadHistoryItem item,
     String action, {
+    Track? requestedTrack,
     required bool preserveTrackVariant,
     bool existingFile = false,
   }) async {
@@ -552,6 +557,13 @@ class DownloadHistoryNotifier extends Notifier<DownloadHistoryState> {
             )) {
           return;
         }
+      }
+      // A download that came back without a cover keeps the one its search
+      // result showed.
+      if (requestedTrack != null &&
+          normalizeCoverReference(item.coverUrl) == null) {
+        final cover = normalizeCoverReference(requestedTrack.coverUrl);
+        if (cover != null) item = item.copyWith(coverUrl: cover);
       }
       if (preserveTrackVariant) {
         await _db.upsert(item.toJson());

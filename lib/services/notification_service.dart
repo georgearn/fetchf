@@ -399,22 +399,49 @@ class NotificationService {
     );
   }
 
+  /// iOS keeps a run of downloads going in the background in Mornye. FetchF
+  /// has no iOS background work, so these only keep the queue's calls.
+  Future<void> beginIosDownloadWork({
+    required int count,
+    required String trackName,
+  }) async {}
+
+  Future<void> endIosDownloadWork({
+    bool success = true,
+    int pausedSongs = 0,
+  }) async {}
+
+  String downloadingCountLabel(int count) =>
+      _l10n?.queueDownloadingCount(count) ?? 'Downloading ($count)';
+
+  String _downloadingTrackLabel(String trackName) =>
+      _l10n?.notifDownloadingTrack(trackName) ?? 'Downloading $trackName';
+
+  /// With several [downloads] at once, [trackName] is already the whole title
+  /// ([downloadingCountLabel]). [run] counts every queued download together;
+  /// the rest only feeds Mornye's iOS Live Activity.
   Future<void> showDownloadProgress({
     required String trackName,
     required String artistName,
     required int progress,
     required int total,
+    required ({int done, int total, int percent}) run,
+    int downloads = 1,
+    String firstTrack = '',
+    double speedMBps = 0,
+    Duration? timeLeft,
+    String coverUrl = '',
   }) async {
     if (!_showsProgressNotifications) return;
     if (!_isInitialized) await initialize();
 
     final percentage = total > 0 ? (progress * 100 ~/ total) : 0;
+    final title = downloads > 1 ? trackName : _downloadingTrackLabel(trackName);
 
     await _showSafely(
       id: downloadProgressId,
-      title:
-          _l10n?.notifDownloadingTrack(trackName) ?? 'Downloading $trackName',
-      body: '$artistName • $percentage%',
+      title: title,
+      body: [if (artistName.isNotEmpty) artistName, '$percentage%'].join(' • '),
       details: _details(progress: percentage),
     );
   }
@@ -422,6 +449,7 @@ class NotificationService {
   Future<void> showDownloadFinalizing({
     required String trackName,
     required String artistName,
+    ({int done, int total, int percent})? run,
   }) async {
     if (!_showsProgressNotifications) return;
     if (!_isInitialized) await initialize();
