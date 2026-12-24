@@ -63,9 +63,10 @@ lib/providers/download_progress.dart
 lib/models/download_result.dart
 lib/utils/user_facing_error.dart
 lib/models/library_artist_grouping.dart
-android/app/src/main/kotlin/com/zarz/mornye/AppActions.kt
-android/app/src/main/kotlin/com/zarz/mornye/ForegroundWorkLock.kt
 android/app/src/main/kotlin/com/zarz/mornye/LiveUpdate.kt
 android/app/src/main/kotlin/com/zarz/mornye/NativeWorkerPolicy.kt
 android/app/src/main/res/values/download_strings.xml
 android/app/src/main/res/values-in/download_strings.xml
+android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerContainer.kt
+android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerDecrypt.kt
+android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerFFmpeg.kt

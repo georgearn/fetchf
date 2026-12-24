@@ -115,15 +115,15 @@ internal fun Context.mainActivityContentIntent(): PendingIntent =
     PendingIntent.getActivity(
         this,
         0,
-        Intent(this, MornyeActivity::class.java),
+        Intent(this, MainActivity::class.java),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
-/** Opens the list of downloads; the Quick Settings tile uses request code 1. */
+/** Opens the app; FetchF has no app action that opens the list of downloads. */
 internal fun Context.downloadsContentIntent(): PendingIntent =
     PendingIntent.getActivity(
         this,
         2,
-        appActionIntent(this, AppActionBridge.PAGE_DOWNLOADS),
+        Intent(this, MainActivity::class.java),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
