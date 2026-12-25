@@ -193,6 +193,7 @@ class _RepoTabState extends ConsumerState<RepoTab> {
       body: AppRefreshIndicator(
         onRefresh: _refreshStore,
         child: CustomScrollView(
+          keyboardDismissBehavior: searchedListKeyboard,
           slivers: [
             AppSliverHeader.tabRoot(
               alignToContent: true,
