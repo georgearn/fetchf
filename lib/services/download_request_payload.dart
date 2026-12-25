@@ -33,6 +33,7 @@ class DownloadRequestPayload {
   final int totalDiscs;
   final String releaseDate;
   final String itemId;
+  final String? downloadAction;
   final int durationMs;
   final String source;
   final String genre;
@@ -96,6 +97,7 @@ class DownloadRequestPayload {
     this.totalDiscs = 0,
     this.releaseDate = '',
     this.itemId = '',
+    this.downloadAction,
     this.durationMs = 0,
     this.source = '',
     this.genre = '',
@@ -164,6 +166,7 @@ class DownloadRequestPayload {
       'total_discs': totalDiscs,
       'release_date': releaseDate,
       'item_id': itemId,
+      if (downloadAction != null) 'download_action': downloadAction,
       'duration_ms': durationMs,
       'source': source,
       'genre': genre,
@@ -235,6 +238,7 @@ class DownloadRequestPayload {
       totalDiscs: totalDiscs,
       releaseDate: releaseDate,
       itemId: itemId,
+      downloadAction: downloadAction,
       durationMs: durationMs,
       source: source,
       genre: genre,
