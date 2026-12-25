@@ -455,6 +455,13 @@ class AppSettings {
   final bool checkForUpdates;
   final String updateChannel;
   final bool hasSearchedBefore;
+
+  /// Material: Search shows its results as a stack of covers instead of a
+  /// plain list.
+  final bool coverSearch;
+
+  /// Whether Search has said that one stroke takes several songs.
+  final bool searchStrokeHintSeen;
   final String folderOrganization;
   final String folderPathTemplate;
   final bool createPlaylistFolder;
@@ -842,6 +849,8 @@ class AppSettings {
     this.checkForUpdates = true,
     this.updateChannel = 'stable',
     this.hasSearchedBefore = false,
+    this.coverSearch = false,
+    this.searchStrokeHintSeen = false,
     this.folderOrganization = 'none',
     this.folderPathTemplate = '{artist}/{album}',
     this.createPlaylistFolder = false,
@@ -1096,6 +1105,8 @@ class AppSettings {
     bool? checkForUpdates,
     String? updateChannel,
     bool? hasSearchedBefore,
+    bool? coverSearch,
+    bool? searchStrokeHintSeen,
     String? folderOrganization,
     String? folderPathTemplate,
     bool? createPlaylistFolder,
@@ -1330,6 +1341,8 @@ class AppSettings {
       checkForUpdates: checkForUpdates ?? this.checkForUpdates,
       updateChannel: updateChannel ?? this.updateChannel,
       hasSearchedBefore: hasSearchedBefore ?? this.hasSearchedBefore,
+      coverSearch: coverSearch ?? this.coverSearch,
+      searchStrokeHintSeen: searchStrokeHintSeen ?? this.searchStrokeHintSeen,
       folderOrganization: folderOrganization ?? this.folderOrganization,
       folderPathTemplate: folderPathTemplate ?? this.folderPathTemplate,
       createPlaylistFolder: createPlaylistFolder ?? this.createPlaylistFolder,
