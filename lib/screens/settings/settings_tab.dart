@@ -94,7 +94,7 @@ class SettingsTab extends ConsumerWidget {
       _Entry(
         Icons.info_outline,
         'About',
-        'Version and credits',
+        'A playerless fork of Mornye',
         () => const AboutPage(),
       ),
     ],
