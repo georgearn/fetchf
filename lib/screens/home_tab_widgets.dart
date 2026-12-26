@@ -411,7 +411,9 @@ class _TrackItemWithStatus extends ConsumerWidget {
         historyLookupForTrack(track),
       );
       if (historyItem != null) {
-        final exists = await fileExists(historyItem.filePath);
+        final exists =
+            await fileExists(historyItem.filePath) ||
+            await historyNotifier.settleMissingDownload(historyItem) != null;
         if (exists) {
           if (context.mounted) {
             showAppSnackBar(
@@ -420,8 +422,6 @@ class _TrackItemWithStatus extends ConsumerWidget {
             );
           }
           return;
-        } else {
-          historyNotifier.removeFromHistory(historyItem.id);
         }
       }
     }
