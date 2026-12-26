@@ -85,10 +85,17 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
     super.dispose();
   }
 
-  void _reload() {
+  /// The copies stay in view until the new list is there.
+  Future<void> _reload() async {
+    final groups = _loadGroups();
     setState(() {
-      _groupsFuture = _loadGroups();
+      _groupsFuture = groups;
     });
+    try {
+      await groups;
+    } catch (_) {
+      // The sheet shows the error with a way to try again.
+    }
   }
 
   Future<List<IsrcDuplicateGroup>> _loadGroups() async {
@@ -181,7 +188,7 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
       if (failed > 0) context.l10n.duplicatesCopiesNotDeleted(failed),
     ].join('\n');
     _noticeIsError = failed > 0;
-    _reload();
+    await _reload();
   }
 
   Future<void> _confirmAndDelete({
@@ -200,7 +207,7 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
       if (mounted) {
         _notice = context.friendlyError(error);
         _noticeIsError = true;
-        _reload();
+        await _reload();
       }
     } finally {
       if (mounted) {
@@ -258,7 +265,8 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
         if (context.isMornye && isDesktopPlatform) {
           return _desktop(context, snapshot);
         }
-        if (snapshot.connectionState != ConnectionState.done) {
+        if (snapshot.connectionState != ConnectionState.done &&
+            !snapshot.hasData) {
           return const Padding(
             padding: EdgeInsets.all(32),
             child: Center(child: AppLoadingIndicator()),
@@ -335,7 +343,8 @@ class _DuplicateReviewSheetState extends ConsumerState<DuplicateReviewSheet> {
     final gutter = context.tokens.gapXl;
     final gray = desktopInfoNoteStyle(context);
     final groups = snapshot.data ?? const <IsrcDuplicateGroup>[];
-    final done = snapshot.connectionState == ConnectionState.done;
+    final done =
+        snapshot.connectionState == ConnectionState.done || snapshot.hasData;
     final notice = _notice;
     Widget quiet(String text) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 18),
