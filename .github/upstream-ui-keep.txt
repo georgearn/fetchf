@@ -1,0 +1,9 @@
+# FetchF's own versions: upstream changes to these never apply.
+# The About page keeps the FetchF hero card and the Mornye link.
+lib/screens/settings/about_page.dart
+# Settings lists only what FetchF has.
+lib/screens/settings/settings_tab.dart
+# Android only: desktop window helpers stay stubbed off.
+lib/widgets/desktop/desktop_window.dart
+# No player under pages, only the sheet recede.
+lib/widgets/player_underlay.dart

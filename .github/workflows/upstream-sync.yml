@@ -1,13 +1,16 @@
 name: Upstream sync
 
-# Brings upstream mornyeapp/Mornye changes to the fetching code into
-# FetchF. FetchF removed most of Mornye, so instead of a merge each new
-# upstream commit that touches a path in .github/upstream-watch-paths.txt
-# is applied with only its changes to those paths (see
-# .github/scripts/port-upstream.sh). The ported code is checked (Rust
-# tests, Dart analysis), pushed to main, and an APK build is started.
-# If an upstream commit doesn't apply, nothing is pushed and the run
-# fails with the commit and files to port by hand in its summary.
+# Brings upstream mornyeapp/Mornye changes into FetchF: the fetching
+# code and the app's look. FetchF removed most of Mornye, so instead of
+# a merge each new upstream commit is applied with only its changes to
+# the fetching paths (.github/upstream-watch-paths.txt) and the look
+# (.github/upstream-ui-paths.txt: theme, icons, widgets, screens); see
+# .github/scripts/port-upstream.sh. Look changes that need code FetchF
+# removed are backed out by .github/scripts/settle-ui-port.sh and listed
+# in the run summary. The ported code is checked (Rust tests, Dart
+# analysis), pushed to main, and an APK build is started. If a fetching
+# change doesn't apply, nothing is pushed and the run fails with the
+# commit and files to port by hand in its summary.
 #
 # Started by hand (workflow_dispatch) on a schedule kept outside GitHub,
 # because GitHub's own timer in forks runs hours late or not at all.
@@ -50,7 +53,7 @@ jobs:
           git remote set-url --push upstream no-push
           git fetch --quiet --no-tags upstream main
 
-      - name: Port upstream fetching changes
+      - name: Port upstream fetching and look changes
         id: port
         run: |
           set +e
@@ -97,6 +100,19 @@ jobs:
           channel: stable
           flutter-version-file: .fvmrc
           cache: true
+
+      # Back out ported look changes that don't build here and list them.
+      - name: Fit the ported look to FetchF
+        if: steps.port.outputs.ui == 'true'
+        env:
+          START: ${{ steps.port.outputs.start }}
+          BASE: ${{ steps.port.outputs.base }}
+          REPORT: ${{ runner.temp }}/report.md
+        run: |
+          flutter pub get
+          dart scripts/gen_l10n.dart
+          bash .github/scripts/settle-ui-port.sh
+          cat "$REPORT" > "$GITHUB_STEP_SUMMARY"
 
       - name: Analyze the Dart code
         if: steps.port.outputs.dart == 'true'

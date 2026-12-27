@@ -1,0 +1,10 @@
+# Mornye's look: theme, icons, shared widgets and the screens FetchF
+# still has. Upstream changes here are ported file by file: files
+# FetchF removed stay out, and a change that doesn't fit is listed in
+# the sync's report instead of stopping the sync.
+lib/theme
+lib/widgets
+lib/screens
+lib/routes
+third_party/mornye_symbols
+assets/shaders
