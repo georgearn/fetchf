@@ -1471,9 +1471,9 @@ extension _ArtistScreenSections on _ArtistScreenState {
             label: l10n.collectionAddToPlaylist,
             onSelected: _isFetchingDiscography
                 ? null
-                : () {
+                : () async {
                     exitSelectionMode();
-                    _fetchAndQueueAlbums(
+                    await _fetchAndQueueAlbums(
                       selected,
                       ref.read(settingsProvider).defaultService,
                       null,
