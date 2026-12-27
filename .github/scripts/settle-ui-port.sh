@@ -110,6 +110,21 @@ if [ "$errors" != 0 ]; then
   exit 1
 fi
 
+# Drop new upstream Dart files that nothing here uses, as when only a
+# file FetchF removed needed them. Repeat, since one can free another.
+while :; do
+  dropped=0
+  for f in $(git diff --name-only --diff-filter=A "$START" HEAD -- 'lib/*.dart'; git ls-files --others --exclude-standard -- 'lib/*.dart'); do
+    [ -f "$f" ] || continue
+    name=$(basename "$f")
+    if ! grep -rqE "package:mornye/${f#lib/}|['/]$name'" lib --include='*.dart' --exclude="$name"; then
+      git rm --quiet -f -- "$f" 2>/dev/null || rm -f -- "$f"
+      dropped=$((dropped + 1))
+    fi
+  done
+  [ "$dropped" = 0 ] && break
+done
+
 git add -A lib third_party assets 2>/dev/null || true
 if ! git diff --cached --quiet; then
   git commit --quiet -m "style: Fit upstream look changes to FetchF" \
