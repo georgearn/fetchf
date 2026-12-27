@@ -36,6 +36,19 @@ back_out() {
   backed+=("- \`$f\`")
 }
 
+# The files of $1's Dart library: its owner and every part of it.
+library_files() {
+  local f=$1 dir owner p
+  dir=$(dirname "$f")
+  owner=$(sed -nE "s/^part of '([^']+)';/\1/p" "$f" | head -1)
+  if [ -n "$owner" ]; then owner=$(realpath -m --relative-to=. "$dir/$owner"); else owner=$f; fi
+  [ -f "$owner" ] || return 0
+  echo "$owner"
+  for p in $(sed -nE "s/^part '([^']+)';/\1/p" "$owner"); do
+    realpath -m --relative-to=. "$(dirname "$owner")/$p"
+  done
+}
+
 for round in $(seq 1 40); do
   flutter analyze --no-fatal-infos --no-fatal-warnings lib > "$tmp/analyze.log" 2>&1 || true
   errors=$(grep -c 'error •' "$tmp/analyze.log" || true)
@@ -74,7 +87,9 @@ for round in $(seq 1 40); do
     if grep -qxF "$f" "$touched"; then
       culprits+=("$f")
     else
-      for i in $(grep -oE "package:mornye/[^']+" "$f" | sed 's#package:mornye/#lib/#'); do
+      # What it imports, and the library its parts share (part / part of).
+      for i in $(grep -oE "package:mornye/[^']+" "$f" | sed 's#package:mornye/#lib/#') \
+          $(library_files "$f"); do
         grep -qxF "$i" "$touched" && culprits+=("$i")
       done
     fi
