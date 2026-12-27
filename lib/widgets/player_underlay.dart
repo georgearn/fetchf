@@ -1,5 +1,5 @@
 import 'package:flutter/rendering.dart' show PipelineOwner, RenderTransform;
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// FetchF has no player to lay under a page: the page shows as it is.
 class PlayerUnderlay extends StatelessWidget {
@@ -22,6 +22,53 @@ class PlayerUnderlay extends StatelessWidget {
 /// underlay to hold, so it does nothing.
 mixin OverlayUnderlayRoute<T> on TransitionRoute<T> {
   void setOverlayMotion(bool active) {}
+
+  /// A sheet with a live page beneath it can use the same painted tint
+  /// without taking an underlay snapshot.
+  static Widget paintBarrier(
+    Widget barrier, {
+    Rect Function(Size)? Function(BuildContext)? tintBounds,
+  }) {
+    if (barrier is! AnimatedModalBarrier) return barrier;
+    // Follow the route's own colour animation in paint. The dismissal
+    // gestures and accessibility actions stay in place between ticks.
+    final dismissal = ModalBarrier(
+      dismissible: barrier.dismissible,
+      onDismiss: barrier.onDismiss,
+      semanticsLabel: barrier.semanticsLabel,
+      barrierSemanticsDismissible: barrier.barrierSemanticsDismissible,
+      clipDetailsNotifier: barrier.clipDetailsNotifier,
+      semanticsOnTapHint: barrier.semanticsOnTapHint,
+    );
+    return Builder(
+      builder: (context) => CustomPaint(
+        painter: _BarrierTint(barrier.color, tintBounds?.call(context)),
+        child: dismissal,
+      ),
+    );
+  }
+}
+
+class _BarrierTint extends CustomPainter {
+  _BarrierTint(this.color, this.bounds) : super(repaint: color);
+
+  final Animation<Color?> color;
+  final Rect Function(Size)? bounds;
+  final _paint = Paint();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final value = color.value;
+    if (value == null || value.a == 0) return;
+    canvas.drawRect(
+      bounds?.call(size) ?? Offset.zero & size,
+      _paint..color = value,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BarrierTint oldDelegate) =>
+      color != oldDelegate.color || bounds != oldDelegate.bounds;
 }
 
 /// A page that recedes, as the shell does under the phone player, when a

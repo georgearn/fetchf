@@ -10474,5 +10474,9 @@
         "type": "String"
       }
     }
+  },
+  "batchRunInBackground": "在后台运行",
+  "@batchRunInBackground": {
+    "description": "Button of a batch progress dialog: hides the dialog while the work goes on; Library lists the work until it ends"
   }
 }

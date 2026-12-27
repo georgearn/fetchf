@@ -10434,5 +10434,9 @@
         "type": "String"
       }
     }
+  },
+  "batchRunInBackground": "Ejecutar en segundo plano",
+  "@batchRunInBackground": {
+    "description": "Button of a batch progress dialog: hides the dialog while the work goes on; Library lists the work until it ends"
   }
 }

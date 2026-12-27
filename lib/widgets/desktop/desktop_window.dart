@@ -576,3 +576,6 @@ class _DesktopNoWindowDragState extends State<DesktopNoWindowDrag> {
     child: widget.child,
   );
 }
+
+/// FetchF runs on Android only, so the page never replaces a title bar.
+bool get desktopOwnTitleBarPlatform => false;

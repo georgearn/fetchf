@@ -11,6 +11,9 @@ import 'package:mornye/screens/library/library_tab.dart';
 import 'package:mornye/screens/settings/settings_tab.dart';
 import 'package:mornye/services/app_navigation_service.dart';
 import 'package:mornye/services/shell_navigation_service.dart';
+import 'package:mornye/widgets/app_icon.dart';
+import 'package:mornye/widgets/expressive_navigation_bar.dart';
+import 'package:mornye/widgets/nav_destination_icons.dart';
 
 /// FetchF's one screen: Search, the Library with its downloads, and
 /// Settings. Each tab keeps its own navigator so a page opened from it
@@ -114,30 +117,49 @@ class _FetchFShellState extends ConsumerState<FetchFShell>
         // Hidden while the keyboard is up, so the bar does not float above it.
         bottomNavigationBar: MediaQuery.viewInsetsOf(context).bottom > 0
             ? null
-            : NavigationBar(
-                selectedIndex: _index,
-                onDestinationSelected: _select,
-                destinations: [
-                  NavigationDestination(
-                    icon: const Icon(Icons.search),
-                    label: 'Search',
+            : FloatingChrome(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    left: FloatingChrome.sideMargin,
+                    right: FloatingChrome.sideMargin,
+                    top: FloatingChrome.gap,
                   ),
-                  NavigationDestination(
-                    icon: const Icon(Icons.library_music_outlined),
-                    selectedIcon: const Icon(Icons.library_music),
-                    label: l10n.navLibrary,
+                  child: FloatingNavigationBar(
+                    selectedIndex: _index,
+                    onDestinationSelected: _select,
+                    blur: false,
+                    destinations: [
+                      NavigationDestination(
+                        icon: const AppIcon(Icons.search),
+                        selectedIcon: BouncingIcon(
+                          child: const AppIcon(Icons.search),
+                        ),
+                        label: 'Search',
+                      ),
+                      NavigationDestination(
+                        icon: const AppIcon(Icons.library_music_outlined),
+                        selectedIcon: SlidingIcon(
+                          child: const AppIcon(Icons.library_music),
+                        ),
+                        label: l10n.navLibrary,
+                      ),
+                      NavigationDestination(
+                        icon: const AppIcon(Icons.extension_outlined),
+                        selectedIcon: BouncingIcon(
+                          child: const AppIcon(Icons.extension),
+                        ),
+                        label: l10n.navStore,
+                      ),
+                      NavigationDestination(
+                        icon: const AppIcon(Icons.settings_outlined),
+                        selectedIcon: SpinIcon(
+                          child: const AppIcon(Icons.settings),
+                        ),
+                        label: l10n.navSettings,
+                      ),
+                    ],
                   ),
-                  NavigationDestination(
-                    icon: const Icon(Icons.extension_outlined),
-                    selectedIcon: const Icon(Icons.extension),
-                    label: l10n.navStore,
-                  ),
-                  NavigationDestination(
-                    icon: const Icon(Icons.settings_outlined),
-                    selectedIcon: const Icon(Icons.settings),
-                    label: l10n.navSettings,
-                  ),
-                ],
+                ),
               ),
       ),
     );
