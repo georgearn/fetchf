@@ -57,7 +57,8 @@ echo "start=$start" >> "$out"
 echo "base=$base" >> "$out"
 
 kept=()     # FetchF's own files that upstream changed
-missed=()   # upstream look changes FetchF didn't take, and why
+missed=()   # upstream look changes that don't fit FetchF's version
+removed=()  # upstream look changes in files FetchF removed
 
 is_kept() {
   local f=$1 k
@@ -81,7 +82,7 @@ port_ui() {
       A)
         if [ -e "$f" ]; then
           git diff --quiet --no-index -- <(git show "$c:$f") "$f" 2>/dev/null \
-            || missed+=("- \`$f\` ($short): FetchF already has its own file there")
+            || missed+=("- \`$f\` ($short, FetchF has its own file there)")
         else
           mkdir -p "$(dirname "$f")"
           git show "$c:$f" > "$f"
@@ -91,7 +92,7 @@ port_ui() {
       *)
         # M, or R/C with the old path in $a and the new one in $b.
         if [ ! -e "$a" ]; then
-          missed+=("- \`$f\` ($short): FetchF removed this file")
+          removed+=("\`$f\`")
           continue
         fi
         git diff --binary -M "$c^" "$c" -- "$a" "$f" > "$tmp/ui.patch"
@@ -99,7 +100,7 @@ port_ui() {
           git reset --quiet -- "$a" "$f" 2>/dev/null || true
           git checkout --quiet HEAD -- "$a" 2>/dev/null || true
           [ "$a" != "$f" ] && rm -f -- "$f"
-          missed+=("- \`$f\` ($short): doesn't fit FetchF's version")
+          missed+=("- \`$f\` ($short)")
         fi
         ;;
     esac
@@ -174,8 +175,12 @@ if git diff --quiet "$start" HEAD -- "${ui_paths[@]}"; then :; else ui=true; fi
   if [ "${#ported[@]}" -gt 0 ]; then echo; echo "### Ported"; printf '%s\n' "${ported[@]}"; fi
   if [ "${#skipped[@]}" -gt 0 ]; then echo; echo "### Skipped"; printf '%s\n' "${skipped[@]}"; fi
   if [ "${#missed[@]}" -gt 0 ]; then
-    echo; echo "### Upstream look changes FetchF didn't take"
+    echo; echo "### Look changes that don't fit FetchF's version (port by hand)"
     printf '%s\n' "${missed[@]}" | sort -u
+  fi
+  if [ "${#removed[@]}" -gt 0 ]; then
+    echo; echo "### Look changes in files FetchF removed"
+    printf '%s\n' "${removed[@]}" | sort -u | paste -sd' ' -
   fi
   if [ "${#kept[@]}" -gt 0 ]; then
     echo; echo "### FetchF's own versions kept"
