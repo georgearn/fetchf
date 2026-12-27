@@ -49,18 +49,18 @@ dependencies:
   archive: ^4.6.0
 
   # UI Components
-  cached_network_image: ^4.0.6
-  flutter_cache_manager: ^3.5.0
-  liquid_glass_widgets: 1.23.0
+  cached_network_image: ^4.1.2
+  flutter_cache_manager: ^3.6.0
+  liquid_glass_widgets: 1.32.1
   cupertino_icons: ^2.0.0
   mornye_symbols:
     path: third_party/mornye_symbols
 
   # Material Expressive 3 / Dynamic Color
   dynamic_color: ^2.1.0
-  material_ui: ^1.11.0
-  cupertino_ui: ^1.1.6
-  material_3_expressive: ^1.2.0
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
+  material_3_expressive: ^1.2.5
   material_color_utilities: 0.13.0
 
   # Permissions

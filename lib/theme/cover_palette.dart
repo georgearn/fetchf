@@ -8,9 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:material_color_utilities/hct/hct.dart';
 import 'package:material_color_utilities/quantize/quantizer_celebi.dart';
-import 'package:material_color_utilities/score/score.dart';
 import 'package:mornye/services/platform_bridge.dart';
 import 'package:mornye/theme/mornye_theme.dart';
+import 'package:mornye/utils/raster_snapshots.dart';
 import 'package:mornye/widgets/cached_cover_image.dart';
 
 Future<List<List<int>>> _quantizePaletteInIsolate(Uint8List bytes) async {
@@ -23,17 +23,50 @@ Future<List<List<int>>> _quantizePaletteInIsolate(Uint8List bytes) async {
   ];
 }
 
-/// Score remains pinned to Flutter's Material implementation. Quantization
-/// runs on the native worker; the byte-order conversion matches ColorScheme.
+/// A cover's palette seed from the native worker's ABGR colour counts.
+///
+/// Material's Score with one change: a colour too gray to be chosen does
+/// not vote for a hue either. Gray's nominal hue is near 209, so a black
+/// and white photograph gave its whole weight to any small bluish detail.
 int paletteSeedFromColorCounts(List<List<int>> colors) {
-  final populations = <int, int>{};
+  const cutoffChroma = 5.0;
+  const targetChroma = 48.0;
+  final candidates = <Hct>[];
+  final huePopulation = List<int>.filled(360, 0);
+  var total = 0;
   for (final pair in colors) {
     final abgr = pair[0];
-    final argb =
-        (abgr & 0xff00ff00) | ((abgr & 255) << 16) | ((abgr >> 16) & 255);
-    populations[argb] = pair[1];
+    final hct = Hct.fromInt(
+      (abgr & 0xff00ff00) | ((abgr & 255) << 16) | ((abgr >> 16) & 255),
+    );
+    total += pair[1];
+    if (hct.chroma < cutoffChroma) continue;
+    candidates.add(hct);
+    huePopulation[hct.hue.floor() % 360] += pair[1];
   }
-  return Score.score(populations, desired: 1).first;
+  // A hue's share counts its neighbours within 15 degrees, as Score does.
+  final share = List<double>.filled(360, 0);
+  for (var hue = 0; hue < 360; hue++) {
+    if (huePopulation[hue] == 0) continue;
+    final proportion = huePopulation[hue] / total;
+    for (var i = hue - 14; i < hue + 16; i++) {
+      share[i % 360] += proportion;
+    }
+  }
+  Hct? seed;
+  var best = double.negativeInfinity;
+  for (final hct in candidates) {
+    final proportion = share[hct.hue.round() % 360];
+    if (proportion <= 0.01) continue;
+    final chroma = hct.chroma - targetChroma;
+    final score = proportion * 70 + chroma * (chroma < 0 ? 0.1 : 0.3);
+    if (score > best) {
+      best = score;
+      seed = hct;
+    }
+  }
+  // Without a candidate, Material's fallback blue, as Score returns.
+  return seed?.toInt() ?? 0xff4285F4;
 }
 
 /// The palette seed and [coverSourceColor] of one cover sample, in a single
@@ -54,8 +87,8 @@ Color? _sourceColorOf(Uint8List? straight) =>
     straight == null ? null : coverSourceColor(ByteData.sublistView(straight));
 
 /// Whether a cover whose [coverSourceColor] is [source] reads as black and
-/// white: its HCT chroma is at most 12. Score would still pick a seed hue for
-/// it (or Material's blue fallback), which tints the whole scheme.
+/// white: its HCT chroma is at most 12. The seed would still give it a hue,
+/// a small detail's or Material's blue fallback, which tints the whole scheme.
 bool isNearGrayscaleCover(Color source) =>
     Hct.fromInt(source.toARGB32()).chroma <= 12;
 
@@ -322,17 +355,19 @@ class CoverPalette {
     }
   }
 
+  static const _sampleSide = 112;
+
   /// Both resolvers share this bounded decode through Flutter's image cache.
   static ImageProvider _sample(ImageProvider provider) => ResizeImage(
     provider,
-    width: 112,
-    height: 112,
+    width: _sampleSide,
+    height: _sampleSide,
     policy: ResizeImagePolicy.fit,
   );
 
   static Future<ImageProvider?> _coverSample(String source) async {
     if (isHttpCoverUrl(source)) {
-      return _sample(cachedCoverImageProvider(source));
+      return _sample(cachedCoverImageProvider(source, width: _sampleSide));
     }
     final file = File(source);
     return await file.exists() ? _sample(FileImage(file)) : null;
@@ -346,6 +381,21 @@ class CoverPalette {
     required bool premultiplied,
   }) {
     final result = Completer<(Uint8List?, Uint8List?)>();
+    // A decode can finish after Android has hidden the surface. Release the
+    // image and resolve it again on return, without caching a failed colour.
+    bool deferIfHidden() {
+      if (RasterSnapshots.ready) return false;
+      void resume() {
+        if (!RasterSnapshots.ready) return;
+        RasterSnapshots.readiness.removeListener(resume);
+        result.complete(_readSample(sample, premultiplied: premultiplied));
+      }
+
+      RasterSnapshots.readiness.addListener(resume);
+      return true;
+    }
+
+    if (deferIfHidden()) return result.future;
     final stream = sample.resolve(
       const ImageConfiguration(size: Size(112, 112)),
     );
@@ -356,6 +406,7 @@ class CoverPalette {
         loadFailureTimeout.cancel();
         stream.removeListener(listener);
         try {
+          if (deferIfHidden()) return;
           final source = info.image;
           Uint8List? straight;
           try {
@@ -369,6 +420,7 @@ class CoverPalette {
           } catch (_) {
             // The scheme does not depend on the source colour.
           }
+          if (straight == null && deferIfHidden()) return;
           if (!premultiplied) {
             result.complete((null, straight));
             return;
@@ -551,12 +603,16 @@ class CoverPaletteBuilder extends StatefulWidget {
   const CoverPaletteBuilder({
     super.key,
     required this.imageSource,
+    this.previewSource,
     required this.builder,
   });
 
   /// A cover string in any form [coverImageSource] reads. Null disables
   /// palette extraction.
   final String? imageSource;
+
+  /// Reuse an already visible preview's scheme without starting another decode.
+  final String? previewSource;
 
   final Widget Function(BuildContext context, ColorScheme scheme) builder;
 
@@ -664,7 +720,17 @@ class _CoverPaletteBuilderState extends State<CoverPaletteBuilder> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = _scheme ?? Theme.of(context).colorScheme;
+    final preview = widget.previewSource;
+    final scheme =
+        _scheme ??
+        (preview == null
+            ? null
+            : CoverPalette.peek(
+                preview,
+                Theme.of(context).brightness,
+                neutralGrayscale: !context.isMornye,
+              )) ??
+        Theme.of(context).colorScheme;
     return HeaderPalette(
       scheme: scheme,
       child: widget.builder(context, scheme),

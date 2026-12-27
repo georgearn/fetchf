@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
@@ -95,6 +96,7 @@ ThemeSettings loadBootstrapThemeSettings(SharedPreferences prefs) {
     useDynamicColor: prefs.getBool(kUseDynamicColorKey) ?? true,
     seedColorValue: prefs.getInt(kSeedColorKey) ?? kDefaultSeedColor,
     useAmoled: prefs.getBool(kUseAmoledKey) ?? false,
+    softLightBackground: prefs.getBool(kSoftLightBackgroundKey) ?? false,
     style: themeStyleFromString(prefs.getString(kThemeStyleKey)),
     mornyeAccent: _loadMornyeAccent(prefs),
     useSystemFont: prefs.getBool(kUseSystemFontKey) ?? false,
@@ -109,6 +111,7 @@ ThemeSettings loadBootstrapThemeSettings(SharedPreferences prefs) {
       prefs.getDouble(kMornyeGlassClarityKey),
     ),
     mornyeGlassOutlines: prefs.getBool(kMornyeGlassOutlinesKey) ?? true,
+    mornyeFullLiquidGlass: prefs.getBool(kMornyeFullLiquidGlassKey) ?? false,
   );
 }
 
@@ -180,6 +183,12 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
       if (previous == null || previous.useAmoled != snapshot.useAmoled) {
         writes.add(prefs.setBool(kUseAmoledKey, snapshot.useAmoled));
       }
+      if (previous == null ||
+          previous.softLightBackground != snapshot.softLightBackground) {
+        writes.add(
+          prefs.setBool(kSoftLightBackgroundKey, snapshot.softLightBackground),
+        );
+      }
       if (previous == null || previous.style != snapshot.style) {
         writes.add(prefs.setString(kThemeStyleKey, snapshot.style.name));
       }
@@ -226,6 +235,15 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
           prefs.setBool(kMornyeGlassOutlinesKey, snapshot.mornyeGlassOutlines),
         );
       }
+      if (previous == null ||
+          previous.mornyeFullLiquidGlass != snapshot.mornyeFullLiquidGlass) {
+        writes.add(
+          prefs.setBool(
+            kMornyeFullLiquidGlassKey,
+            snapshot.mornyeFullLiquidGlass,
+          ),
+        );
+      }
       if (writes.isNotEmpty) {
         await Future.wait(writes);
         _persistedSnapshot = snapshot;
@@ -234,6 +252,47 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
       debugPrint('Error saving theme settings: $e');
     }
   });
+
+  /// The stored theme choices for the app's backup, or null when nothing was
+  /// chosen. The font file is not in a backup, so its name stays out too.
+  static String? exportStored(SharedPreferences prefs) {
+    final chosen = {
+      for (final key in const ThemeSettings().toJson().keys)
+        if (key != kCustomFontIdKey && key != kCustomFontNameKey)
+          key: ?prefs.get(key),
+    };
+    return chosen.isEmpty ? null : jsonEncode(chosen);
+  }
+
+  /// Puts back what [exportStored] saved. A choice the backup lacks, or one
+  /// that is damaged, stays as it is here.
+  Future<void> restoreFromBackup(String saved) async {
+    await _loadFuture;
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(saved);
+    } on FormatException {
+      return;
+    }
+    if (decoded is! Map || !ref.mounted) return;
+    final Map<Object?, Object?> json = decoded;
+    final current = state.toJson();
+    bool fits(String key) => switch (current[key]) {
+      int() => json[key] is int,
+      num() => json[key] is num,
+      bool() => json[key] is bool,
+      _ => json[key] is String,
+    };
+    _editState(
+      (theme) => ThemeSettings.fromJson({
+        ...current,
+        for (final key in current.keys)
+          if (key != kCustomFontIdKey && key != kCustomFontNameKey && fits(key))
+            key: json[key],
+      }),
+    );
+    await _saveToStorage();
+  }
 
   Future<void> setThemeMode(ThemeMode mode) async {
     _editState((current) => current.copyWith(themeMode: mode));
@@ -257,6 +316,11 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
 
   Future<void> setUseAmoled(bool value) async {
     _editState((current) => current.copyWith(useAmoled: value));
+    await _saveToStorage();
+  }
+
+  Future<void> setSoftLightBackground(bool value) async {
+    _editState((current) => current.copyWith(softLightBackground: value));
     await _saveToStorage();
   }
 
@@ -302,6 +366,11 @@ class ThemeNotifier extends Notifier<ThemeSettings> {
 
   Future<void> setMornyeGlassOutlines(bool value) async {
     _editState((current) => current.copyWith(mornyeGlassOutlines: value));
+    await _saveToStorage();
+  }
+
+  Future<void> setMornyeFullLiquidGlass(bool value) async {
+    _editState((current) => current.copyWith(mornyeFullLiquidGlass: value));
     await _saveToStorage();
   }
 }
