@@ -6,24 +6,9 @@ typedef DesktopScrollArrowsBuilder =
 /// A horizontal list with its own scroll controller. FetchF is a phone app,
 /// so the desktop's hover arrows are gone.
 class DesktopScrollArrows extends StatefulWidget {
-  const DesktopScrollArrows({
-    super.key,
-    required this.builder,
-    this.pageOf,
-    this.edge = 8,
-    this.centerAt,
-  });
+  const DesktopScrollArrows({super.key, required this.builder});
 
   final DesktopScrollArrowsBuilder builder;
-
-  /// How far a press scrolls a list this wide; null for most of its width.
-  final double Function(double viewport)? pageOf;
-
-  /// Space between a Material button and the edge of this widget.
-  final double edge;
-
-  /// Where the Material buttons center, from the top; null for the middle.
-  final double? centerAt;
 
   @override
   State<DesktopScrollArrows> createState() => _DesktopScrollArrowsState();
