@@ -6,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:mornye/constants/app_info.dart';
 import 'package:mornye/l10n/app_localizations.dart';
+import 'package:mornye/services/outside/notice.dart';
 import 'package:mornye/services/platform_bridge.dart';
 import 'package:mornye/services/verification_notification.dart';
 import 'package:mornye/utils/desktop_platform.dart';
@@ -401,9 +402,13 @@ class NotificationService {
 
   /// iOS keeps a run of downloads going in the background in Mornye. FetchF
   /// has no iOS background work, so these only keep the queue's calls.
+  /// How many songs an iOS download run lists, as in Mornye.
+  static const iosRunSongs = 12;
+
   Future<void> beginIosDownloadWork({
     required int count,
     required String trackName,
+    List<RunSong>? songs,
   }) async {}
 
   Future<void> endIosDownloadWork({
@@ -431,6 +436,7 @@ class NotificationService {
     double speedMBps = 0,
     Duration? timeLeft,
     String coverUrl = '',
+    List<RunSong>? songs,
   }) async {
     if (!_showsProgressNotifications) return;
     if (!_isInitialized) await initialize();
@@ -450,6 +456,7 @@ class NotificationService {
     required String trackName,
     required String artistName,
     ({int done, int total, int percent})? run,
+    List<RunSong>? songs,
   }) async {
     if (!_showsProgressNotifications) return;
     if (!_isInitialized) await initialize();
@@ -469,6 +476,7 @@ class NotificationService {
     int? completedCount,
     int? totalCount,
     bool alreadyInLibrary = false,
+    String cover = '',
   }) async {
     if (!_isInitialized) await initialize();
     unawaited(HapticFeedback.mediumImpact());
@@ -497,6 +505,8 @@ class NotificationService {
   Future<void> showQueueComplete({
     required int completedCount,
     required int failedCount,
+    List<RunSong> done = const [],
+    List<RunSong> lost = const [],
   }) async {
     if (!_isInitialized) await initialize();
     if (completedCount <= 0 && failedCount <= 0) return;
