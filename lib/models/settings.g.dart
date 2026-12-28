@@ -286,6 +286,16 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
   animationSpeed: json['animationSpeed'] == null
       ? 1
       : animationSpeedFromJson(json['animationSpeed']),
+  animationChoice:
+      $enumDecodeNullable(
+        _$AnimationChoiceEnumMap,
+        json['animationChoice'],
+        unknownValue: AnimationChoice.automatic,
+      ) ??
+      AnimationChoice.automatic,
+  animationsOff: json['animationsOff'] == null
+      ? const {}
+      : motionAreasFromJson(json['animationsOff']),
   extensionVerificationBrowserMode:
       json['extensionVerificationBrowserMode'] as String? ?? 'in_app_first',
   locale: json['locale'] as String? ?? 'system',
@@ -530,6 +540,8 @@ Map<String, dynamic> _$AppSettingsToJson(
       _$DesktopCloseBehaviorEnumMap[instance.desktopCloseBehavior]!,
   'interfaceScale': instance.interfaceScale,
   'animationSpeed': instance.animationSpeed,
+  'animationChoice': _$AnimationChoiceEnumMap[instance.animationChoice]!,
+  'animationsOff': motionAreasToJson(instance.animationsOff),
   'extensionVerificationBrowserMode': instance.extensionVerificationBrowserMode,
   'locale': instance.locale,
   'lyricsMode': instance.lyricsMode,
@@ -638,6 +650,12 @@ const _$DesktopCloseBehaviorEnumMap = {
   DesktopCloseBehavior.quit: 'quit',
   DesktopCloseBehavior.whileActive: 'whileActive',
   DesktopCloseBehavior.always: 'always',
+};
+
+const _$AnimationChoiceEnumMap = {
+  AnimationChoice.automatic: 'automatic',
+  AnimationChoice.all: 'all',
+  AnimationChoice.custom: 'custom',
 };
 
 const _$LockScreenLyricsPreferenceEnumMap = {
