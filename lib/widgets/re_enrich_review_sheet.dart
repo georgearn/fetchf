@@ -25,8 +25,6 @@ import 'package:mornye/widgets/desktop/desktop_sheet_controls.dart';
 import 'package:mornye/widgets/expressive_button.dart';
 import 'package:mornye/widgets/mornye_squircle_border.dart';
 import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart'
-    show SheetFlow, SheetPageAnswers;
 import 'package:mornye/widgets/app_action_button.dart';
 import 'package:mornye/widgets/app_content_card.dart';
 import 'package:mornye/widgets/app_loading_indicator.dart';
@@ -61,55 +59,6 @@ Future<bool> showReEnrichResultDialog(
       ),
     ) ==
     true;
-
-/// As [showReEnrichResultDialog], as a page of a [SheetFlow]: true to undo
-/// what it reports, false for OK.
-class ReEnrichResultPage extends StatelessWidget {
-  const ReEnrichResultPage({
-    super.key,
-    required this.title,
-    required this.message,
-    this.undoLabel,
-  });
-
-  final String title;
-  final String message;
-  final String? undoLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return AppBottomSheet(
-      title: title,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Flexible(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: context.tokens.gapXl),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  message,
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          SheetPageAnswers(
-            confirmLabel: MaterialLocalizations.of(context).okButtonLabel,
-            onConfirm: () => SheetFlow.answer(context, false),
-            otherLabel: undoLabel,
-            onOther: () => SheetFlow.answer(context, true),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 /// A song's current cover and the one its result would embed, as local
 /// files with their sizes when those could be read.
@@ -178,9 +127,11 @@ Future<List<BatchReEnrichPreview>?> showReEnrichReviewSheet(
   bool chooseFields = false,
   ReEnrichCoverLoader? loadCovers,
 }) {
-  if (!reEnrichReviewable(previews, canChoose: onChoose != null)) {
-    return Future.value();
-  }
+  final reviewable = previews.any(
+    (preview) =>
+        preview.changes.isNotEmpty || (onChoose != null && preview.needsChoice),
+  );
+  if (!reviewable) return Future.value();
 
   return showAppBottomSheet<List<BatchReEnrichPreview>>(
     context: context,
@@ -188,47 +139,7 @@ Future<List<BatchReEnrichPreview>?> showReEnrichReviewSheet(
     title: context.l10n.trackReEnrichReviewTitle,
     maxHeightFactor: 0.9,
     dialogSize: AppDialogSize.wide,
-    builder: (_) => _ReEnrichReviewContent(
-      previews: previews,
-      onChoose: onChoose,
-      providerName: providerName ?? (providerId) => providerId,
-      chooseFields: chooseFields,
-      loadCovers: chooseFields ? loadCovers : null,
-    ),
-  );
-}
-
-/// Whether [previews] hold a change, or a song still to be matched by hand.
-bool reEnrichReviewable(
-  List<BatchReEnrichPreview> previews, {
-  required bool canChoose,
-}) => previews.any(
-  (preview) => preview.changes.isNotEmpty || (canChoose && preview.needsChoice),
-);
-
-/// [showReEnrichReviewSheet] as a step of a [SheetFlow], for previews that
-/// are [reEnrichReviewable].
-class ReEnrichReviewPage extends StatelessWidget {
-  const ReEnrichReviewPage({
-    super.key,
-    required this.previews,
-    this.onChoose,
-    this.providerName,
-    this.chooseFields = false,
-    this.loadCovers,
-  });
-
-  final List<BatchReEnrichPreview> previews;
-  final ReEnrichChoose? onChoose;
-  final String Function(String providerId)? providerName;
-  final bool chooseFields;
-  final ReEnrichCoverLoader? loadCovers;
-
-  @override
-  Widget build(BuildContext context) => AppBottomSheet(
-    title: context.l10n.trackReEnrichReviewTitle,
-    maxHeightFactor: 0.9,
-    child: _ReEnrichReviewContent(
+    builder: (sheetContext) => _ReEnrichReviewContent(
       previews: previews,
       onChoose: onChoose,
       providerName: providerName ?? (providerId) => providerId,
@@ -336,16 +247,14 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
     final onChoose = widget.onChoose;
     final preview = _previews[index];
     if (onChoose == null || _choosing != null) return;
-    final title = context.l10n.trackReEnrich;
-    final subtitle = [
-      preview.item.trackName,
-      preview.item.artistName,
-    ].where((value) => value.trim().isNotEmpty).join(' · ');
     final candidate = await showReEnrichCandidateSheet(
       context,
       candidates: preview.candidates,
-      title: title,
-      subtitle: subtitle,
+      title: context.l10n.trackReEnrich,
+      subtitle: [
+        preview.item.trackName,
+        preview.item.artistName,
+      ].where((value) => value.trim().isNotEmpty).join(' · '),
       providerName: widget.providerName,
     );
     if (candidate == null || !mounted) return;
@@ -1037,13 +946,13 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
         ? AppActionButton(
             outlined: true,
             glass: false,
-            onPressed: () => SheetFlow.answer(context),
+            onPressed: () => Navigator.pop(context),
             icon: const SizedBox.shrink(),
             label: Text(l10n.dialogCancel),
           )
         : ExpressiveButton(
             text: true,
-            onPressed: () => SheetFlow.answer(context),
+            onPressed: () => Navigator.pop(context),
             child: Text(l10n.dialogCancel),
           );
     final apply = AppActionButton(
@@ -1101,7 +1010,7 @@ class _ReEnrichReviewContentState extends State<_ReEnrichReviewContent> {
     final VoidCallback? onApply =
         changeCount == 0 || _choosing != null || _coverLoads.isNotEmpty
         ? null
-        : () => SheetFlow.answer(
+        : () => Navigator.pop(
             context,
             choosing
                 ? [

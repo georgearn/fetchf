@@ -15,59 +15,27 @@ import 'package:mornye/widgets/metadata_candidate_tile.dart';
 import 'package:mornye/widgets/metadata_editor_fields.dart';
 import 'package:mornye/widgets/motion/step_swap.dart';
 import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
 
 /// Lets a person pick the online result a song is updated from. Results that
 /// fit come first; the rest stay folded under Other results, since a search
-/// for a common title also returns other songs. Asked by a page of a sheet it
-/// is the next one.
+/// for a common title also returns other songs.
 Future<Map<String, dynamic>?> showReEnrichCandidateSheet(
   BuildContext context, {
   required List<Map<String, dynamic>> candidates,
   required String title,
   String? subtitle,
   required String Function(String providerId) providerName,
-}) => SheetFlow.choose<Map<String, dynamic>>(
-  context,
-  (_) => reEnrichCandidatePage(
-    candidates: candidates,
-    title: title,
-    subtitle: subtitle,
-    providerName: providerName,
-  ),
-  otherwise: () => showAppBottomSheet<Map<String, dynamic>>(
-    context: context,
-    useRootNavigator: true,
-    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-    title: title,
-    subtitle: subtitle,
-    maxHeightFactor: 0.82,
-    builder: (_) =>
-        _candidateList(candidates: candidates, providerName: providerName),
-  ),
-);
-
-/// [showReEnrichCandidateSheet] as a step of a [SheetFlow].
-Widget reEnrichCandidatePage({
-  required List<Map<String, dynamic>> candidates,
-  required String title,
-  String? subtitle,
-  required String Function(String providerId) providerName,
-}) => AppBottomSheet(
+}) => showAppBottomSheet<Map<String, dynamic>>(
+  context: context,
+  useRootNavigator: true,
+  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
   title: title,
   subtitle: subtitle,
   maxHeightFactor: 0.82,
-  child: _candidateList(candidates: candidates, providerName: providerName),
-);
-
-Widget _candidateList({
-  required List<Map<String, dynamic>> candidates,
-  required String Function(String providerId) providerName,
-}) => Builder(
-  builder: (context) => _CandidateList(
+  builder: (sheetContext) => _CandidateList(
     candidates: candidates,
     providerName: providerName,
-    onPick: (candidate) => SheetFlow.answer(context, candidate),
+    onPick: (candidate) => Navigator.pop(sheetContext, candidate),
   ),
 );
 

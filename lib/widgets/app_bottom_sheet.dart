@@ -13,14 +13,12 @@ import 'package:flutter/rendering.dart'
         RenderProxyBox,
         RenderViewport,
         TransformLayer;
-import 'package:flutter/scheduler.dart'
-    show SchedulerBinding, SchedulerPhase, TickerFuture;
+import 'package:flutter/scheduler.dart' show SchedulerBinding, SchedulerPhase;
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoDynamicColor, kCupertinoModalBarrierColor;
 import 'package:mornye/theme/app_motion.dart';
 import 'package:mornye/theme/app_tokens.dart';
-import 'package:mornye/theme/material_motion.dart';
 import 'package:mornye/theme/mornye_theme.dart';
 import 'package:mornye/utils/desktop_platform.dart';
 import 'package:mornye/widgets/app_alert_dialog.dart';
@@ -32,15 +30,12 @@ import 'package:mornye/widgets/desktop/desktop_plain_row.dart'
 import 'package:mornye/widgets/expressive_pressable.dart';
 import 'package:mornye/widgets/mornye_chrome.dart';
 import 'package:mornye/widgets/mornye_page_sheet.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
 import 'package:mornye/widgets/output_waves_glyph.dart';
 import 'package:mornye/widgets/player_underlay.dart'
     show OverlayUnderlayRoute, SheetRecede;
 import 'package:mornye/widgets/settings_group.dart';
 import 'package:mornye/widgets/sheet_choice_settle.dart';
 import 'package:mornye/widgets/sheet_drag.dart';
-import 'package:mornye/widgets/sheet_lift.dart';
-import 'package:mornye/widgets/sheet_pages.dart';
 import 'package:mornye/theme/mornye_icons.dart';
 
 /// The drag handle shown at the top of every modal sheet.
@@ -179,12 +174,8 @@ class _AppSheetHandleState extends State<AppSheetHandle>
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    // Desktop shows sheets as dialogs, and a tablet's menu is a card, which
-    // nothing drags.
-    if (isDesktopPlatform ||
-        SheetPageFrame.of(context) != SheetPageForm.sheet) {
-      return SizedBox(height: tokens.gapMd);
-    }
+    // Desktop shows sheets as dialogs, which nothing drags.
+    if (isDesktopPlatform) return SizedBox(height: tokens.gapMd);
     final color = Theme.of(
       context,
     ).colorScheme.onSurfaceVariant.withValues(alpha: 0.4);
@@ -211,12 +202,9 @@ class _AppSheetHandleState extends State<AppSheetHandle>
       child: Center(
         child: Padding(
           padding: margin,
-          // It bends under the finger while the rest of the sheet only moves.
-          child: RepaintBoundary(
-            child: CustomPaint(
-              size: const Size(AppSheetHandle._width, AppSheetHandle._height),
-              painter: _SheetHandlePainter(bend: _bend, color: color),
-            ),
+          child: CustomPaint(
+            size: const Size(AppSheetHandle._width, AppSheetHandle._height),
+            painter: _SheetHandlePainter(bend: _bend, color: color),
           ),
         ),
       ),
@@ -299,29 +287,17 @@ class AppBottomSheet extends StatelessWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     // Material desktop dialogs end their header with a close button for the
-    // pointer; Esc and a click outside close them too. In a menu's panel the
-    // way back does.
+    // pointer; Esc and a click outside close them too.
     final closes =
-        titleTrailing == null &&
-        isDesktopPlatform &&
-        !context.isMornye &&
-        SheetPageFrame.of(context) != SheetPageForm.panel;
-    final trailing = closes ? const SheetDialogCloseButton() : titleTrailing;
-    // A page after the first has the way back beside its title.
-    final inner = title != null && SheetPageScope.innerOf(context) != null;
+        titleTrailing == null && isDesktopPlatform && !context.isMornye;
+    final trailing = closes ? const _SheetDialogCloseButton() : titleTrailing;
 
     Widget content = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (showHandle) const AppSheetHandle(),
-        if (inner)
-          SheetPageHeader(
-            title: title!,
-            subtitle: subtitle,
-            trailing: titleTrailing,
-          )
-        else if (title != null)
+        if (title != null)
           Padding(
             // The close button's touch target is taller than the title, so
             // its row starts higher to keep the title where it sat before.
@@ -357,7 +333,7 @@ class AppBottomSheet extends StatelessWidget {
               ],
             ),
           ),
-        if (subtitle != null && !inner)
+        if (subtitle != null)
           Padding(
             padding: EdgeInsets.fromLTRB(
               tokens.gapXl,
@@ -380,24 +356,18 @@ class AppBottomSheet extends StatelessWidget {
       ],
     );
 
-    // Sheets containing text fields must lift above the keyboard; doing it here
-    // means no call site has to remember `viewInsets`.
-    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     if (maxHeightFactor != null) {
-      final height = MediaQuery.sizeOf(context).height;
-      var most = height * maxHeightFactor!;
-      if (keyboardInset > 0) {
-        // A sheet's own top padding is gone, so the page's names the status
-        // bar, which a lifted sheet stays under.
-        final page = Navigator.maybeOf(context)?.context ?? context;
-        final top = MediaQuery.viewPaddingOf(page).top;
-        most = math.max(0, math.min(most, height - keyboardInset - top));
-      }
       content = ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: most),
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * maxHeightFactor!,
+        ),
         child: content,
       );
     }
+
+    // Sheets containing text fields must lift above the keyboard; doing it here
+    // means no call site has to remember `viewInsets`.
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     return Padding(
       padding: EdgeInsets.only(bottom: keyboardInset),
       child: SafeArea(top: false, child: content),
@@ -405,18 +375,14 @@ class AppBottomSheet extends StatelessWidget {
   }
 }
 
-/// Closes a computer's dialog, also from a page after its first.
-class SheetDialogCloseButton extends StatelessWidget {
-  const SheetDialogCloseButton({super.key});
+class _SheetDialogCloseButton extends StatelessWidget {
+  const _SheetDialogCloseButton();
 
   @override
   Widget build(BuildContext context) => AppIconButton(
     icon: const AppIcon(Icons.close_rounded),
     tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-    onPressed: switch (SheetPageScope.of(context)) {
-      final scope? => scope.pages.dismiss,
-      null => () => Navigator.of(context).maybePop(),
-    },
+    onPressed: () => Navigator.of(context).maybePop(),
   );
 }
 
@@ -460,14 +426,9 @@ class AppScrollableSheet extends StatefulWidget {
     required this.builder,
     this.initialSize = 0.85,
     this.maxSize = 0.95,
-    this.keyboardInside = false,
   });
 
   final ScrollableWidgetBuilder builder;
-
-  /// Whether what [builder] gives leaves the keyboard's room below itself, as
-  /// an [AppBottomSheet] does.
-  final bool keyboardInside;
 
   /// The most of the screen the sheet opens at.
   final double initialSize;
@@ -490,30 +451,10 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
     ..addListener(_followResize);
   ScrollController? _scrollController;
   double _availableHeight = 0;
-  double _contentHeight = 0;
-  double _keyboard = 0;
   late double _initialSize = widget.initialSize;
   late double _maxSize = widget.maxSize;
   bool _fitScheduled = false;
   bool _hasInitialFit = false;
-
-  // The content stays the same widget while only the sheet's size changes, so
-  // finding its height does not build it again.
-  Widget? _content;
-  ScrollController? _contentScroll;
-  Widget _contentFor(ScrollController scroll) {
-    if (_content == null || scroll != _contentScroll) {
-      _contentScroll = scroll;
-      _content = Builder(builder: (context) => widget.builder(context, scroll));
-    }
-    return _content!;
-  }
-
-  @override
-  void didUpdateWidget(AppScrollableSheet oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _content = null;
-  }
 
   // The list under a finger. One replaced mid-drag sends no end of scroll,
   // and must not stop the sheet from fitting for the rest of its life.
@@ -522,6 +463,39 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
     if (_dragged?.mounted ?? false) return true;
     _dragged = null;
     return false;
+  }
+
+  /// The height a list leaves empty when it fills the sheet with fewer rows
+  /// than fit; a shrink-wrapped or single-child body leaves none.
+  double _unusedViewport(ScrollController scroll) {
+    if (scroll.positions.length != 1) return 0;
+    final position = scroll.position;
+    if (position.axis != Axis.vertical) return 0;
+    // The first viewport under the scrollable is its own.
+    RenderAbstractViewport? viewport;
+    void visit(RenderObject object) {
+      if (viewport != null) return;
+      if (object is RenderAbstractViewport) {
+        viewport = object;
+        return;
+      }
+      object.visitChildren(visit);
+    }
+
+    position.context.notificationContext?.findRenderObject()?.visitChildren(
+      visit,
+    );
+    final list = viewport;
+    if (list is! RenderViewport || !list.hasSize) return 0;
+    var content = 0.0;
+    for (
+      var sliver = list.firstChild;
+      sliver != null;
+      sliver = list.childAfter(sliver)
+    ) {
+      content += sliver.geometry?.scrollExtent ?? 0;
+    }
+    return (list.size.height - content).clamp(0.0, double.infinity);
   }
 
   void _followResize() {
@@ -552,30 +526,6 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
     WidgetsBinding.instance.addPostFrameCallback(_watchUnused);
   }
 
-  /// Moves the sheet with a [keyboard] that takes some of its [room], or
-  /// lifts the content in it: its size is a part of that room.
-  void _followRoom(double room, double keyboard) {
-    final before = _availableHeight;
-    final lifted = keyboard - _keyboard;
-    _availableHeight = room;
-    _keyboard = keyboard;
-    if (!_hasInitialFit || room <= 0) return;
-    if (room == before && lifted == 0) return;
-    _contentHeight += lifted;
-    final fitted =
-        _resize.isAnimating ||
-        _sheetController.isAttached &&
-            (_sheetController.size - _initialSize).abs() * before < 1;
-    _initialSize = (_contentHeight / room).clamp(0.01, widget.initialSize);
-    _maxSize = (_contentHeight / room).clamp(_initialSize, widget.maxSize);
-    if (!fitted || _userDragging) return;
-    _resize.stop();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_sheetController.isAttached || _userDragging) return;
-      _sheetController.jumpTo(_initialSize);
-    });
-  }
-
   void _scheduleFit() {
     if (_fitScheduled) return;
     _fitScheduled = true;
@@ -596,7 +546,6 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
           box.size.height +
           overflow -
           (scroll.hasClients ? _unusedViewport(scroll) : 0.0);
-      _contentHeight = contentHeight;
       final contentFraction = contentHeight / _availableHeight;
       final initial = contentFraction.clamp(0.01, widget.initialSize);
       final maximum = contentFraction.clamp(initial, widget.maxSize);
@@ -604,7 +553,6 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
       _hasInitialFit = true;
       if ((initial - _initialSize).abs() * _availableHeight < 1 &&
           (maximum - _maxSize).abs() * _availableHeight < 1) {
-        if (wasInitialFit) setState(() {});
         return;
       }
       final resize = (initial - _initialSize).abs() * _availableHeight >= 1;
@@ -646,17 +594,9 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
   }
 
   @override
-  Widget build(BuildContext context) =>
-      SheetPageFrame.of(context) == SheetPageForm.sheet
-      ? _draggable()
-      : _FittedScroll(builder: widget.builder);
-
-  Widget _draggable() => LayoutBuilder(
+  Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      _followRoom(
-        constraints.maxHeight,
-        widget.keyboardInside ? MediaQuery.viewInsetsOf(context).bottom : 0,
-      );
+      _availableHeight = constraints.maxHeight;
       _scheduleFit();
       return NotificationListener<ScrollNotification>(
         onNotification: (notification) {
@@ -690,15 +630,11 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
               snapSizes: [_initialSize],
               builder: (context, controller) {
                 _scrollController = controller;
-                // Shorter content stays under the handle; only before the
-                // first fit is the foot of the sheet its place.
                 return Align(
-                  alignment: _hasInitialFit
-                      ? Alignment.topCenter
-                      : Alignment.bottomCenter,
+                  alignment: Alignment.bottomCenter,
                   child: SizeChangedLayoutNotifier(
                     key: _contentKey,
-                    child: _contentFor(controller),
+                    child: widget.builder(context, controller),
                   ),
                 );
               },
@@ -708,107 +644,6 @@ class _AppScrollableSheetState extends State<AppScrollableSheet>
       );
     },
   );
-}
-
-/// The height a list leaves empty when it fills the sheet with fewer rows
-/// than fit; a shrink-wrapped or single-child body leaves none.
-double _unusedViewport(ScrollController scroll) {
-  if (scroll.positions.length != 1) return 0;
-  final position = scroll.position;
-  if (position.axis != Axis.vertical) return 0;
-  // The first viewport under the scrollable is its own.
-  RenderAbstractViewport? viewport;
-  void visit(RenderObject object) {
-    if (viewport != null) return;
-    if (object is RenderAbstractViewport) {
-      viewport = object;
-      return;
-    }
-    object.visitChildren(visit);
-  }
-
-  position.context.notificationContext?.findRenderObject()?.visitChildren(
-    visit,
-  );
-  final list = viewport;
-  if (list is! RenderViewport || !list.hasSize) return 0;
-  var content = 0.0;
-  for (
-    var sliver = list.firstChild;
-    sliver != null;
-    sliver = list.childAfter(sliver)
-  ) {
-    content += sliver.geometry?.scrollExtent ?? 0;
-  }
-  return (list.size.height - content).clamp(0.0, double.infinity);
-}
-
-/// An [AppScrollableSheet] on a page of a card or a panel, which nothing
-/// drags: as tall as its content, and scrolling past the room there is.
-class _FittedScroll extends StatefulWidget {
-  const _FittedScroll({required this.builder});
-
-  final ScrollableWidgetBuilder builder;
-
-  @override
-  State<_FittedScroll> createState() => _FittedScrollState();
-}
-
-class _FittedScrollState extends State<_FittedScroll> {
-  final _scroll = ScrollController();
-  final _contentKey = GlobalKey();
-
-  /// The height of a list that would else fill all the room.
-  double? _fit;
-  int _frames = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback(_look);
-  }
-
-  void _look(Duration _) {
-    if (!mounted) return;
-    WidgetsBinding.instance.addPostFrameCallback(_look);
-    // Later changes of height ease; the first ones find the page's own.
-    if (_frames < 3 && ++_frames == 3) setState(() {});
-    final box = _contentKey.currentContext?.findRenderObject();
-    if (box is! RenderBox || !box.hasSize || !_scroll.hasClients) return;
-    final unused = _unusedViewport(_scroll);
-    if (_fit == null && unused < 1) return;
-    final position = _scroll.position;
-    final over = position.hasContentDimensions
-        ? position.maxScrollExtent - position.minScrollExtent
-        : 0.0;
-    final fit = box.size.height + over - unused;
-    if (_fit case final was? when (was - fit).abs() < 1) return;
-    setState(() => _fit = fit);
-  }
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final motion = AppMotion.surface(context);
-    final content = ConstrainedBox(
-      key: _contentKey,
-      constraints: BoxConstraints(maxHeight: _fit ?? double.infinity),
-      child: widget.builder(context, _scroll),
-    );
-    // Without a duration AnimatedSize would end inside its own layout.
-    if (_frames < 3 || motion.duration == Duration.zero) return content;
-    return AnimatedSize(
-      alignment: Alignment.topCenter,
-      duration: motion.duration,
-      curve: motion.curve,
-      child: content,
-    );
-  }
 }
 
 /// A fixed handle/header above a body that scrolls and drags the same sheet.
@@ -824,7 +659,6 @@ Future<T?> showAppScrollableBottomSheet<T>({
   isScrollControlled: true,
   dialogSize: dialogSize,
   builder: (context) => AppScrollableSheet(
-    keyboardInside: true,
     builder: (context, controller) => AppBottomSheet(
       title: title,
       subtitle: subtitle,
@@ -838,7 +672,7 @@ class AppChoice<T> {
   const AppChoice(this.value, this.icon, this.title, {this.subtitle});
 
   final T value;
-  final IconData? icon;
+  final IconData icon;
   final String title;
   final String? subtitle;
 }
@@ -856,21 +690,16 @@ Future<void> showAppChoiceSheet<T>({
   required List<AppChoice<T>> choices,
   required ValueChanged<T> onSelected,
   double bottomSpacing = 16,
-}) => SheetFlow.choose<void>(
-  context,
-  (_) => AppScrollableSheet(
-    keyboardInside: true,
-    builder: (_, controller) => AppBottomSheet(
-      title: title,
-      subtitle: subtitle,
-      child: _AppChoiceSheetBody<T>(
-        controller: controller,
-        selected: selected,
-        choices: choices,
-        onSelected: onSelected,
-        bottomSpacing: bottomSpacing,
-      ),
-    ),
+}) => showAppScrollableBottomSheet<void>(
+  context: context,
+  title: title,
+  subtitle: subtitle,
+  builder: (sheetContext, controller) => _AppChoiceSheetBody<T>(
+    controller: controller,
+    selected: selected,
+    choices: choices,
+    onSelected: onSelected,
+    bottomSpacing: bottomSpacing,
   ),
 );
 
@@ -900,7 +729,7 @@ class _AppChoiceSheetBodyState<T> extends State<_AppChoiceSheetBody<T>>
 
   void _choose(T value) => settleThen(() {
     widget.onSelected(value);
-    SheetFlow.answer(context);
+    Navigator.pop(context);
   }, show: () => _shown = value);
 
   @override
@@ -922,7 +751,7 @@ class _AppChoiceSheetBodyState<T> extends State<_AppChoiceSheetBody<T>>
           children: [
             for (final choice in widget.choices)
               AppSheetOption.choice(
-                leading: choice.icon == null ? null : AppIcon(choice.icon),
+                leading: AppIcon(choice.icon),
                 title: Text(choice.title),
                 subtitle: choice.subtitle == null
                     ? null
@@ -948,10 +777,6 @@ class _AppChoiceSheetBodyState<T> extends State<_AppChoiceSheetBody<T>>
 /// A Material phone ignores [backgroundColor] and takes the theme's sheet
 /// colour, which its groups sit one step off; [keepBackgroundColor] keeps
 /// the caller's colour for a sheet that has no groups and needs its own.
-///
-/// While a phone's menu waits for the sheet one of its rows opens, [builder]
-/// becomes the next page of that menu's sheet ([SheetPagesController]).
-/// [sizesItself] is for a sheet that eases its own height.
 Future<T?> showAppModalBottomSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -965,17 +790,8 @@ Future<T?> showAppModalBottomSheet<T>({
   BoxConstraints? constraints,
   Color? backgroundColor,
   bool keepBackgroundColor = false,
-  bool sizesItself = false,
   AppDialogSize dialogSize = AppDialogSize.medium,
 }) {
-  if (SheetPagesController.takeOver<T>(
-        showDragHandle == true
-            ? (_) => _SheetHandleBand(child: Builder(builder: builder))
-            : builder,
-      )
-      case final page?) {
-    return page;
-  }
   if (isDesktopPlatform) {
     return showAppSheetDialog<T>(
       context: context,
@@ -985,7 +801,6 @@ Future<T?> showAppModalBottomSheet<T>({
       topInset: showDragHandle == true,
       mornyeGlass: mornyeGlass,
       backgroundColor: backgroundColor,
-      sizesItself: sizesItself,
       dialogSize: dialogSize,
     );
   }
@@ -1004,32 +819,24 @@ Future<T?> showAppModalBottomSheet<T>({
     final navigator = Navigator.of(context, rootNavigator: true);
     final localizations = MaterialLocalizations.of(context);
     final theme = Theme.of(context);
-    // The sheet itself always follows a finger. Moving another sheet costs
-    // less than scaling the entire live page underneath both of them.
-    final stacks =
-        materialPhoneLayout(context) &&
-        MaterialMotionScope.allows(context, MaterialMotionTier.mid);
+    // On a phone with motion the page under it recedes as it opens.
     final recedes =
-        stacks &&
-        MaterialMotionScope.of(context).atLeast(MaterialMotionTier.high);
-    final motion = AppMotion.materialSheet;
-    final position = _SheetPosition(navigator, motion);
+        materialPhoneLayout(context) &&
+        !MediaQuery.disableAnimationsOf(context);
     late final _AppSheetRoute<T> route;
     route = _AppSheetRoute<T>(
       recedes: recedes,
-      stacks: stacks,
       builder: (context) {
-        final content = sharedHandle
-            ? _SheetHandleBand(child: Builder(builder: builder))
-            : Builder(builder: builder);
         final sheet = _sheetSurface(
           context,
           sheetColor,
           ModalSheetDragSource(
-            entrance: enableDrag ? position : null,
-            onPullCancelled: route._cancelPull,
             sheetOpen: route.sheetOpen,
-            child: sizesItself ? content : _SheetResize(child: content),
+            child: _SheetResize(
+              child: sharedHandle
+                  ? _SheetHandleBand(child: Builder(builder: builder))
+                  : Builder(builder: builder),
+            ),
           ),
         );
         if (!recedes) return sheet;
@@ -1060,11 +867,7 @@ Future<T?> showAppModalBottomSheet<T>({
       enableDrag: enableDrag,
       showDragHandle: sharedHandle ? false : showDragHandle,
       useSafeArea: useSafeArea,
-      transitionAnimationController: position,
-      sheetAnimationStyle: motion.copyWith(
-        curve: Curves.linear,
-        reverseCurve: Curves.linear,
-      ),
+      sheetAnimationStyle: AppMotion.surfaceEntrance(context),
     );
     return navigator.push(route);
   }
@@ -1095,14 +898,13 @@ Future<T?> showAppModalBottomSheet<T>({
           kCupertinoModalBarrierColor,
           context,
         ),
-        builder: (_) {
-          final content = Builder(builder: builder);
-          final sheet = sizesItself ? content : _SheetResize(child: content);
-          // It can cover the screen, so its glass is the blur, not the lens.
-          return mornyeGlass
-              ? MornyeGlassPanel.overlay(refracts: false, child: sheet)
-              : sheet;
-        },
+        // A sheet can cover the screen, so its glass is the blur, not the lens.
+        builder: mornyeGlass
+            ? (_) => MornyeGlassPanel.overlay(
+                refracts: false,
+                child: Builder(builder: builder),
+              )
+            : builder,
       ),
     );
   }
@@ -1123,8 +925,7 @@ Future<T?> showAppModalBottomSheet<T>({
 }
 
 /// Tells the boxes and controls on a sheet of [color], else of the theme's
-/// colour, what they sit on. The sheet moves by layout on every frame, so its
-/// contents have a layer of their own inside its shape and shadow.
+/// colour, what they sit on.
 Widget _sheetSurface(BuildContext context, Color? color, Widget child) {
   final theme = Theme.of(context);
   return SettingsGroupOnSheet(
@@ -1134,7 +935,7 @@ Widget _sheetSurface(BuildContext context, Color? color, Widget child) {
           theme.bottomSheetTheme.backgroundColor ??
           theme.colorScheme.surfaceContainerLow,
       onSheet: true,
-      child: RepaintBoundary(child: child),
+      child: child,
     ),
   );
 }
@@ -1167,44 +968,11 @@ class _MornyeSheetRoute<T> extends ModalBottomSheetRoute<T> {
       super.createAnimationController()..resync(SteadyStartTicks(navigator!));
 }
 
-/// Flutter switches a modal sheet from curved motion to the raw controller
-/// on drag start. Keep the spring on the controller itself so the finger,
-/// the sheet and the page behind it all see the same distance. Its bounds
-/// also keep the bottom edge on screen when the spring overshoots.
-class _SheetPosition extends AnimationController {
-  _SheetPosition(TickerProvider vsync, AnimationStyle motion)
-    : enter = motion.curve ?? Curves.linear,
-      leave = motion.reverseCurve?.flipped ?? Curves.linear,
-      super(
-        vsync: SteadyStartTicks(vsync, smoothGaps: true),
-        duration: motion.duration,
-        reverseDuration: motion.reverseDuration,
-      );
-
-  final Curve enter;
-  final Curve leave;
-
-  @override
-  TickerFuture forward({double? from}) {
-    if (from != null) value = from;
-    return animateTo(upperBound, curve: enter);
-  }
-
-  @override
-  TickerFuture reverse({double? from}) {
-    if (from != null) value = from;
-    return animateBack(lowerBound, curve: leave);
-  }
-}
-
 /// The refreshed Material sheet's route. Its scrim follows a scrolling
 /// sheet inside being pulled toward closing as it follows the route's drag.
-class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
-    with MaterialPopupMotion<T>
-    implements SheetLiftRoute {
+class _AppSheetRoute<T> extends ModalBottomSheetRoute<T> {
   _AppSheetRoute({
-    required this.recedes,
-    required this.stacks,
+    this.recedes = false,
     required super.builder,
     super.capturedThemes,
     required super.isScrollControlled,
@@ -1217,30 +985,11 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
     super.enableDrag,
     super.showDragHandle,
     super.useSafeArea,
-    required super.sheetAnimationStyle,
-    required super.transitionAnimationController,
+    super.sheetAnimationStyle,
   });
 
   /// See [ModalSheetDragSource.sheetOpen].
   final sheetOpen = ValueNotifier<double>(1);
-
-  @override
-  late final lift = SheetLift(navigator!);
-
-  // A vertical drag that already won can report a drag end even on pointer
-  // cancellation. Let the sheet settle back up instead of dismissing it.
-  bool _interrupted = false;
-
-  void _cancelPull() {
-    final clock = controller!;
-    if (!isCurrent || clock.isAnimating || clock.isCompleted) return;
-    _interrupted = true;
-    SchedulerBinding.instance.addPostFrameCallback((_) => _interrupted = false);
-  }
-
-  @override
-  RoutePopDisposition get popDisposition =>
-      _interrupted ? RoutePopDisposition.doNotPop : super.popDisposition;
 
   /// Whether the page under it recedes as it opens, as under the player.
   final bool recedes;
@@ -1258,33 +1007,16 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
   Object? _page;
   double _share = 0;
 
-  // MaterialPopupMotion can temporarily set both controller durations to
-  // zero. Read the original timing when Reduce Motion is turned off again.
+  // Keep the controller that ModalBottomSheetRoute also uses for dragging.
+  // A slow first layout should not skip the start of the sheet's rise.
   @override
-  Duration get transitionDuration =>
-      sheetAnimationStyle?.duration ?? super.transitionDuration;
-
-  @override
-  Duration get reverseTransitionDuration =>
-      sheetAnimationStyle?.reverseDuration ?? super.reverseTransitionDuration;
-
-  @override
-  AnimationController createAnimationController() {
-    final clock = super.createAnimationController();
-    // The controller supplied above belongs to this route alone.
-    willDisposeAnimationController = true;
-    return clock;
-  }
+  AnimationController createAnimationController() =>
+      super.createAnimationController()..resync(SteadyStartTicks(navigator!));
 
   @override
   void install() {
     super.install();
     if (recedes) animation!.addListener(_recede);
-    if (stacks) {
-      animation!
-        ..addListener(_stackMoved)
-        ..addStatusListener(_stackStatus);
-    }
   }
 
   @override
@@ -1304,23 +1036,8 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
     _recede();
   }
 
-  // Only change paint. Removing the wrappers would also remove an active
-  // text field, its draft and the sheet's drag recognizer.
-  @override
-  void motionChanged() {
-    if (recedes) {
-      if (reducedMotion) {
-        SheetRecede.drive(this, null, 0);
-      } else {
-        _recede();
-      }
-    }
-    if (stacks) _restack();
-  }
-
   // Follows the route's own opening and drag, and the sheet's height.
   void _recede() {
-    if (reducedMotion) return;
     final reach = ((_share - recedeFrom) / (recedeFull - recedeFrom)).clamp(
       0.0,
       1.0,
@@ -1361,7 +1078,7 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
   static const stackFloor = 2.0;
 
   /// Whether it stands back under a sheet: a phone with motion.
-  final bool stacks;
+  bool? _stacks;
 
   /// The sheet it opened over, the sheet open over it, and its own parts.
   _AppSheetRoute<dynamic>? _below;
@@ -1373,33 +1090,37 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
   @override
   WidgetBuilder get builder => (context) {
     final sheet = super.builder(context);
-    if (!stacks) return sheet;
+    if (!(_stacks ??= _startStacking(context))) return sheet;
     return _SheetBox(route: this, child: sheet);
   };
+
+  bool _startStacking(BuildContext context) {
+    final stacks =
+        materialPhoneLayout(context) &&
+        !MediaQuery.disableAnimationsOf(context);
+    if (stacks) {
+      animation!
+        ..addListener(_stackMoved)
+        ..addStatusListener(_stackStatus);
+    }
+    return stacks;
+  }
 
   @override
   void didChangeNext(Route<dynamic>? nextRoute) {
     super.didChangeNext(nextRoute);
     // A sheet over it that is closing moves it until it is gone.
-    if (!stacks || nextRoute is! _AppSheetRoute || !nextRoute.stacks) return;
+    if (nextRoute is! _AppSheetRoute) return;
     _above = nextRoute;
     nextRoute._below = this;
     _restack();
   }
 
-  void _stackMoved() {
-    if (!reducedMotion) _below?._restack();
-  }
+  void _stackMoved() => _below?._restack();
 
   void _stackStatus(AnimationStatus status) {
-    // Pulling to the bottom can reach zero before release. The finger can
-    // still move back up, or a PopScope can keep both sheets open.
-    if (status == AnimationStatus.dismissed && !isActive) _unlinkBelow();
-  }
-
-  void _unlinkBelow() {
     final below = _below;
-    if (below == null) return;
+    if (status != AnimationStatus.dismissed || below == null) return;
     _below = null;
     if (!identical(below._above, this)) return;
     below._above = null;
@@ -1430,12 +1151,11 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
   /// Where the sheet's top is drawn and how many steps it stands back for
   /// the sheets over it, which it follows as they open, move and leave.
   ({double laid, double top, double steps})? _standing(double inset) {
-    if (reducedMotion) return null;
     final laid = _laidTop;
     if (laid == null) return null;
     final over = _above?._standing(inset);
     final open = (_above?.animation?.value ?? 0).clamp(0.0, 1.0);
-    if (over == null || open == 0) {
+    if (_stacks != true || over == null || open == 0) {
       return (laid: laid, top: laid, steps: 0);
     }
     // A short sheet over it only lifts it; a tall one pushes it up ahead.
@@ -1455,42 +1175,25 @@ class _AppSheetRoute<T> extends ModalBottomSheetRoute<T>
     Animation<double> secondaryAnimation,
   ) {
     final theme = Theme.of(context);
-    final page = super.buildPage(context, animation, secondaryAnimation);
-    return SheetLiftView(
-      lift: lift,
-      route: animation,
-      child: !stacks
-          ? page
-          : _SheetStack(
-              route: this,
-              inset: MediaQuery.paddingOf(context).top,
-              shape:
-                  theme.bottomSheetTheme.shape ??
-                  const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(28),
-                    ),
-                  ),
-              dim: theme.colorScheme.scrim,
-              child: page,
-            ),
+    return _SheetStack(
+      route: this,
+      inset: MediaQuery.paddingOf(context).top,
+      shape:
+          theme.bottomSheetTheme.shape ??
+          const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+      dim: theme.colorScheme.scrim,
+      child: super.buildPage(context, animation, secondaryAnimation),
     );
   }
 
   @override
   void dispose() {
-    if (stacks) {
-      animation
-        ?..removeListener(_stackMoved)
-        ..removeStatusListener(_stackStatus);
-      _unlinkBelow();
-      if (identical(_above?._below, this)) _above?._below = null;
-    }
     if (recedes) {
       animation?.removeListener(_recede);
       SheetRecede.drive(this, null, 0);
     }
-    lift.dispose();
     sheetOpen.dispose();
     super.dispose();
   }
@@ -1555,8 +1258,8 @@ class _SheetHandleBand extends StatelessWidget {
   );
 }
 
-/// Eases a sheet or dialog in view to its content's new height; one that
-/// drags its own height, a moving keyboard and reduced motion snap.
+/// Eases a risen refreshed Material sheet to its content's new height; one
+/// that drags its own height, a moving keyboard and reduced motion snap.
 class _SheetResize extends StatefulWidget {
   const _SheetResize({required this.child});
 
@@ -1579,30 +1282,16 @@ class _SheetResizeState extends State<_SheetResize>
     super.didChangeDependencies();
     final route = ModalRoute.of(context)?.animation;
     if (route == _route) return;
-    _stopWatching();
+    _route?.removeStatusListener(_onStatus);
     _route = route?..addStatusListener(_onStatus);
     _risen = route?.isCompleted ?? true;
-    if (!_risen) route?.addListener(_onRise);
   }
-
-  void _stopWatching() => _route
-    ?..removeListener(_onRise)
-    ..removeStatusListener(_onStatus);
 
   // A drag on the sheet or its leaving moves the route, which stops easing.
   void _onStatus(AnimationStatus status) {
-    if (status != AnimationStatus.forward) _route!.removeListener(_onRise);
     if (status.isCompleted != _risen) {
       setState(() => _risen = status.isCompleted);
     }
-  }
-
-  // Content that comes while the sheet still rises eases it too. The first
-  // frames only find the height it opens with.
-  void _onRise() {
-    if (_route!.value <= .1) return;
-    _route!.removeListener(_onRise);
-    setState(() => _risen = true);
   }
 
   bool _onSheetDrag(DraggableScrollableNotification _) {
@@ -1622,7 +1311,7 @@ class _SheetResizeState extends State<_SheetResize>
 
   @override
   void dispose() {
-    _stopWatching();
+    _route?.removeStatusListener(_onStatus);
     _resize.dispose();
     super.dispose();
   }
@@ -1642,7 +1331,7 @@ class _SheetResizeState extends State<_SheetResize>
     _resize.duration = motion.duration;
     return NotificationListener<DraggableScrollableNotification>(
       onNotification: _onSheetDrag,
-      child: SheetResizeBox(
+      child: _SheetResizeBox(
         animation: _resize,
         curve: motion.curve,
         eases:
@@ -1656,15 +1345,11 @@ class _SheetResizeState extends State<_SheetResize>
   }
 }
 
-/// A sheet's own height: its child's, eased from the last one on [animation]
-/// while [eases].
-class SheetResizeBox extends SingleChildRenderObjectWidget {
-  const SheetResizeBox({
-    super.key,
+class _SheetResizeBox extends SingleChildRenderObjectWidget {
+  const _SheetResizeBox({
     required this.animation,
     required this.curve,
     required this.eases,
-    this.pageKey,
     required super.child,
   });
 
@@ -1672,23 +1357,17 @@ class SheetResizeBox extends SingleChildRenderObjectWidget {
   final Curve curve;
   final bool eases;
 
-  /// A new page can arrive on the very next frame. Its height change is
-  /// independent of the previous page's own layout animation.
-  final Key? pageKey;
+  @override
+  _RenderSheetResize createRenderObject(BuildContext context) =>
+      _RenderSheetResize(animation, curve: curve, eases: eases);
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderSheetResize(
-    animation,
-    curve: curve,
-    eases: eases,
-    pageKey: pageKey,
-  );
-
-  @override
-  void updateRenderObject(BuildContext context, RenderObject renderObject) {
-    (renderObject as _RenderSheetResize)
+  void updateRenderObject(
+    BuildContext context,
+    _RenderSheetResize renderObject,
+  ) {
+    renderObject
       ..curve = curve
-      ..pageKey = pageKey
       ..eases = eases;
   }
 }
@@ -1699,33 +1378,14 @@ class _RenderSheetResize extends RenderProxyBox {
   _RenderSheetResize(
     this._animation, {
     required this.curve,
-    required bool eases,
-    required Key? pageKey,
-  }) : _eases = eases,
-       _pageKey = pageKey;
+    required this.eases,
+  });
 
   final AnimationController _animation;
   Curve curve;
-  bool _eases;
-  Key? _pageKey;
+  bool eases;
   double? _from;
   double? _to;
-
-  set pageKey(Key? value) {
-    if (value == _pageKey) return;
-    _pageKey = value;
-    _moved = false;
-    markNeedsLayout();
-  }
-
-  set eases(bool value) {
-    if (value == _eases) return;
-    _eases = value;
-    if (!value && _from != _to) markNeedsLayout();
-  }
-
-  /// Whether the child changed its height in the last layout.
-  bool _moved = false;
   bool _laying = false;
   final _clip = LayerHandle<ClipRectLayer>();
 
@@ -1737,12 +1397,6 @@ class _RenderSheetResize extends RenderProxyBox {
 
   void _tick() {
     if (!_laying) markNeedsLayout();
-  }
-
-  void _run() {
-    _laying = true;
-    _animation.forward(from: 0);
-    _laying = false;
   }
 
   @override
@@ -1772,25 +1426,16 @@ class _RenderSheetResize extends RenderProxyBox {
     }
     child.layout(constraints, parentUsesSize: true);
     final target = child.size.height;
-    final moved = _to != null && target != _to;
-    if (_to == null || !_eases) {
+    if (_to == null || !eases) {
       _animation.stop();
       _from = _to = target;
-    } else if (moved && _moved) {
-      // Content that eases its own height is followed at once.
-      _from = _from! + target - _to!;
-      _to = target;
-      if (!_animation.isAnimating) {
-        // The ticks notice when the content has stopped.
-        _from = target;
-        _run();
-      }
-    } else if (moved) {
+    } else if (target != _to) {
       _from = _height;
       _to = target;
-      _run();
+      _laying = true;
+      _animation.forward(from: 0);
+      _laying = false;
     }
-    _moved = moved && _eases;
     size = constraints.constrain(Size(child.size.width, _height));
   }
 
@@ -1851,7 +1496,6 @@ Future<T?> showAppSheetDialog<T>({
   bool topInset = false,
   bool mornyeGlass = true,
   Color? backgroundColor,
-  bool sizesItself = false,
   AppDialogSize dialogSize = AppDialogSize.medium,
 }) {
   // Presented like [showAppDialog], so Mornye glass is frosted from the
@@ -1867,9 +1511,7 @@ Future<T?> showAppSheetDialog<T>({
         mornyeGlass: mornyeGlass,
         backgroundColor: backgroundColor,
         dialogSize: dialogSize,
-        child: sizesItself
-            ? Builder(builder: builder)
-            : _SheetResize(child: Builder(builder: builder)),
+        child: Builder(builder: builder),
       ),
     ),
   );
@@ -2328,8 +1970,7 @@ class _RenderSheetStack extends RenderProxyBox {
 
   @override
   void paint(PaintingContext context, Offset offset) {
-    // A solitary sheet never has to walk the render tree for its transform.
-    final standing = route._above == null ? null : route._standing(_inset);
+    final standing = route._standing(_inset);
     final box = route._box;
     if (child == null ||
         box == null ||

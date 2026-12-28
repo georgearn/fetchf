@@ -215,13 +215,9 @@ class _ArtistAlbumCover extends StatelessWidget {
               ? CachedCoverImage(
                   imageUrl: album.coverUrl!,
                   fit: BoxFit.cover,
-                  // The shelf behind a grid has most covers at its own size.
-                  placeholder: (context, url) => CoverStandIn(
-                    [url],
-                    orElse: ShimmerLoading(
-                      child: Container(
-                        color: colorScheme.surfaceContainerHighest,
-                      ),
+                  placeholder: (context, url) => ShimmerLoading(
+                    child: Container(
+                      color: colorScheme.surfaceContainerHighest,
                     ),
                   ),
                   errorWidget: (context, url, error) => fallback,

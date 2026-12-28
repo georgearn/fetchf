@@ -18,7 +18,6 @@ import 'package:mornye/widgets/desktop/desktop_plain_row.dart';
 import 'package:mornye/widgets/desktop/network_desktop_list.dart'
     show networkDesktopInset;
 import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
 
 /// Why a repository was not added: plain words for text that is not an
 /// address the store can open, the reported reason otherwise.
@@ -138,11 +137,10 @@ class RepositoriesScreen extends ConsumerWidget {
             AppSliverHeader.page(title: l10n.storeRepositoriesTitle),
             if (urls.isNotEmpty)
               SliverToBoxAdapter(
-                child: SettingsMovingGroup(
+                child: SettingsGroup(
                   children: [
                     for (final (index, url) in urls.indexed)
                       Builder(
-                        key: ValueKey(url),
                         builder: (context) {
                           final source = sourceFor(url);
                           final name = source?.name ?? url;

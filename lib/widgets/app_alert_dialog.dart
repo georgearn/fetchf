@@ -19,12 +19,10 @@ import 'package:mornye/widgets/desktop/desktop_window.dart'
 import 'package:mornye/widgets/error_card.dart' show StateBadge;
 import 'package:mornye/widgets/expressive_button.dart';
 import 'package:mornye/widgets/mornye_chrome.dart';
-import 'package:mornye/widgets/motion/material_motion_route.dart';
 import 'package:mornye/widgets/player_underlay.dart';
 import 'package:mornye/widgets/prompt_sheet.dart';
 import 'package:mornye/widgets/settings_group.dart'
     show materialPhoneLayout, materialWideLayout;
-import 'package:mornye/widgets/sheet_pages.dart';
 
 // Every dialog caller can reach the prompt sheet and its progress block.
 export 'package:mornye/widgets/prompt_sheet.dart';
@@ -97,43 +95,37 @@ Future<bool> showAppConfirmDialog(
 }) async {
   assert(message == null || content == null, 'Pass message or content.');
   assert(!errorConfirm || confirmStyle == null, 'Pass one confirm style.');
-  final question = SheetQuestionPage(
-    title: title,
-    content: content ?? (message == null ? null : Text(message)),
-    confirmLabel: confirmLabel,
-    cancelLabel: cancelLabel ?? context.l10n.dialogCancel,
-    removes: destructive || errorConfirm,
-    cancelIsDefault: cancelIsDefault,
-    confirm: (context, onYes) => AppDialogAction(
-      filled: filled,
-      isDefault: confirmIsDefault,
-      isDestructive: destructive,
-      style: !errorConfirm
-          ? confirmStyle
-          : filled
-          ? FilledButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.error,
-              foregroundColor: Theme.of(context).colorScheme.onError,
-            )
-          : TextButton.styleFrom(
-              foregroundColor: Theme.of(context).colorScheme.error,
-            ),
-      onPressed: onYes,
-      child: Text(confirmLabel),
-    ),
-  );
-  // Asked by a row of a menu or by a page of a sheet, it is the card that
-  // sheet becomes. A menu beside its row asks it in there.
-  if (SheetPagesController.takeQuestion(question) ??
-          SheetFlow.confirm(context, question)
-      case final answer?) {
-    return await answer ?? false;
-  }
   final result = await showAppDialog<bool>(
     context: context,
     barrierDismissible: barrierDismissible,
-    builder: (context) =>
-        question.card(context, onAnswer: (yes) => Navigator.pop(context, yes)),
+    builder: (context) => AppAlertDialog(
+      title: Text(title),
+      content: content ?? (message == null ? null : Text(message)),
+      actions: [
+        AppDialogAction(
+          isDefault: cancelIsDefault,
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(cancelLabel ?? context.l10n.dialogCancel),
+        ),
+        AppDialogAction(
+          filled: filled,
+          isDefault: confirmIsDefault,
+          isDestructive: destructive,
+          style: !errorConfirm
+              ? confirmStyle
+              : filled
+              ? FilledButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
+                )
+              : TextButton.styleFrom(
+                  foregroundColor: Theme.of(context).colorScheme.error,
+                ),
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(confirmLabel),
+        ),
+      ],
+    ),
   );
   return result ?? false;
 }
@@ -183,7 +175,7 @@ class AppDialogSurface extends StatelessWidget {
 /// backwards at entrance length. A dismissal during the entrance plays the
 /// entrance back instead of jumping to the exit's start.
 class _MaterialDialogRoute<T> extends RawDialogRoute<T>
-    with _DialogEntrance<T>, MaterialPopupMotion<T> {
+    with _DialogEntrance<T> {
   _MaterialDialogRoute({
     required BuildContext context,
     required WidgetBuilder builder,
@@ -226,12 +218,16 @@ class _MaterialDialogRoute<T> extends RawDialogRoute<T>
       : MotionPace.duration(const Duration(milliseconds: 150));
 
   @override
-  Widget buildMotion(
+  Widget buildTransitions(
     BuildContext context,
     Animation<double> animation,
+    Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    if (_scale.duration == Duration.zero) return child;
+    if (_scale.duration == Duration.zero ||
+        MediaQuery.disableAnimationsOf(context)) {
+      return child;
+    }
     final fadeShare =
         (_fade.duration.inMicroseconds / _scale.duration.inMicroseconds).clamp(
           0.0,
@@ -324,17 +320,7 @@ class _MornyeDialogRoute<T> extends RawDialogRoute<T>
     final scale = _mornyeScale ??= scaleAnimation.drive(
       Tween<double>(begin: 0.96, end: 1),
     );
-    // A scrolling body finds its height in the first frame, which would show
-    // the dialog as tall as the window.
-    return ScaleTransition(
-      scale: scale,
-      child: AnimatedBuilder(
-        animation: animation,
-        child: child,
-        builder: (_, child) =>
-            Visibility.maintain(visible: animation.value > 0, child: child!),
-      ),
-    );
+    return ScaleTransition(scale: scale, child: child);
   }
 
   @override

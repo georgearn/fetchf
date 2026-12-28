@@ -9,7 +9,6 @@ import 'package:mornye/services/extension_storage_service.dart';
 import 'package:mornye/widgets/app_alert_dialog.dart';
 import 'package:mornye/widgets/app_snack_bar.dart';
 import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/settings_reveal_group.dart';
 
 final unsecuredExtensionStorageProvider = FutureProvider.autoDispose<bool>(
   (ref) => ExtensionStorageService.isUnsecuredStorageEnabled(),
@@ -48,23 +47,19 @@ class _ExtensionStorageRecoveryNoticeState
     ) {
       ref.invalidate(extensionStorageRecoveryNoticeProvider);
     });
-    final notice =
-        ref.watch(extensionStorageRecoveryNoticeProvider).value ?? false;
-    if (notice) _shown = true;
-    // It is known only once the page is up, and all below makes room.
-    return SettingsRevealSlot(
-      child: !notice
-          ? null
-          : SettingsGroup(
-              children: [
-                SettingsItem(
-                  icon: Icons.info_outline,
-                  title: context.l10n.extensionsStorageRecoveredTitle,
-                  subtitle: context.l10n.extensionsStorageRecoveredMessage,
-                  showDivider: false,
-                ),
-              ],
-            ),
+    if (ref.watch(extensionStorageRecoveryNoticeProvider).value != true) {
+      return const SizedBox.shrink();
+    }
+    _shown = true;
+    return SettingsGroup(
+      children: [
+        SettingsItem(
+          icon: Icons.info_outline,
+          title: context.l10n.extensionsStorageRecoveredTitle,
+          subtitle: context.l10n.extensionsStorageRecoveredMessage,
+          showDivider: false,
+        ),
+      ],
     );
   }
 }

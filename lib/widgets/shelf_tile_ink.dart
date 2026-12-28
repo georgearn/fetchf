@@ -14,8 +14,6 @@ class ShelfTileInk extends StatelessWidget {
     required this.child,
     this.onLongPress,
     this.onHighlightChanged,
-    this.hoverColor,
-    this.bare = false,
   });
 
   final VoidCallback? onTap;
@@ -23,26 +21,18 @@ class ShelfTileInk extends StatelessWidget {
 
   /// For a press response around the tile, such as `ExpressivePressable`.
   final ValueChanged<bool>? onHighlightChanged;
-
-  /// Under a pointer, where it is not the theme's.
-  final Color? hoverColor;
-
-  /// For a tile with a shape of its own, which a filled box would not fit:
-  /// it answers a press by giving way alone.
-  final bool bare;
   final BorderRadius borderRadius;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final mouse = context.isMornye && isDesktopPlatform;
-    final quiet = mouse || bare;
+    final quiet = context.isMornye && isDesktopPlatform;
     return InkWell(
       onTap: onTap,
-      onLongPress: mouse ? null : onLongPress,
+      onLongPress: quiet ? null : onLongPress,
       onHighlightChanged: onHighlightChanged,
       borderRadius: borderRadius,
-      hoverColor: quiet ? Colors.transparent : hoverColor,
+      hoverColor: quiet ? Colors.transparent : null,
       highlightColor: quiet ? Colors.transparent : null,
       splashFactory: quiet ? NoSplash.splashFactory : null,
       child: child,

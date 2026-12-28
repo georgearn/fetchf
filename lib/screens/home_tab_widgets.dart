@@ -382,11 +382,6 @@ class _TrackItemWithStatus extends ConsumerWidget {
   }) async {
     if (isQueued) return;
 
-    void download({required bool another}) => LiftedCover.opening(
-      context,
-      () => onDownload(forceQualityPicker: another),
-    );
-
     final settings = ref.read(settingsProvider);
     final allowExistingDownload =
         settings.allowQualityVariants || !settings.deduplicateDownloads;
@@ -411,9 +406,7 @@ class _TrackItemWithStatus extends ConsumerWidget {
         historyLookupForTrack(track),
       );
       if (historyItem != null) {
-        final exists =
-            await fileExists(historyItem.filePath) ||
-            await historyNotifier.settleMissingDownload(historyItem) != null;
+        final exists = await fileExists(historyItem.filePath);
         if (exists) {
           if (context.mounted) {
             showAppSnackBar(
@@ -422,12 +415,14 @@ class _TrackItemWithStatus extends ConsumerWidget {
             );
           }
           return;
+        } else {
+          historyNotifier.removeFromHistory(historyItem.id);
         }
       }
     }
 
-    download(
-      another:
+    onDownload(
+      forceQualityPicker:
           settings.allowQualityVariants && (isInHistory || isInLocalLibrary),
     );
   }
@@ -571,17 +566,12 @@ class _DownloadedCoverSource extends StatefulWidget {
     required this.downloadedFilePath,
     required this.builder,
     this.remoteUrl,
-    this.cacheWidth,
   });
 
   final String? downloadedFilePath;
 
   /// The cover's online address; a change of it asks the resolver again.
   final String? remoteUrl;
-
-  /// The width in pixels the cover is decoded at, when the builder decodes
-  /// it at one that is known.
-  final int? cacheWidth;
   final Widget Function(BuildContext context, String? embeddedCoverPath)
   builder;
 
@@ -628,7 +618,6 @@ class _DownloadedCoverSourceState extends State<_DownloadedCoverSource> {
     return DownloadedEmbeddedCoverResolver.resolve(
       filePath,
       onChanged: _onEmbeddedCoverChanged,
-      width: widget.cacheWidth,
     );
   }
 
@@ -693,7 +682,6 @@ class _DownloadedOrRemoteCover extends StatelessWidget {
     return _DownloadedCoverSource(
       downloadedFilePath: downloadedFilePath,
       remoteUrl: remote,
-      cacheWidth: cacheWidth,
       builder: (context, embeddedCoverPath) {
         Widget child;
         if (embeddedCoverPath != null) {

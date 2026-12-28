@@ -14,7 +14,6 @@ import 'package:mornye/providers/runtime_profile_provider.dart'
     show mornyeGlassLevelProvider;
 import 'package:mornye/theme/app_tokens.dart';
 import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/utils/desktop_platform.dart';
 import 'package:mornye/utils/logger.dart';
 import 'package:mornye/utils/nav_bar_inset.dart';
 import 'package:mornye/utils/user_facing_error.dart' show isRateLimitMessage;
@@ -28,7 +27,6 @@ import 'package:mornye/widgets/app_sliver_header.dart';
 import 'package:mornye/widgets/app_search_field.dart';
 import 'package:mornye/widgets/app_snack_bar.dart';
 import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/song_menu/menu_kind.dart' show MenuKind;
 import 'package:mornye/utils/ordered_range_selection.dart';
 
 part 'log_screen_widgets.dart';
@@ -405,13 +403,13 @@ class _LogScreenState extends State<LogScreen> {
                           tooltip: MaterialLocalizations.of(
                             context,
                           ).showMenuTooltip,
-                          onSelected: (value) async {
+                          onSelected: (value) {
                             switch (value) {
                               case 'share':
                                 _shareLogs();
                                 break;
                               case 'clear':
-                                await _clearLogs();
+                                _clearLogs();
                                 break;
                             }
                           },
@@ -427,7 +425,6 @@ class _LogScreenState extends State<LogScreen> {
                               leading: const AppIcon.adaptive(
                                 Icons.delete_outline,
                               ),
-                              kind: MenuKind.asks,
                             ),
                           ],
                         ),

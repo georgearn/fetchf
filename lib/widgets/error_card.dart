@@ -398,17 +398,16 @@ _FailureWords _failureWords(BuildContext context, String error, String? title) {
   if (technical) {
     return (title: context.l10n.errorStateTitle, message: null, detail: error);
   }
-  final (first, rest) = errorSentences(error);
-  return (title: first, message: rest, detail: null);
-}
-
-/// The first sentence of [error] for a title, and what follows it.
-(String, String?) errorSentences(String error) {
   final stop = RegExp(r'[.!?](?=\s)|[。！？]').firstMatch(error);
   final rest = stop == null ? '' : error.substring(stop.end).trim();
-  return stop == null || rest.isEmpty
-      ? (_withoutPeriod(error), null)
-      : (_withoutPeriod(error.substring(0, stop.end)), rest);
+  if (stop == null || rest.isEmpty) {
+    return (title: _withoutPeriod(error), message: null, detail: null);
+  }
+  return (
+    title: _withoutPeriod(error.substring(0, stop.end)),
+    message: rest,
+    detail: null,
+  );
 }
 
 String _withoutPeriod(String text) {

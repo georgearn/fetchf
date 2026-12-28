@@ -18,9 +18,7 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
   final ValueChanged<bool> onEnabledChanged;
   final VoidCallback onScan;
   final VoidCallback onFullScan;
-
-  /// Asks first, in the sheet of the folder's actions.
-  final Future<void> Function() onRemove;
+  final VoidCallback onRemove;
 
   const _LibrarySourceSettingsItem({
     required this.source,
@@ -63,10 +61,11 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
     final canScan =
         enabled && source.enabled && source.available && !isScanning;
     final hasFailures = !isScanning && failures?.files.isNotEmpty == true;
-    final action = await showPagedBottomSheet<String>(
+    final action = await showAppBottomSheet<String>(
       context: context,
+      useRootNavigator: true,
       title: _title(),
-      builder: (sheet) => Column(
+      builder: (context) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           AppSheetOptions(
@@ -76,30 +75,29 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
                 leading: const AppIcon(Icons.refresh_rounded),
                 title: Text(context.l10n.libraryScan),
                 subtitle: Text(context.l10n.libraryScanSubtitle),
-                onTap: canScan ? () => Navigator.pop(sheet, 'scan') : null,
+                onTap: canScan ? () => Navigator.pop(context, 'scan') : null,
               ),
               AppSheetOption(
                 enabled: canScan,
                 leading: const AppIcon(Icons.sync_rounded),
                 title: Text(context.l10n.libraryForceFullScan),
                 subtitle: Text(context.l10n.libraryForceFullScanSubtitle),
-                onTap: canScan ? () => Navigator.pop(sheet, 'full_scan') : null,
+                onTap: canScan
+                    ? () => Navigator.pop(context, 'full_scan')
+                    : null,
               ),
               if (hasFailures)
                 AppSheetOption(
                   leading: const AppIcon(Icons.report_outlined),
                   title: Text(context.l10n.libraryUnreadableFilesTitle),
                   subtitle: Text(context.l10n.libraryUnreadableFilesAction),
-                  onTap: () => continueInSheet(sheet, () async {
-                    if (!context.mounted) return;
-                    await _showFailures(context, failures!);
-                  }),
+                  onTap: () => Navigator.pop(context, 'failures'),
                 ),
               if (canRevealInFileManager(source.path))
                 AppSheetOption(
                   leading: const AppIcon(revealInFileManagerIcon),
                   title: Text(revealInFileManagerLabel(context.l10n)),
-                  onTap: () => Navigator.pop(sheet, 'reveal'),
+                  onTap: () => Navigator.pop(context, 'reveal'),
                 ),
               AppSheetOption(
                 leading: AppIcon(
@@ -110,7 +108,7 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
                   context.l10n.libraryRemoveFolder,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
-                onTap: () => continueInSheet(sheet, onRemove),
+                onTap: () => Navigator.pop(context, 'remove'),
               ),
             ],
           ),
@@ -124,8 +122,12 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
         onScan();
       case 'full_scan':
         onFullScan();
+      case 'failures':
+        await _showFailures(context, failures!);
       case 'reveal':
         await revealWithFeedback(context, source.path);
+      case 'remove':
+        onRemove();
     }
   }
 

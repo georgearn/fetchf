@@ -15,17 +15,16 @@ import 'package:mornye/theme/mornye_theme.dart';
 import 'package:mornye/utils/adaptive_layout.dart';
 import 'package:mornye/utils/desktop_platform.dart';
 import 'package:mornye/utils/logger.dart';
+import 'package:mornye/utils/string_utils.dart';
 import 'package:mornye/widgets/download_service_picker.dart';
 import 'package:mornye/widgets/app_snack_bar.dart';
 import 'package:mornye/widgets/desktop/track_table.dart';
-import 'package:mornye/widgets/sheet_pages.dart' show SheetFlow;
 import 'package:mornye/widgets/view_queue_snackbar_action.dart';
 
 /// Shared single-track "add to queue" flow for detail screens: shows the
 /// quality/service picker when the user opted into it, otherwise resolves
-/// the default service and enqueues directly. Completes once the picker is
-/// gone, so a menu can hold it as its next page.
-Future<void> downloadSingleTrack(
+/// the default service and enqueues directly.
+void downloadSingleTrack(
   BuildContext context,
   WidgetRef ref,
   Track track, {
@@ -36,24 +35,22 @@ Future<void> downloadSingleTrack(
 
   /// Saves beside an existing file of the same name instead of skipping.
   bool keepBoth = false,
-
-  /// Off where the caller shows the download itself.
-  bool announce = true,
-}) async {
+}) {
   final settings = ref.read(settingsProvider);
 
   void notifyQueued() {
-    if (announce) showAddedToQueueSnackBar(context, track.name);
+    showAddedToQueueSnackBar(context, track.name);
   }
 
   if (settings.askQualityBeforeDownload || forceQualityPicker) {
     // A context menu may be disposed before the quality picker is submitted.
     final container = ProviderScope.containerOf(context, listen: false);
-    await DownloadServicePicker.show(
+    DownloadServicePicker.show(
       context,
       trackName: track.name,
       artistName: track.artistName,
-      coverUrl: track.coverUrl,
+      // The picker loads its cover over http only.
+      coverUrl: normalizeRemoteHttpUrl(track.coverUrl),
       recommendedService: recommendedService,
       onSelect: (quality, service) {
         container
@@ -96,42 +93,37 @@ Future<void> downloadSingleTrack(
   }
 }
 
-bool _openingPicker = false;
-
-/// Runs [onConfirm] for a whole list. The quality picker that follows names
-/// the number of songs and can be closed, so only without it a dialog asks.
-Future<void> confirmDownloadAll(
+/// Shared "download all" confirmation dialog for detail screens
+/// (album/playlist/library-folder).
+void confirmDownloadAllDialog(
   BuildContext context,
-  WidgetRef ref,
   int trackCount,
-  Future<void> Function() onConfirm, {
-  String? message,
-}) async {
+  VoidCallback onConfirm,
+) {
   if (trackCount == 0) return;
-  final settings = ref.read(settingsProvider);
-  if (shouldShowBatchDownloadPicker(
-    forceQualityPicker: false,
-    askQualityBeforeDownload: settings.askQualityBeforeDownload,
-    allowQualityVariants: settings.allowQualityVariants,
-  )) {
-    // Known songs are looked up before the picker shows; a second tap
-    // meanwhile would open it twice.
-    if (_openingPicker) return;
-    _openingPicker = true;
-    try {
-      await onConfirm();
-    } finally {
-      _openingPicker = false;
-    }
-    return;
-  }
-  final confirmed = await showAppConfirmDialog(
-    context,
-    title: context.l10n.dialogDownloadAllTitle,
-    message: message ?? context.l10n.dialogDownloadAllMessage(trackCount),
-    confirmLabel: context.l10n.dialogDownload,
+  showAppDialog<void>(
+    context: context,
+    builder: (dialogContext) {
+      return AppAlertDialog(
+        title: Text(context.l10n.dialogDownloadAllTitle),
+        content: Text(context.l10n.dialogDownloadAllMessage(trackCount)),
+        actions: [
+          AppDialogAction(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(context.l10n.dialogCancel),
+          ),
+          AppDialogAction(
+            filled: true,
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              onConfirm();
+            },
+            child: Text(context.l10n.dialogDownload),
+          ),
+        ],
+      );
+    },
   );
-  if (confirmed && context.mounted) await onConfirm();
 }
 
 /// Shared "added N / skipped N" snackbar shown after queueing a batch of
@@ -203,9 +195,8 @@ Future<Set<int>> localLibraryMatchIndices(
 ///
 /// [forceQualityPicker] lets an explicit multi-select action choose one
 /// provider and quality for the complete batch. [onQueued] runs only after
-/// tracks are actually added, not when the picker is merely opened. The picker
-/// is the next page of [flow]; false when the person left it.
-Future<bool> queueTracksSkippingDownloaded(
+/// tracks are actually added, not when the picker is merely opened.
+Future<void> queueTracksSkippingDownloaded(
   BuildContext context,
   WidgetRef ref,
   List<Track> tracks, {
@@ -215,12 +206,8 @@ Future<bool> queueTracksSkippingDownloaded(
   String? playlistName,
   bool forceQualityPicker = false,
   VoidCallback? onQueued,
-  SheetFlow? flow,
-
-  /// Off where the caller shows the downloads itself. Songs left out are said.
-  bool announce = true,
 }) async {
-  if (tracks.isEmpty) return true;
+  if (tracks.isEmpty) return;
 
   final settings = ref.read(settingsProvider);
   final skipExisting =
@@ -244,11 +231,11 @@ Future<bool> queueTracksSkippingDownloaded(
       ).w('Download history duplicate check failed: $e');
     }
   }
-  if (!context.mounted) return true;
+  if (!context.mounted) return;
   final existingLocalIndices = skipExisting
       ? await localLibraryMatchIndices(ref, tracks, matchAlbum: matchAlbum)
       : const <int>{};
-  if (!context.mounted) return true;
+  if (!context.mounted) return;
   // Quality variants ask for a second copy of a song on purpose.
   final waiting = settings.allowQualityVariants
       ? const <String>{}
@@ -281,19 +268,11 @@ Future<bool> queueTracksSkippingDownloaded(
   }
 
   if (tracksToQueue.isEmpty) {
-    flow?.close();
     showAppSnackBar(
       context,
       content: Text(context.l10n.snackbarAllAlreadyQueued(skippedCount)),
     );
-    return true;
-  }
-
-  void notifyQueued() {
-    flow?.close();
-    if (announce || skippedCount > 0) {
-      showQueuedSnackbar(context, tracksToQueue.length, skippedCount);
-    }
+    return;
   }
 
   if (shouldShowBatchDownloadPicker(
@@ -301,12 +280,10 @@ Future<bool> queueTracksSkippingDownloaded(
     askQualityBeforeDownload: settings.askQualityBeforeDownload,
     allowQualityVariants: settings.allowQualityVariants,
   )) {
-    return DownloadServicePicker.show(
+    DownloadServicePicker.show(
       context,
-      flow: flow,
       trackName: context.l10n.tracksCount(tracksToQueue.length),
       artistName: artistNameForPicker,
-      covers: tracksToQueue.map((track) => track.coverUrl),
       recommendedService: recommendedService,
       onSelect: (quality, service) {
         ref
@@ -318,9 +295,10 @@ Future<bool> queueTracksSkippingDownloaded(
               playlistName: playlistName,
             );
         onQueued?.call();
-        notifyQueued();
+        showQueuedSnackbar(context, tracksToQueue.length, skippedCount);
       },
     );
+    return;
   }
 
   final service = resolveEffectiveDownloadService(
@@ -328,19 +306,17 @@ Future<bool> queueTracksSkippingDownloaded(
     ref.read(extensionProvider),
   );
   if (service.isEmpty) {
-    flow?.close();
     showAppSnackBar(
       context,
       content: Text(context.l10n.extensionsNoDownloadProvider),
     );
-    return true;
+    return;
   }
   ref
       .read(downloadQueueProvider.notifier)
       .addMultipleToQueue(tracksToQueue, service, playlistName: playlistName);
   onQueued?.call();
-  notifyQueued();
-  return true;
+  showQueuedSnackbar(context, tracksToQueue.length, skippedCount);
 }
 
 /// A backend release date as numbers in the app language's own order.

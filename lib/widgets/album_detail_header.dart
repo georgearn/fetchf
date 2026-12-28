@@ -1429,12 +1429,9 @@ class HeaderCircleButton extends ConsumerWidget {
 
 /// The page's More button, opening [groups] below itself.
 class HeaderMoreButton extends StatelessWidget {
-  const HeaderMoreButton({super.key, required this.groups, this.subject});
+  const HeaderMoreButton({super.key, required this.groups});
 
   final List<List<ContextMenuAction>> Function() groups;
-
-  /// What the menu is about, over its rows on a Material phone.
-  final MenuSubject? subject;
 
   @override
   Widget build(BuildContext context) => CompactMenuPress(
@@ -1448,7 +1445,6 @@ class HeaderMoreButton extends StatelessWidget {
       // Round while it stands alone; a capsule's buttons are marked plain.
       roundControl: true,
       groups: groups(),
-      subject: subject,
     ),
     builder: (context, onPressed) => HeaderCircleButton(
       icon: context.isMornye ? CupertinoIcons.ellipsis : Icons.more_horiz,

@@ -16509,5 +16509,2849 @@
   "errorStateTitle": "Something went wrong",
   "@errorStateTitle": {
     "description": "Title of a failure whose own message is too technical to show first"
+  },
+  "appearancePartTextMotion": "Text and motion",
+  "@appearancePartTextMotion": {
+    "description": "Title of the Appearance part with the app's font, animations and blur"
+  },
+  "appearancePlayerWidget": "Customize player widget",
+  "appearancePlayerWidgetSubtitle": "Change the theme, layout, transparency and artist name on your home screen",
+  "appearancePlayerWidgetUnavailable": "Couldn’t open the player widget editor.",
+  "audiobookAlreadyMarked": "Already marked here",
+  "@audiobookAlreadyMarked": {
+    "description": "Message when a bookmark is added where the book has one already"
+  },
+  "audiobookAuthorReadBy": "{author}, read by {name}",
+  "@audiobookAuthorReadBy": {
+    "description": "Line under a book's title: its author and its narrator",
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "audiobookAuthorReads": "{author}, read by the author",
+  "@audiobookAuthorReads": {
+    "description": "Line under a book's title when its author also reads it",
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "audiobookBackTo": "Back to {time}",
+  "@audiobookBackTo": {
+    "description": "Button shown for a few seconds after a jump in a book: returns to the place before it, given as a clock such as 3:25:42",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "audiobookBookmarksHint": "Tap the bookmark button to keep a place in this book.",
+  "@audiobookBookmarksHint": {
+    "description": "Shown in place of a book's bookmarks while it has none"
+  },
+  "audiobookChapterCount": "{count, plural, =1{1 chapter} other{{count} chapters}}",
+  "@audiobookChapterCount": {
+    "description": "How many chapters a book has",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "audiobookChapterOf": "Chapter {number} of {count}",
+  "@audiobookChapterOf": {
+    "description": "Which chapter of a book the listener is in",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "audiobookChaptersTo": "Chapters 1 to {number}",
+  "@audiobookChaptersTo": {
+    "description": "Row that stands for the chapters already heard, from the first to this one",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "audiobookTimeInAll": "{time} in all",
+  "@audiobookTimeInAll": {
+    "description": "Small line under a book's chapters: the length of the whole book, such as 6 h 49 min in all",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "audiobookTimeLong": "{time} long",
+  "@audiobookTimeLong": {
+    "description": "Large beside a book's cover before it is started: how long the book takes, such as 9 h 38 min long. The time stands in larger type than the words around it",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAutoRunning": "Saving a backup now",
+  "@backupAutoRunning": {
+    "description": "Backup page: shown under Last automatic backup while one is being saved"
+  },
+  "convertSizeAbout": "About {size}",
+  "@convertSizeAbout": {
+    "description": "Convert page: the estimated size of the files after converting",
+    "placeholders": {
+      "size": {
+        "type": "String",
+        "example": "48 MB"
+      }
+    }
+  },
+  "convertSizeNow": "Now",
+  "@convertSizeNow": {
+    "description": "Convert page: label of the bar that shows how large the files are now, over the bar of the size after converting"
+  },
+  "downloadFromAdd": "Add an extension",
+  "@downloadFromAdd": {
+    "description": "The only row of that sheet while no repository offers an extension; opens the Extensions page"
+  },
+  "downloadFromAddFirst": "Add an extension to download",
+  "@downloadFromAddFirst": {
+    "description": "Third line of the sheet that asks for the quality of a download, while no extension can download"
+  },
+  "downloadFromAll": "All extensions",
+  "@downloadFromAll": {
+    "description": "Last row of that sheet below the extensions that can be added; opens the Extensions page"
+  },
+  "downloadFromNamed": "Download from {name}",
+  "@downloadFromNamed": {
+    "description": "Third line of that sheet: the extension the song comes from",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadFromSilent": "{name} is not answering",
+  "@downloadFromSilent": {
+    "description": "Third line of that sheet when the chosen extension's service is offline",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadPartNetwork": "Network",
+  "@downloadPartNetwork": {
+    "description": "Label of the group with the download network and downloads at once"
+  },
+  "folderAgainDone": "That was all",
+  "@folderAgainDone": {
+    "description": "Title once that folder has been chosen"
+  },
+  "folderAgainText": "Android wants to hear from you which folder Mornye may use. Pick your music folder once, and downloads keep working.",
+  "@folderAgainText": {
+    "description": "Under that title"
+  },
+  "folderAgainTitle": "Choose your folder once more",
+  "@folderAgainTitle": {
+    "description": "Title when Android needs the download folder to be chosen in its own picker"
+  },
+  "folderBackText": "Downloads go to {folder}.",
+  "@folderBackText": {
+    "description": "Under that title and under folderAgainDone",
+    "placeholders": {
+      "folder": {
+        "type": "String",
+        "example": "Music/Mornye"
+      }
+    }
+  },
+  "folderBackTitle": "Back in its place",
+  "@folderBackTitle": {
+    "description": "Title once a folder that was out of reach has been chosen"
+  },
+  "folderChoose": "Choose the Folder",
+  "@folderChoose": {
+    "description": "Button that opens the system's folder picker"
+  },
+  "folderLetChoose": "Let Mornye choose",
+  "@folderLetChoose": {
+    "description": "Button beside it: downloads go to the app's own folder"
+  },
+  "folderLostText": "Mornye can no longer save to {folder}. Choose the folder again, or let Mornye use one of its own.",
+  "@folderLostText": {
+    "description": "Under that title",
+    "placeholders": {
+      "folder": {
+        "type": "String",
+        "example": "Music/Mornye"
+      }
+    }
+  },
+  "folderLostTitle": "Your folder is out of reach",
+  "@folderLostTitle": {
+    "description": "Title when Android no longer lets the app write to the download folder"
+  },
+  "headphonesAll": "All models",
+  "@headphonesAll": {
+    "description": "Heading over the list of every headphone model"
+  },
+  "headphonesAnother": "Another pair",
+  "@headphonesAnother": {
+    "description": "Heading over the list of headphone models once one was chosen"
+  },
+  "headphonesConnected": "Connected now",
+  "@headphonesConnected": {
+    "description": "Heading over the model that the connected headphones most likely are"
+  },
+  "headphonesData": "Data provided by AutoEq",
+  "@headphonesData": {
+    "description": "Credit at the end of the headphone sheet. AutoEq is a name and stays as it is"
+  },
+  "headphonesEvened": "Evened out",
+  "@headphonesEvened": {
+    "description": "Under the chosen headphone model while its correction plays"
+  },
+  "headphonesFound": "{count, plural, =1{1 model} other{{count} models}}",
+  "@headphonesFound": {
+    "description": "Heading over the headphone models found for the typed words",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "headphonesMeasuredBy": "Measured by",
+  "@headphonesMeasuredBy": {
+    "description": "Label before the names of the people or sites that measured a headphone model"
+  },
+  "headphonesMeasuredByMore": "Measured by {source} and {count} more",
+  "@headphonesMeasuredByMore": {
+    "description": "Under a headphone model: who measured it, and how many others did",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "headphonesMeasuredByOne": "Measured by {source}",
+  "@headphonesMeasuredByOne": {
+    "description": "Under a headphone model: who measured it",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "headphonesNone": "No measurement of “{query}” yet. AutoEq only knows models that somebody has measured.",
+  "@headphonesNone": {
+    "description": "Shown when no headphone model has the typed words",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "headphonesOffline": "The list of models needs an internet connection once.",
+  "@headphonesOffline": {
+    "description": "Shown when the list of headphone models could not be fetched because the device is offline"
+  },
+  "headphonesSearch": "Brand or model",
+  "@headphonesSearch": {
+    "description": "Placeholder of the field that searches the list of headphone models"
+  },
+  "headphonesTitle": "Match your headphones",
+  "@headphonesTitle": {
+    "description": "Title of the sheet where the listener picks their headphones, so the equalizer can even out how that model sounds"
+  },
+  "headphonesUnavailable": "AutoEq did not answer. Try again in a while.",
+  "@headphonesUnavailable": {
+    "description": "Shown when AutoEq's list or one of its profiles could not be read"
+  },
+  "homeFirstAddingFolder": "Adding your {folder} folder",
+  "@homeFirstAddingFolder": {
+    "description": "Home while the first music folder is read: line under the number of songs; folder is its name",
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFirstFilled": "{count} of {total}",
+  "@homeFirstFilled": {
+    "description": "Home without any music: how many of its shapes hold something",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFirstFillingUp": "Home is filling up",
+  "@homeFirstFillingUp": {
+    "description": "Home without any music: heading while a few of its shapes hold something that was played"
+  },
+  "homeFirstFromFolder": "From your {folder} folder",
+  "@homeFirstFromFolder": {
+    "description": "Home once the first music folder was read: line under the number of songs; folder is its name",
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFirstNoSongs": "No songs in {folder}",
+  "@homeFirstNoSongs": {
+    "description": "Home without any music: line under the heading after a folder without songs was added",
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFirstPlayedBook": "Your first audiobook",
+  "@homeFirstPlayedBook": {
+    "description": "Home without any music: heading right after the first audiobook was played"
+  },
+  "homeFirstPlayedPodcast": "Your first podcast",
+  "@homeFirstPlayedPodcast": {
+    "description": "Home without any music: heading right after the first podcast episode was played"
+  },
+  "homeFirstPlayedSong": "Your first song",
+  "@homeFirstPlayedSong": {
+    "description": "Home without any music: heading right after the first song was played; the line under it names the song"
+  },
+  "homeFirstPlayedStation": "Your first station",
+  "@homeFirstPlayedStation": {
+    "description": "Home without any music: heading right after the first radio station was played"
+  },
+  "homeFirstSongs": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@homeFirstSongs": {
+    "description": "Home while the first music folder comes in: heading that counts its songs",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "homeFirstStartListening": "Start listening",
+  "@homeFirstStartListening": {
+    "description": "Home while a large music folder is read: button that shuffles the songs already found"
+  },
+  "homeFirstTitle": "Your music starts here",
+  "@homeFirstTitle": {
+    "description": "Home without any music: heading over the ways to start"
+  },
+  "homeFirstTitleByArtist": "{title} by {artist}",
+  "@homeFirstTitleByArtist": {
+    "description": "A song and its artist on one line",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryNewSongs": "{count, plural, =1{1 new song} other{{count} new songs}}",
+  "@libraryNewSongs": {
+    "description": "Library: shown after pulling the list down found songs added to its folders",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "libraryNoNewSongs": "No new songs",
+  "@libraryNoNewSongs": {
+    "description": "Library: shown after pulling the list down found nothing new"
+  },
+  "linkConnectDevice": "Connect a device",
+  "@linkConnectDevice": {
+    "description": "Devices page: button or row that opens the pages for pairing a device"
+  },
+  "linkDesktopBackToDevices": "Back to Devices",
+  "@linkDesktopBackToDevices": {
+    "description": "Tooltip of the button that leaves a phone's permissions for the devices"
+  },
+  "linkDesktopClickToPlay": "Click to play here",
+  "@linkDesktopClickToPlay": {
+    "description": "Under a device in the picture of a computer and its phones: a click moves the music to it"
+  },
+  "linkDesktopCouldNotStart": "Could not start",
+  "@linkDesktopCouldNotStart": {
+    "description": "Short state of the switch that shares this computer with phones; the reason stands in the row under it"
+  },
+  "linkDesktopPairCompareShapes": "It is at {address} and wants to pair with this computer. Allow it only if it shows the same shapes.",
+  "@linkDesktopPairCompareShapes": {
+    "description": "Text under the question Allow (name)? on a computer; six coloured shapes with digits follow, the phone shows the same ones",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "linkDesktopPairQrLabel": "Pairing code to scan",
+  "@linkDesktopPairQrLabel": {
+    "description": "Screen reader label of the QR code in the pairing dialog"
+  },
+  "linkDesktopPairRequestAllow": "Allow",
+  "@linkDesktopPairRequestAllow": {
+    "description": "Mornye Link desktop: button that lets a phone pair without a PIN"
+  },
+  "linkDesktopPairRequestDeny": "Deny",
+  "@linkDesktopPairRequestDeny": {
+    "description": "Mornye Link desktop: button that refuses a phone's request to pair"
+  },
+  "linkDesktopPairRequestReplaces": "{name} is already paired with this ID. Allowing replaces its pairing; if this request comes from another device, {name} has to pair again.",
+  "@linkDesktopPairRequestReplaces": {
+    "description": "Mornye Link desktop: extra line in the Allow dialog when the asking device uses the ID of a phone that is already paired. {name} is the paired phone's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkDesktopPairRequestTitle": "Allow {name}?",
+  "@linkDesktopPairRequestTitle": {
+    "description": "Mornye Link desktop: title of the dialog shown when a phone asks to pair without a PIN. {name} is the phone's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkDesktopPairScan": "Or tap \"Scan code\" in Mornye Link on the phone you want to pair.",
+  "@linkDesktopPairScan": {
+    "description": "Line above the QR code in the pairing dialog. \"Scan code\" is the title of the row on the phone (linkScanCode)"
+  },
+  "linkDesktopPhoneMayNotPlay": "Turn on Control the player for this phone to play on it",
+  "@linkDesktopPhoneMayNotPlay": {
+    "description": "Mornye Link, computer Devices list: second line of a connected phone that cannot be chosen, because its Control the player permission is off on this computer"
+  },
+  "linkDesktopRenameComputer": "Change the name",
+  "@linkDesktopRenameComputer": {
+    "description": "Tooltip of the pen that edits this computer's name in its row"
+  },
+  "linkDesktopTogetherHint": "Play together starts on your phone",
+  "@linkDesktopTogetherHint": {
+    "description": "Under the picture of a computer and its phones: only the phone can start Play together (linkPlayTogether)"
+  },
+  "linkDesktopTrustNetworkShort": "New phones on this network pair without a PIN or a question. On any other network you are still asked.",
+  "@linkDesktopTrustNetworkShort": {
+    "description": "Short explanation of the Trust this network switch on computers"
+  },
+  "linkDesktopTrustNetworkTitle": "Trust this network",
+  "@linkDesktopTrustNetworkTitle": {
+    "description": "Mornye Link desktop settings: switch that lets new phones on the network the computer was on when it was turned on pair without a PIN and without asking"
+  },
+  "linkDesktopTryAgain": "Try again",
+  "@linkDesktopTryAgain": {
+    "description": "Mornye Link, computer: button that sends the waiting pick to the chosen phone again"
+  },
+  "linkDesktopTurnOnSharing": "Turn on sharing",
+  "@linkDesktopTurnOnSharing": {
+    "description": "Button in the picture of this computer and its phones while sharing is off"
+  },
+  "linkDesktopWhatItMayDo": "What it may do",
+  "@linkDesktopWhatItMayDo": {
+    "description": "Menu item of a paired phone or app that opens its permissions"
+  },
+  "linkDeviceMoveSkipped": "{count, plural, =1{Playing on {name}. 1 song isn't there and was left out.} other{Playing on {name}. {count} songs aren't there and were left out.}}",
+  "@linkDeviceMoveSkipped": {
+    "description": "Mornye Link: message after playback moved to another device that lacks some songs of the queue",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkDeviceMoveWaiting": "Waiting for it to start",
+  "@linkDeviceMoveWaiting": {
+    "description": "Mornye Link Devices list: under the device playback is moving to, while it has not said it started"
+  },
+  "linkDevicePaused": "Paused",
+  "@linkDevicePaused": {
+    "description": "Devices page: under the name of the device that has the song while it is paused"
+  },
+  "linkDevicePlaying": "Playing",
+  "@linkDevicePlaying": {
+    "description": "Devices page: under the name of the device the music plays on"
+  },
+  "linkDeviceTapToPlay": "Tap to play here",
+  "@linkDeviceTapToPlay": {
+    "description": "Devices page: under the name of the device the music can move to with a tap"
+  },
+  "linkDeviceWhyNotAllowed": "Doesn't allow control",
+  "@linkDeviceWhyNotAllowed": {
+    "description": "Mornye Link Devices list: under a dimmed phone whose owner turned off control of its player"
+  },
+  "linkDeviceWhyUpdate": "Needs a newer app version",
+  "@linkDeviceWhyUpdate": {
+    "description": "Mornye Link Devices list: under a dimmed device that cannot take playback because its app is too old to confirm it started"
+  },
+  "linkPairAskingTitle": "One\nmoment",
+  "@linkPairAskingTitle": {
+    "description": "Mornye Link pairing: heading while the other device has not answered yet"
+  },
+  "linkPairCompareAsking": "Asking {name} to pair...",
+  "@linkPairCompareAsking": {
+    "description": "Mornye Link pairing on the phone: shown for a moment until the other device answers. {name} is that device's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPairCompareDiffers": "Not the same",
+  "@linkPairCompareDiffers": {
+    "description": "Mornye Link pairing: button that stops, because the other device shows another code"
+  },
+  "linkPairCompareMatch": "Codes match",
+  "@linkPairCompareMatch": {
+    "description": "Mornye Link pairing on the phone: button that says both devices show the same six-digit code"
+  },
+  "linkPairCompareMessage": "Check that {name} shows this code too, then allow this phone there.",
+  "@linkPairCompareMessage": {
+    "description": "Mornye Link pairing on the phone: above a large six-digit code that the other device shows as well. {name} is that device's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPairCompareTitle": "Same code\non both?",
+  "@linkPairCompareTitle": {
+    "description": "Mornye Link pairing: heading above six digits, each in its own shape and color, which the other device shows too"
+  },
+  "linkPairCompareWaiting": "Now allow this phone on {name}.",
+  "@linkPairCompareWaiting": {
+    "description": "Mornye Link pairing on the phone: shown after the person said that the codes match, while the other device still waits for its own answer. {name} is that device's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPairConnectedTitle": "You’re\nconnected",
+  "@linkPairConnectedTitle": {
+    "description": "Mornye Link pairing: heading of the last page"
+  },
+  "linkPairDeniedTitle": "Not this\ntime",
+  "@linkPairDeniedTitle": {
+    "description": "Mornye Link pairing: heading after the other device declined"
+  },
+  "linkPairDiffersMessage": "Another code means another device. Nothing was shared.",
+  "@linkPairDiffersMessage": {
+    "description": "Mornye Link pairing: line after the person said that the codes differ"
+  },
+  "linkPairDiffersTitle": "Good that\nyou looked",
+  "@linkPairDiffersTitle": {
+    "description": "Mornye Link pairing: heading after the person said that the codes differ. It praises them for checking"
+  },
+  "linkPairFailedTitle": "That did\nnot work",
+  "@linkPairFailedTitle": {
+    "description": "Mornye Link pairing: heading above the reason why a device could not be connected"
+  },
+  "linkPairFindMessage": "Open Mornye on both devices on the same local network.",
+  "@linkPairFindMessage": {
+    "description": "Mornye Link pairing: line under the first heading, what the search needs"
+  },
+  "linkPairFindTitle": "Find your\nother device",
+  "@linkPairFindTitle": {
+    "description": "Mornye Link pairing: heading of the first page, while this phone looks for a computer, phone or tablet. All headings of these pages are shown large on two lines; the line break sets the place"
+  },
+  "linkPairPinTitle": "Type the PIN\nfrom there",
+  "@linkPairPinTitle": {
+    "description": "Mornye Link pairing: heading above the keys for the PIN that the other device shows"
+  },
+  "linkPairPinWrongTitle": "Not that\none",
+  "@linkPairPinWrongTitle": {
+    "description": "Mornye Link pairing: heading after a wrong PIN"
+  },
+  "linkPairSongs": "{count, plural, =1{1 song is joining your Library.} other{{count} songs are joining your Library.}}",
+  "@linkPairSongs": {
+    "description": "Mornye Link pairing: line on the last page, which counts up while the songs of the other device are added",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "linkPairTapDevice": "Tap a device to connect it.",
+  "@linkPairTapDevice": {
+    "description": "Mornye Link pairing: line under the first heading once a device was found"
+  },
+  "linkPairUncompared": "{name} let this phone in without asking, so no code was compared. Pair only if \"Trust this network\" is turned on there.",
+  "@linkPairUncompared": {
+    "description": "Mornye Link pairing on the phone: question before pairing with a computer that accepted at once. \"Trust this network\" is the title of the computer's setting (linkDesktopTrustNetworkTitle). {name} is the computer's name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPairWaitingTitle": "Almost\nthere",
+  "@linkPairWaitingTitle": {
+    "description": "Mornye Link pairing: heading while the person at the other device still has to allow this phone"
+  },
+  "linkPermissionsIntro": "What {name} may do here. A change applies at once, also while it is connected.",
+  "@linkPermissionsIntro": {
+    "description": "Mornye Link: the opening line of a paired device's page on its host, above the permission switches",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPermissionsSubsonicOnly": "A Subsonic app reaches only the music here. Controlling the player, copying songs and sync stay with the Mornye app.",
+  "@linkPermissionsSubsonicOnly": {
+    "description": "Mornye Link: note on a Subsonic app key's page"
+  },
+  "linkScanCode": "Scan code",
+  "@linkScanCode": {
+    "description": "Mornye Link on the phone: opens the camera to scan the QR code of a computer's or phone's pairing dialog. Quoted in linkDesktopPairScan"
+  },
+  "linkScanFailed": "The scanner did not open. Try again, or pair with the PIN.",
+  "@linkScanFailed": {
+    "description": "Shown when the camera or the system's code scanner could not start"
+  },
+  "linkScanHint": "Point the camera at the code Mornye shows on the other device",
+  "@linkScanHint": {
+    "description": "Text over the camera picture while scanning a pairing code on an iPhone or iPad"
+  },
+  "linkScanPermission": "Mornye may not use the camera. Allow it in the system settings, or pair with the PIN.",
+  "@linkScanPermission": {
+    "description": "Shown when the camera permission was refused"
+  },
+  "linkScanUnknown": "This is not a pairing code, or it comes from another version of Mornye.",
+  "@linkScanUnknown": {
+    "description": "Shown when the scanned QR code is something else"
+  },
+  "listeningRewindAgain": "Play it again",
+  "@listeningRewindAgain": {
+    "description": "Title of the December Rewind card once its story has been opened"
+  },
+  "listeningRewindFavoriteDayTitle": "{day} is your day",
+  "@listeningRewindFavoriteDayTitle": {
+    "description": "The weekday with the most listening, for example Friday",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningRewindFullDays": "{days, plural, =1{About 1 day, day and night} other{About {days} days, day and night}}",
+  "@listeningRewindFullDays": {
+    "description": "How long the listening time is when played without a pause",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningRewindMonthsWord": "{months, plural, =1{month} other{months}}",
+  "@listeningRewindMonthsWord": {
+    "description": "Stands under or beside a large number, which it does not repeat",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningRewindMusicOff": "Turn music off",
+  "@listeningRewindMusicOff": {
+    "description": "Button in the Rewind story: stop the songs behind its pages"
+  },
+  "listeningRewindMusicOn": "Turn music on",
+  "@listeningRewindMusicOn": {
+    "description": "Button in the Rewind story: play the listener's own songs behind its pages"
+  },
+  "listeningRewindReady": "Ready to replay",
+  "@listeningRewindReady": {
+    "description": "Second line of the four-weekly Rewind card"
+  },
+  "listeningRewindRings": "One ring for every play",
+  "@listeningRewindRings": {
+    "description": "Explains the rings drawn around the cover of the top song"
+  },
+  "listeningRewindWeeksOfMusic": "weeks of music",
+  "@listeningRewindWeeksOfMusic": {
+    "description": "Follows a large digit 4 on the four-weekly Rewind card: 4 weeks of music"
+  },
+  "listeningRewindWeeksWord": "{weeks, plural, =1{week} other{weeks}}",
+  "@listeningRewindWeeksWord": {
+    "description": "Stands under or beside a large number, which it does not repeat",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningRewindYearHeadline": "Your year in music",
+  "@listeningRewindYearHeadline": {
+    "description": "First page of the yearly Rewind, under the number of the year"
+  },
+  "listeningRewindYearReady": "Your year in music is here",
+  "@listeningRewindYearReady": {
+    "description": "Title of the December Rewind card in the Library"
+  },
+  "listeningRewindYearWord": "this year",
+  "@listeningRewindYearWord": {
+    "description": "Stands under the number of the current year on its Rewind card"
+  },
+  "listeningStatsChart": "Listening time",
+  "@listeningStatsChart": {
+    "description": "Listening statistics: the chart's name for screen readers"
+  },
+  "listeningStatsEarlier": "Earlier",
+  "@listeningStatsEarlier": {
+    "description": "Listening statistics: tooltip of the arrow to the days, month or year before"
+  },
+  "listeningStatsEmptyTitle": "Nothing played yet",
+  "@listeningStatsEmptyTitle": {
+    "description": "Title of the listening statistics with nothing recorded"
+  },
+  "listeningStatsFirstBar": "Play a song and today gets its first bar.",
+  "@listeningStatsFirstBar": {
+    "description": "Listening statistics without any data: under the heading, below an empty bar chart"
+  },
+  "listeningStatsFirstDay": "Your first day",
+  "@listeningStatsFirstDay": {
+    "description": "Listening statistics: under the total time while only one day has been recorded"
+  },
+  "listeningStatsHoursMinutes": "{hours} h {minutes} min",
+  "@listeningStatsHoursMinutes": {
+    "description": "Listening statistics: a time of an hour or more, also as the large figure of the page",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningStatsLastDays": "Last {days} days",
+  "@listeningStatsLastDays": {
+    "description": "Listening statistics: what the time shown is of; days is 7 or 30",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningStatsLater": "Later",
+  "@listeningStatsLater": {
+    "description": "Listening statistics: tooltip of the arrow to the days, month or year after"
+  },
+  "listeningStatsLessDays": "{time} less than the {days} days before",
+  "@listeningStatsLessDays": {
+    "description": "Listening statistics: comparison under the total time; days is 7 or 30, time is like 1 h 20 min",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningStatsLessMonth": "{time} less than the month before",
+  "@listeningStatsLessMonth": {
+    "description": "Listening statistics: comparison under the total time of a past month",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsLessMonthSoFar": "{time} less than by this day last month",
+  "@listeningStatsLessMonthSoFar": {
+    "description": "Listening statistics: comparison under the total time of the current month, with as many days of the month before",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsLessYear": "{time} less than the year before",
+  "@listeningStatsLessYear": {
+    "description": "Listening statistics: comparison under the total time of a past year",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsLessYearSoFar": "{time} less than by this day last year",
+  "@listeningStatsLessYearSoFar": {
+    "description": "Listening statistics: comparison under the total time of the current year, with the same dates of last year",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsMoreDays": "{time} more than the {days} days before",
+  "@listeningStatsMoreDays": {
+    "description": "Listening statistics: comparison under the total time; days is 7 or 30, time is like 1 h 20 min",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningStatsMoreMonth": "{time} more than the month before",
+  "@listeningStatsMoreMonth": {
+    "description": "Listening statistics: comparison under the total time of a past month",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsMoreMonthSoFar": "{time} more than by this day last month",
+  "@listeningStatsMoreMonthSoFar": {
+    "description": "Listening statistics: comparison under the total time of the current month, with as many days of the month before",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsMoreYear": "{time} more than the year before",
+  "@listeningStatsMoreYear": {
+    "description": "Listening statistics: comparison under the total time of a past year",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsMoreYearSoFar": "{time} more than by this day last year",
+  "@listeningStatsMoreYearSoFar": {
+    "description": "Listening statistics: comparison under the total time of the current year, with the same dates of last year",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsMostly": "Mostly {title} by {artist}",
+  "@listeningStatsMostly": {
+    "description": "Listening statistics: the song heard longest on the day or in the month chosen in the chart",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsNoMusic": "No music",
+  "@listeningStatsNoMusic": {
+    "description": "Listening statistics: under the time of a day, month or period in which nothing was played"
+  },
+  "listeningStatsPlayDay": "Play this day",
+  "@listeningStatsPlayDay": {
+    "description": "Listening statistics on a computer: menu of a day's bar, plays the songs heard on it"
+  },
+  "listeningStatsPlayDays": "Play these days",
+  "@listeningStatsPlayDays": {
+    "description": "Listening statistics on a computer: menu of several marked days, plays the songs heard on them"
+  },
+  "listeningStatsPlayMonth": "Play {month}",
+  "@listeningStatsPlayMonth": {
+    "description": "Listening statistics on a computer: menu of a month's bar, plays the songs heard in it; month is its full name on its own",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsPlayMonths": "Play these months",
+  "@listeningStatsPlayMonths": {
+    "description": "Listening statistics on a computer: menu of several marked months, plays the songs heard in them"
+  },
+  "listeningStatsPlayToday": "Play today",
+  "@listeningStatsPlayToday": {
+    "description": "Listening statistics on a computer: menu of today's bar, plays the songs heard today"
+  },
+  "listeningStatsPlaysOnDays": "{plays, plural, =1{1 play} other{{plays} plays}} on {days, plural, =1{1 day} other{{days} days}}",
+  "@listeningStatsPlaysOnDays": {
+    "description": "Listening statistics on a computer: beside the heading of the top tracks, how often songs were played and on how many days",
+    "placeholders": {
+      "plays": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "listeningStatsRange": "{from} to {to}",
+  "@listeningStatsRange": {
+    "description": "Listening statistics on a computer: the days or months marked in the chart; from and to are dates (9 Dec), weekdays (Tuesday) or month names on their own (March)",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsRangeToday": "{from} to today",
+  "@listeningStatsRangeToday": {
+    "description": "Listening statistics on a computer: marked days that end today; from is a weekday (Tuesday)",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsRecordShort": "Kept only on this device. A song counts after 30 seconds.",
+  "@listeningStatsRecordShort": {
+    "description": "Listening statistics on a computer: under the switch that records listening"
+  },
+  "listeningStatsRecordingOffTitle": "Recording is off",
+  "@listeningStatsRecordingOffTitle": {
+    "description": "Title of the listening statistics while recording is turned off"
+  },
+  "listeningStatsRewindHint": "Play your year as a story",
+  "@listeningStatsRewindHint": {
+    "description": "Listening statistics in a narrow computer window: under the title of the card that opens the Rewind of the year"
+  },
+  "listeningStatsSame": "About the same as before",
+  "@listeningStatsSame": {
+    "description": "Listening statistics: the time shown is close to that of the days, month or year before"
+  },
+  "listeningStatsSeeMonth": "See {month}",
+  "@listeningStatsSeeMonth": {
+    "description": "Listening statistics: button that opens the days of the month chosen in the year's chart; month is its full name on its own",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "listeningStatsShowLess": "Show less",
+  "@listeningStatsShowLess": {
+    "description": "Listening statistics: button that folds the list of top tracks again"
+  },
+  "listeningStatsThisYear": "This year",
+  "@listeningStatsThisYear": {
+    "description": "Listening statistics: what the time shown is of"
+  },
+  "listeningStatsTurnOn": "Turn on recording",
+  "@listeningStatsTurnOn": {
+    "description": "Listening statistics without any data while recording is off: button"
+  },
+  "listeningStatsTurnOnHint": "Turn it on and what you play from now on shows up here.",
+  "@listeningStatsTurnOnHint": {
+    "description": "Listening statistics without any data while recording is off: under the heading Recording is off"
+  },
+  "listeningStatsWholePeriod": "Show the whole period",
+  "@listeningStatsWholePeriod": {
+    "description": "Listening statistics: tooltip of the close button that lets go of the chosen day or month"
+  },
+  "lockPlayerAllowMessage": "Android asks for one permission: “Display over other apps”. On the next page, find Mornye and turn it on. Mornye uses it only for this player.",
+  "@lockPlayerAllowMessage": {
+    "description": "Lock screen settings: text of that question. Use the name Android itself gives to 'Display over other apps' in your language"
+  },
+  "lockPlayerAllowTitle": "Let Mornye show on the lock screen?",
+  "@lockPlayerAllowTitle": {
+    "description": "Lock screen settings: title of the question before Android's permission page opens"
+  },
+  "lockPlayerIdleAfter": "Show after",
+  "@lockPlayerIdleAfter": {
+    "description": "Idle screen settings: how many minutes without mouse or keyboard before it shows"
+  },
+  "lockPlayerIdleShow": "Show when the computer is idle",
+  "@lockPlayerIdleShow": {
+    "description": "Idle screen settings: the switch that turns it on"
+  },
+  "lockPlayerIdleShowSubtitle": "While a song plays in the Mornye window. Any movement closes it.",
+  "@lockPlayerIdleShowSubtitle": {
+    "description": "Idle screen settings: line under the switch"
+  },
+  "lockPlayerIdleTitle": "Idle screen",
+  "@lockPlayerIdleTitle": {
+    "description": "Settings, computer: name of the page about what shows while nobody uses the computer; also its tab beside Player, so keep it short"
+  },
+  "lockPlayerLook": "Look",
+  "@lockPlayerLook": {
+    "description": "Lock screen settings: which of the three looks the player has"
+  },
+  "lockPlayerLookClock": "Clock",
+  "@lockPlayerLookClock": {
+    "description": "Lock screen settings: a look with a very large time"
+  },
+  "lockPlayerLookCover": "Cover",
+  "@lockPlayerLookCover": {
+    "description": "Lock screen settings: a look with the large album cover"
+  },
+  "lockPlayerMaker": "Does it not show up?",
+  "@lockPlayerMaker": {
+    "description": "Lock screen settings: heading over what to try when the player does not come up, on phones such as Xiaomi"
+  },
+  "lockPlayerMakerAllow": "Allow “Show on lock screen”",
+  "@lockPlayerMakerAllow": {
+    "description": "Lock screen settings: row that opens the phone's page about the app. Use the phone's own name for the permission 'Show on lock screen'"
+  },
+  "lockPlayerMakerAllowSubtitle": "This phone has one more permission for it, under the app's permissions",
+  "@lockPlayerMakerAllowSubtitle": {
+    "description": "Lock screen settings: line under that row"
+  },
+  "lockPlayerMovingCovers": "Moving covers",
+  "@lockPlayerMovingCovers": {
+    "description": "Lock screen settings: switch that plays the cover's video"
+  },
+  "lockPlayerMovingCoversSubtitle": "The Cover look plays the cover's video, if it has one",
+  "@lockPlayerMovingCoversSubtitle": {
+    "description": "Lock screen settings: line under Moving covers; Cover is the name of the look"
+  },
+  "lockPlayerNotAllowed": "Permission needed",
+  "@lockPlayerNotAllowed": {
+    "description": "Lock screen settings: title of the note while the permission is missing"
+  },
+  "lockPlayerNotAllowedMessage": "Turn on “Display over other apps” for Mornye. Until then the player stays off the lock screen.",
+  "@lockPlayerNotAllowedMessage": {
+    "description": "Lock screen settings: text of that note. Use Android's own name for 'Display over other apps'"
+  },
+  "lockPlayerShow": "Show on the lock screen",
+  "@lockPlayerShow": {
+    "description": "Lock screen settings: the switch that turns the player on"
+  },
+  "lockPlayerShowSubtitle": "Swipe up to unlock, down for the phone's own lock screen",
+  "@lockPlayerShowSubtitle": {
+    "description": "Lock screen settings: line under the switch, the two ways to leave the player"
+  },
+  "lockPlayerSwipe": "Skip by swiping",
+  "@lockPlayerSwipe": {
+    "description": "Lock screen settings: switch, a swipe to the side goes to another song"
+  },
+  "lockPlayerTitle": "Lock screen",
+  "@lockPlayerTitle": {
+    "description": "Settings, Android: name of the page about the player that shows over the phone's lock screen; also its tab beside Player, so keep it short"
+  },
+  "lockPlayerUnlock": "Unlock",
+  "@lockPlayerUnlock": {
+    "description": "Lock screen player, screen reader: the button that unlocks the phone"
+  },
+  "lockPlayerWhilePaused": "Show while paused",
+  "@lockPlayerWhilePaused": {
+    "description": "Lock screen settings: switch, the player also shows while the song is paused"
+  },
+  "networkStreamOriginal": "Original",
+  "@networkStreamOriginal": {
+    "description": "Streaming quality choice: songs play as stored, never converted"
+  },
+  "noticeVersionOut": "Mornye {version} is here",
+  "@noticeVersionOut": {
+    "description": "Title of the system notification that tells of a new version of the app",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "5.6.1"
+      }
+    }
+  },
+  "nowPlayingSleepTimerAddMinutes": "+{minutes} min",
+  "@nowPlayingSleepTimerAddMinutes": {
+    "description": "Small button on the player in the last minute of the sleep timer, which gives it more time",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nowPlayingSleepTimerGoodNight": "Good night",
+  "@nowPlayingSleepTimerGoodNight": {
+    "description": "Shown on the player for a moment when the sleep timer pauses playback"
+  },
+  "nowPlayingSleepTimerMusicStopsAt": "Music stops at {time}",
+  "@nowPlayingSleepTimerMusicStopsAt": {
+    "description": "Line under the flower of the sleep timer while a song plays",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nowPlayingSleepTimerPaused": "Paused by the sleep timer",
+  "@nowPlayingSleepTimerPaused": {
+    "description": "Shown on the player until playback goes on, after the sleep timer paused it"
+  },
+  "nowPlayingSleepTimerPreview": "{minutes} min, until {time}",
+  "@nowPlayingSleepTimerPreview": {
+    "description": "Line under the flower of the sleep timer on a computer while the pointer rests on a petal: the minutes a click would set, and the time of day the music would then stop",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nowPlayingSleepTimerShortMinutes": "{minutes} min",
+  "@nowPlayingSleepTimerShortMinutes": {
+    "description": "Short length on a small button and on the player while the sleep timer runs",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nowPlayingSleepTimerStopsAt": "Playback stops at {time}",
+  "@nowPlayingSleepTimerStopsAt": {
+    "description": "Line under the flower of the sleep timer while a station, episode or audiobook plays",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nowPlayingSleepTimerTurnHint": "Turn the flower, or pick a time",
+  "@nowPlayingSleepTimerTurnHint": {
+    "description": "Line under the flower of the sleep timer while it is off; a finger moves around the flower to set the time"
+  },
+  "nowPlayingSleepTimerTurnOff": "Turn off",
+  "@nowPlayingSleepTimerTurnOff": {
+    "description": "Button on the sleep timer sheet that turns the timer off"
+  },
+  "nowPlayingSleepTimerUnitLeft": "left",
+  "@nowPlayingSleepTimerUnitLeft": {
+    "description": "Word under a time such as 2:18 in the middle of the sleep timer's flower: what is left of it"
+  },
+  "nowPlayingSleepTimerUnitMinutes": "{minutes, plural, =1{minute} other{minutes}}",
+  "@nowPlayingSleepTimerUnitMinutes": {
+    "description": "Word under the number in the middle of the sleep timer's flower",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "nowPlayingSleepTimerUnitOff": "off",
+  "@nowPlayingSleepTimerUnitOff": {
+    "description": "Word under the 0 in the middle of the sleep timer's flower while it is off"
+  },
+  "nowPlayingSleepTimerWheelHint": "Scroll on the flower, or type the minutes",
+  "@nowPlayingSleepTimerWheelHint": {
+    "description": "Line under the flower of the sleep timer on a computer while it is off; the mouse wheel over the flower sets the time, and so do minutes typed on the keyboard"
+  },
+  "onboardingExtensionLyricsNote": "Words that follow the song",
+  "@onboardingExtensionLyricsNote": {
+    "description": "First run on a computer: what a lyrics extension brings, on one line under its name"
+  },
+  "onboardingExtensionSearchNote": "Find songs, albums and artists",
+  "@onboardingExtensionSearchNote": {
+    "description": "First run on a computer: what a search extension does, on one line under its name"
+  },
+  "onboardingExtensionSongInfo": "Song info",
+  "@onboardingExtensionSongInfo": {
+    "description": "First run: a kind of extension, one that knows titles, artists and covers. Short, on a button"
+  },
+  "onboardingExtensionSongInfoNote": "Names, covers and years",
+  "@onboardingExtensionSongInfoNote": {
+    "description": "First run on a computer: what a song info extension brings, on one line under its name"
+  },
+  "onboardingExtensionSources": "Sources",
+  "@onboardingExtensionSources": {
+    "description": "First run: a kind of extension, one that brings the audio. Short, on a button"
+  },
+  "onboardingExtensionSourcesNote": "Where a song comes from",
+  "@onboardingExtensionSourcesNote": {
+    "description": "First run on a computer: what a source extension is, on one line under its name"
+  },
+  "onboardingExtensionsMessage": "Extensions bring search, sources and lyrics. Add them in {tab}.",
+  "@onboardingExtensionsMessage": {
+    "description": "First run: line about extensions. {tab} is the name of the tab that holds them",
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingExtensionsTitle": "Add what you need",
+  "@onboardingExtensionsTitle": {
+    "description": "First run: heading of the page about extensions"
+  },
+  "onboardingFindHint": "Song or link",
+  "@onboardingFindHint": {
+    "description": "First run: placeholder in the search field of the picture"
+  },
+  "onboardingFindMessage": "Type a name, or paste a link.",
+  "@onboardingFindMessage": {
+    "description": "First run: line under the search heading"
+  },
+  "onboardingFindTitle": "Find\na song",
+  "@onboardingFindTitle": {
+    "description": "First run: heading of the page about search. Shown large on two lines; a line break in the text sets where the second one starts"
+  },
+  "onboardingFolderChange": "Change",
+  "@onboardingFolderChange": {
+    "description": "First run on a computer: button beside the folder songs are saved in, picks another one. Short"
+  },
+  "onboardingFolderChosen": "New songs are saved here",
+  "@onboardingFolderChosen": {
+    "description": "First run: on the drawing of the chosen folder, under its name"
+  },
+  "onboardingFolderDrop": "Drop it here",
+  "@onboardingFolderDrop": {
+    "description": "First run on a computer: large on the drawing of a folder while someone drags a folder over the window. Short"
+  },
+  "onboardingFolderDropHint": "Or drop a folder anywhere in this window.",
+  "@onboardingFolderDropHint": {
+    "description": "First run on a computer: line under the button that picks a folder"
+  },
+  "onboardingFolderJoins": "It joins your Library",
+  "@onboardingFolderJoins": {
+    "description": "First run on a computer: under onboardingFolderDrop, about the folder that is dragged in"
+  },
+  "onboardingFolderMessage": "Songs already here join your Library.",
+  "@onboardingFolderMessage": {
+    "description": "First run: music already in the chosen folder shows in the Library"
+  },
+  "onboardingFolderReady": "Ready for your songs",
+  "@onboardingFolderReady": {
+    "description": "First run on a computer: under the name of a folder that has no songs yet"
+  },
+  "onboardingFolderSongs": "{count, plural, =1{1 song found} other{{count} songs found}}",
+  "@onboardingFolderSongs": {
+    "description": "First run on a computer: under the name of the chosen folder, counting up",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingFolderTitle": "Give your music a home",
+  "@onboardingFolderTitle": {
+    "description": "First run: heading of the page that asks for the folder songs are saved in"
+  },
+  "onboardingKeyboardMessage": "Space plays and pauses. Hold {key} and the arrows skip or change the volume.",
+  "@onboardingKeyboardMessage": {
+    "description": "First run on a computer: line under the keyboard heading. {key} is Ctrl, or the command sign on a Mac",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingKeyboardTitle": "Play it by\nkeyboard",
+  "@onboardingKeyboardTitle": {
+    "description": "First run on a computer: heading of the page about keyboard shortcuts"
+  },
+  "onboardingLanguageMessage": "You can change it later in Settings.",
+  "@onboardingLanguageMessage": {
+    "description": "First run: line under the language heading"
+  },
+  "onboardingLanguageTitle": "Choose your language",
+  "@onboardingLanguageTitle": {
+    "description": "First run: heading of the language page. Shown large on two lines, in the language the wheel is on"
+  },
+  "onboardingLibraryMessage": "Songs, albums, artists and playlists.",
+  "@onboardingLibraryMessage": {
+    "description": "First run: line under the Library heading"
+  },
+  "onboardingLibraryTitle": "It all\nlives here",
+  "@onboardingLibraryTitle": {
+    "description": "First run: heading of the page about the Library"
+  },
+  "onboardingLookMessage": "Pick a color. The whole app follows.",
+  "@onboardingLookMessage": {
+    "description": "First run: line under the color heading"
+  },
+  "onboardingLookTitle": "Make it\nyours",
+  "@onboardingLookTitle": {
+    "description": "First run: heading of the page that picks the color of the app"
+  },
+  "onboardingOpenApp": "Open Mornye",
+  "@onboardingOpenApp": {
+    "description": "First run: button of the last page, opens the app"
+  },
+  "onboardingPermissionsMessage": "Tap a ticket to allow it.",
+  "@onboardingPermissionsMessage": {
+    "description": "First run: each permission is drawn as a paper ticket that gets punched once it is allowed"
+  },
+  "onboardingPermissionsTitle": "{count, plural, =1{One quick permission} =2{Two quick permissions} other{Three quick permissions}}",
+  "@onboardingPermissionsTitle": {
+    "description": "First run: heading of the page with one ticket for each permission of the system, one to three of them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingPlaysOffline": "Plays offline",
+  "@onboardingPlaysOffline": {
+    "description": "First run: label on a song that was saved"
+  },
+  "onboardingQualityHiResNote": "24-bit",
+  "@onboardingQualityHiResNote": {
+    "description": "First run on a computer: small line under Hi-Res on a button. Short"
+  },
+  "onboardingQualityLosslessNote": "CD quality",
+  "@onboardingQualityLosslessNote": {
+    "description": "First run on a computer: small line under Lossless on a button. Short"
+  },
+  "onboardingQualitySmall": "Small",
+  "@onboardingQualitySmall": {
+    "description": "First run: a small audio file, next to Hi-Res and Lossless. Short, on a button"
+  },
+  "onboardingQualitySmallNote": "Fits more",
+  "@onboardingQualitySmallNote": {
+    "description": "First run on a computer: small line under Small on a button, as more songs fit on the disk. Short"
+  },
+  "onboardingReadyMessage": "Everything is set up.",
+  "@onboardingReadyMessage": {
+    "description": "First run: line under the last heading"
+  },
+  "onboardingReadyTitle": "Ready when you are",
+  "@onboardingReadyTitle": {
+    "description": "First run: heading of the last page"
+  },
+  "onboardingSampleFolder": "My albums",
+  "@onboardingSampleFolder": {
+    "description": "First run on a computer: name of a sample folder that shows how a folder is dropped. Short"
+  },
+  "onboardingSaveMessage": "Pick a quality. It plays without internet.",
+  "@onboardingSaveMessage": {
+    "description": "First run: line under the download heading"
+  },
+  "onboardingSaveTitle": "Save it\nfor anywhere",
+  "@onboardingSaveTitle": {
+    "description": "First run: heading of the page about downloads"
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "First run: button that leaves the tour and opens the app"
+  },
+  "onboardingSongCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@onboardingSongCount": {
+    "description": "First run: number of songs in a playlist",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingTicketAllowed": "Allowed",
+  "@onboardingTicketAllowed": {
+    "description": "First run: on the ticket of a permission that is allowed"
+  },
+  "onboardingTicketNearbyNote": "Find your computer or TV",
+  "@onboardingTicketNearbyNote": {
+    "description": "First run: what the nearby devices permission is for"
+  },
+  "onboardingTicketNotifications": "Notifications",
+  "@onboardingTicketNotifications": {
+    "description": "First run: name of the notification permission on its ticket"
+  },
+  "onboardingTicketNotificationsNote": "See when a song is ready",
+  "@onboardingTicketNotificationsNote": {
+    "description": "First run: what notifications are for"
+  },
+  "onboardingTicketStorageNote": "Save songs on this phone",
+  "@onboardingTicketStorageNote": {
+    "description": "First run: what the storage permission is for"
+  },
+  "onboardingVolume": "Volume {percent}%",
+  "@onboardingVolume": {
+    "description": "First run on a computer: shown for a moment when a key changes the volume",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingWelcomeMessage": "Let’s get your music ready.",
+  "@onboardingWelcomeMessage": {
+    "description": "Line under the welcome of the first run"
+  },
+  "onboardingWelcomeTitle": "Welcome to Mornye",
+  "@onboardingWelcomeTitle": {
+    "description": "First page of the first run. Shown large on two lines"
+  },
+  "outputExclusive": "Exclusive",
+  "@outputExclusive": {
+    "description": "Choice under Play through on a computer: the app holds the output device alone"
+  },
+  "outputHiResPlayer": "Hi-res player",
+  "@outputHiResPlayer": {
+    "description": "Choice under Play through: a portable music player with a good DAC of its own"
+  },
+  "outputNotNow": "Not now",
+  "@outputNotNow": {
+    "description": "Button: stay with the output used so far"
+  },
+  "outputUsbDac": "USB DAC",
+  "@outputUsbDac": {
+    "description": "Choice under Play through, and the heading of its options while the DAC has no name of its own"
+  },
+  "outputUsbDirect": "USB DAC, direct",
+  "@outputUsbDirect": {
+    "description": "Choice under Play through: the app talks to the USB DAC with its own driver"
+  },
+  "outputVolumeDown": "It is down",
+  "@outputVolumeDown": {
+    "description": "Button: the volume has been turned down, go on"
+  },
+  "outputVolumeMessage": "A DAC can be much louder than your phone, and its buttons may not reach it.",
+  "@outputVolumeMessage": {
+    "description": "Under that question"
+  },
+  "outputVolumeTitle": "Turn the volume down first",
+  "@outputVolumeTitle": {
+    "description": "Question before songs first play through a USB DAC"
+  },
+  "outsideCount": "Count while downloading",
+  "@outsideCount": {
+    "description": "Setting: what the status bar or the Dynamic Island shows during downloads: songs, percent or nothing"
+  },
+  "outsideCountIsland": "In the Dynamic Island",
+  "@outsideCountIsland": {
+    "description": "Explains that setting on an iPhone"
+  },
+  "outsideCountPercent": "Percent",
+  "@outsideCountPercent": {
+    "description": "Choice of that setting: how much is downloaded, in percent"
+  },
+  "outsideCountStatusBar": "In the status bar, from Android 16 on",
+  "@outsideCountStatusBar": {
+    "description": "Explains that setting on Android"
+  },
+  "outsideCoverColors": "Colors of the covers",
+  "@outsideCoverColors": {
+    "description": "Switch: progress in notifications and widgets takes the colors of the covers"
+  },
+  "outsideCoverColorsSubtitle": "Progress takes its colors from the songs",
+  "@outsideCoverColorsSubtitle": {
+    "description": "Explains that switch"
+  },
+  "outsideDownloadsWidget": "Customize downloads widget",
+  "@outsideDownloadsWidget": {
+    "description": "Row that opens the editor of the home screen widget with the downloads"
+  },
+  "outsideDownloadsWidgetSubtitle": "Change the theme, colors and transparency",
+  "@outsideDownloadsWidgetSubtitle": {
+    "description": "Under that row"
+  },
+  "outsideNoticeDownloads": "Finished downloads",
+  "@outsideNoticeDownloads": {
+    "description": "Switch under Notify me about"
+  },
+  "outsideNoticeLibrary": "New songs in the Library",
+  "@outsideNoticeLibrary": {
+    "description": "Switch under Notify me about: what a library scan has found"
+  },
+  "outsideNoticeVersions": "New versions of Mornye",
+  "@outsideNoticeVersions": {
+    "description": "Switch under Notify me about"
+  },
+  "outsideNoticeVersionsOff": "Turn on “{setting}” first",
+  "@outsideNoticeVersionsOff": {
+    "description": "Under that switch while the app does not look for updates; setting is the name of the switch that does",
+    "placeholders": {
+      "setting": {
+        "type": "String",
+        "example": "Check for Updates"
+      }
+    }
+  },
+  "outsideNotices": "Notify me about",
+  "@outsideNotices": {
+    "description": "Heading over switches such as Finished downloads and New versions"
+  },
+  "outsidePictures": "Covers in notifications",
+  "@outsidePictures": {
+    "description": "Switch: a notification about finished work shows a picture with the covers of the songs"
+  },
+  "outsidePicturesSubtitle": "Finished downloads show what they saved",
+  "@outsidePicturesSubtitle": {
+    "description": "Explains that switch"
+  },
+  "outsideShape": "Cover shape",
+  "@outsideShape": {
+    "description": "Setting: how album covers are cut in notifications and widgets"
+  },
+  "outsideShapeCircle": "Circle",
+  "@outsideShapeCircle": {
+    "description": "Choice of the cover shape: circles"
+  },
+  "outsideShapeRounded": "Rounded",
+  "@outsideShapeRounded": {
+    "description": "Choice of the cover shape: squares with rounded corners"
+  },
+  "outsideShapeShapes": "Shapes",
+  "@outsideShapeShapes": {
+    "description": "Choice of the cover shape: soft shapes such as a flower or a cookie, a different one for each song"
+  },
+  "outsideTitle": "Notifications and widgets",
+  "@outsideTitle": {
+    "description": "Settings page for the look of notifications and widgets, and for which notifications the app sends"
+  },
+  "outsideWidgets": "Widgets",
+  "@outsideWidgets": {
+    "description": "Heading over the rows that open the editors of the home screen widgets"
+  },
+  "playbackBpmDouble": "Double the song's BPM",
+  "@playbackBpmDouble": {
+    "description": "Label of the button that corrects a song's beats a minute measured at half"
+  },
+  "playbackBpmFaster": "1 BPM faster",
+  "@playbackBpmFaster": {
+    "description": "Label of the plus button beside the tempo"
+  },
+  "playbackBpmFinding": "Listening for the beat…",
+  "@playbackBpmFinding": {
+    "description": "Tempo row while the app measures the playing song's beats a minute"
+  },
+  "playbackBpmHalve": "Halve the song's BPM",
+  "@playbackBpmHalve": {
+    "description": "Label of the button that corrects a song's beats a minute measured twice too high"
+  },
+  "playbackBpmKeepTapping": "Keep tapping",
+  "@playbackBpmKeepTapping": {
+    "description": "Tap the beat button after the first taps, until there are enough"
+  },
+  "playbackBpmRange": "This song can play from {slowest} to {fastest} BPM",
+  "@playbackBpmRange": {
+    "description": "Tempo row after a typed tempo was too slow or too fast for this song",
+    "placeholders": {
+      "slowest": {
+        "type": "int",
+        "example": "62"
+      },
+      "fastest": {
+        "type": "int",
+        "example": "248"
+      }
+    }
+  },
+  "playbackBpmSlower": "1 BPM slower",
+  "@playbackBpmSlower": {
+    "description": "Label of the minus button beside the tempo"
+  },
+  "playbackBpmSong": "This song is {bpm} BPM",
+  "@playbackBpmSong": {
+    "description": "Tempo row of the Speed and pitch sheet: the playing song's own beats a minute",
+    "placeholders": {
+      "bpm": {
+        "type": "int",
+        "example": "124"
+      }
+    }
+  },
+  "playbackBpmTap": "Tap the beat",
+  "@playbackBpmTap": {
+    "description": "Button: the listener taps it along with the song to set its beats a minute"
+  },
+  "playbackBpmUnknown": "No steady beat found. Tap along to set it.",
+  "@playbackBpmUnknown": {
+    "description": "Tempo row when the song's beats a minute could not be measured; the button below is Tap the beat"
+  },
+  "playbackControlsComputer": "Controls",
+  "@playbackControlsComputer": {
+    "description": "Title of the computer settings page for skip buttons and what plays when nothing is queued; a computer has no headphone or vibration settings"
+  },
+  "playbackGainLowerOnly": "On this output the gain can only make songs quieter.",
+  "@playbackGainLowerOnly": {
+    "description": "Note in the Gain sheet while the current output cannot play louder than recorded"
+  },
+  "playbackGainPeaksNote": "Above 0 dB, the loudest moments may sound squeezed or clip.",
+  "@playbackGainPeaksNote": {
+    "description": "Note under the gain slider"
+  },
+  "playbackGainRememberDescription": "Off uses the gain set for everything",
+  "@playbackGainRememberDescription": {
+    "description": "Explanation under the Remember for this song, show or book switch in the Gain sheet"
+  },
+  "playbackGainTitle": "Gain",
+  "@playbackGainTitle": {
+    "description": "Row in the player menu and in Settings, its sheet and slider: how much louder or quieter songs play than recorded, in decibels"
+  },
+  "playbackGainUnavailable": "This output plays songs unchanged, for example while casting, with direct USB or bit-perfect, so the gain has no effect here.",
+  "@playbackGainUnavailable": {
+    "description": "Note in the Gain sheet while its controls are disabled"
+  },
+  "playbackSeekBar": "Playback position",
+  "@playbackSeekBar": {
+    "description": "Screen reader name of the player's seek bar"
+  },
+  "playbackSound": "Sound",
+  "@playbackSound": {
+    "description": "Title of the phone settings page for volume, loudness and audio output"
+  },
+  "playbackTempoRememberBook": "Remember for this book",
+  "@playbackTempoRememberBook": {
+    "description": "Switch in the Speed sheet while an audiobook plays: on keeps the speed for the whole book"
+  },
+  "playbackTempoRememberShow": "Remember for this show",
+  "@playbackTempoRememberShow": {
+    "description": "Switch in the Speed sheet while a podcast episode plays: on keeps the speed for every episode of the show"
+  },
+  "playbackTempoRememberSong": "Remember for this song",
+  "@playbackTempoRememberSong": {
+    "description": "Switch in the Speed and pitch sheet: on keeps the speed and pitch for the playing song and applies them whenever it plays"
+  },
+  "playlistPocketFind": "Find a playlist",
+  "@playlistPocketFind": {
+    "description": "Add to playlist: placeholder and tooltip of the search among the playlists"
+  },
+  "playlistPocketFindOrName": "Find or name a playlist",
+  "@playlistPocketFindOrName": {
+    "description": "Add to playlist on a computer: placeholder of the field that finds a playlist and names a new one"
+  },
+  "playlistPocketHeld": "{held} of {total} in it",
+  "@playlistPocketHeld": {
+    "description": "Add to playlist: line under a playlist that already holds some of the chosen songs",
+    "placeholders": {
+      "held": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistPocketNew": "New playlist",
+  "@playlistPocketNew": {
+    "description": "Add to playlist and the Playlists page: the tile that makes a playlist, and the title of the page that names it"
+  },
+  "playlistSourceEmpty": "Empty",
+  "@playlistSourceEmpty": {
+    "description": "New playlist: chip, the playlist starts without songs"
+  },
+  "playlistSourceFile": "A file",
+  "@playlistSourceFile": {
+    "description": "New playlist: chip, the playlist is read from an M3U or similar file"
+  },
+  "playlistSourceFolder": "A folder",
+  "@playlistSourceFolder": {
+    "description": "New playlist: chip, the playlist is made of a folder of the library"
+  },
+  "playlistSourceMoreFolders": "More folders",
+  "@playlistSourceMoreFolders": {
+    "description": "New playlist from a folder: chip after the largest folders that lists all of them"
+  },
+  "playlistSourceRules": "From rules",
+  "@playlistSourceRules": {
+    "description": "New playlist: chip, a smart playlist that fills itself by rules"
+  },
+  "podcastNewEpisodesCount": "{count, plural, =1{1 new episode} other{{count} new episodes}}",
+  "@podcastNewEpisodesCount": {
+    "description": "Large beside a show's cover: how many new episodes it has. The number stands in larger type than the words",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileFaceDay": "Day",
+  "@profileFaceDay": {
+    "description": "Short button on the profile: the ring shows listening by hour of the day"
+  },
+  "profileFaceWeek": "Week",
+  "@profileFaceWeek": {
+    "description": "Short button on the profile: the ring shows listening by day of the week"
+  },
+  "profileFirstSteps": "Your first steps",
+  "@profileFirstSteps": {
+    "description": "Heading over the shapes of the profile while nothing was heard yet"
+  },
+  "profileGoalLeft": "{left} left to {goal}",
+  "@profileGoalLeft": {
+    "description": "Screen reader text of a shape under All time",
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "profileGoalTo": "to {goal}",
+  "@profileGoalTo": {
+    "description": "On the back of a shape under All time, below what is left: the next round number, such as 500 h",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "profileHalfArtists": "{count, plural, =1{1 artist is half of it} other{{count} artists are half of it}}",
+  "@profileHalfArtists": {
+    "description": "Heading over the artists that take half of the listening time together",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileMostlyDecade": "Mostly the {decade}",
+  "@profileMostlyDecade": {
+    "description": "Headline of the profile when most songs came out in one decade, which arrives as profileDecade writes it",
+    "placeholders": {
+      "decade": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNewNote": "Your ring grows as you listen",
+  "@profileNewNote": {
+    "description": "Under profileNewTitle: the ring is the drawing around the profile picture"
+  },
+  "profileNewTitle": "Nice to meet you",
+  "@profileNewTitle": {
+    "description": "Headline of the profile while nothing was heard yet"
+  },
+  "profilePart": "{amount}, {percent} of your listening",
+  "@profilePart": {
+    "description": "What a touched part of the profile ring stands for. {amount} is a time such as 12 h, or a number of plays",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "profileQuietDay": "A quiet day",
+  "@profileQuietDay": {
+    "description": "A day without listening, touched in the profile ring"
+  },
+  "profileReturnTo": "Songs you return to",
+  "@profileReturnTo": {
+    "description": "Heading over the most played songs of the profile"
+  },
+  "queueClear": "Clear what's next",
+  "@queueClear": {
+    "description": "Up Next menu entry that removes every song after the current one from the play queue"
+  },
+  "queuePrevious": "Previous queue",
+  "@queuePrevious": {
+    "description": "Up Next menu entry that plays the queue again that something else replaced; the current queue takes its place"
+  },
+  "queueUndo": "Undo",
+  "@queueUndo": {
+    "description": "Button in the message after clearing the play queue that puts the songs back"
+  },
+  "recognizeCloserMessage": "The music is hard to hear from here.",
+  "@recognizeCloserMessage": {
+    "description": "Hint while the microphone listens but the music is too quiet"
+  },
+  "recognizeCloserThanks": "Much better. Stay here.",
+  "@recognizeCloserThanks": {
+    "description": "Hint after the person moved closer to the music and it is loud enough"
+  },
+  "recognizeCloserTitle": "Move closer",
+  "@recognizeCloserTitle": {
+    "description": "Status while the microphone listens but the music is too quiet"
+  },
+  "recognizeComputerIdleMessage": "Play the music where your microphone can hear it.",
+  "@recognizeComputerIdleMessage": {
+    "description": "Hint under the headline of the song identification page on a computer, before listening starts"
+  },
+  "recognizeComputerListeningMessage": "Keep the music playing near your computer.",
+  "@recognizeComputerListeningMessage": {
+    "description": "Hint while a computer's microphone listens"
+  },
+  "recognizeComputerNoMatchMessage": "Try again when the music is louder, or at another part of the song.",
+  "@recognizeComputerNoMatchMessage": {
+    "description": "Hint on a computer when no song was found"
+  },
+  "recognizeComputerServiceNote": "A sound fingerprint is sent to Shazam to find the song. The recording stays on your computer.",
+  "@recognizeComputerServiceNote": {
+    "description": "Privacy note of the identification page on a computer; Shazam is the recognition service and must not be translated"
+  },
+  "recognizeInLibrary": "In your Library",
+  "@recognizeInLibrary": {
+    "description": "Label on an identified song that Mornye already has"
+  },
+  "recognizeKeptMessage": "The sound is kept while this page is open. Send it again when you're back online.",
+  "@recognizeKeptMessage": {
+    "description": "Hint when identification failed because there is no connection; what was heard can be sent again"
+  },
+  "recognizeLouderMessage": "Turn the music up and try again.",
+  "@recognizeLouderMessage": {
+    "description": "Hint on a computer when the captured audio was too quiet or short"
+  },
+  "recognizeLouderThanks": "Much better. Keep it playing.",
+  "@recognizeLouderThanks": {
+    "description": "Hint on a computer after the music was turned up and is loud enough"
+  },
+  "recognizeLouderTitle": "Turn it up a little",
+  "@recognizeLouderTitle": {
+    "description": "Status on a computer while the microphone listens but the music is too quiet: the person should turn the music up"
+  },
+  "recognizeMicrophonePathMac": "System Settings › Privacy & Security › Microphone",
+  "@recognizeMicrophonePathMac": {
+    "description": "Where macOS turns the microphone on for an app, with the names macOS uses in this language; keep the › between the three names"
+  },
+  "recognizeMicrophonePathWindows": "Settings › Privacy & security › Microphone",
+  "@recognizeMicrophonePathWindows": {
+    "description": "Where Windows turns the microphone on for an app, with the names Windows uses in this language; keep the › between the three names"
+  },
+  "recognizeNotInLibrary": "Not in your Library yet",
+  "@recognizeNotInLibrary": {
+    "description": "Label on an identified song that Mornye does not have"
+  },
+  "recognizeSaved": "Saved in Recently Identified",
+  "@recognizeSaved": {
+    "description": "Label on an identified song when nothing in Mornye can search for it; Recently Identified is the name of the list"
+  },
+  "recognizeSendAgain": "Send Again",
+  "@recognizeSendAgain": {
+    "description": "Button that sends what the microphone heard once more, without listening again"
+  },
+  "recognizeStillListening": "Still listening…",
+  "@recognizeStillListening": {
+    "description": "Status when the first try found nothing and the microphone goes on listening"
+  },
+  "recognizeStillListeningMessage": "This one takes a little longer.",
+  "@recognizeStillListeningMessage": {
+    "description": "Hint when the first try found nothing and the microphone goes on listening"
+  },
+  "selectionButtonsCustomize": "Customize buttons",
+  "@selectionButtonsCustomize": {
+    "description": "Last entry of the selection bar's More panel: opens the page that chooses the bar's buttons"
+  },
+  "settingsFactAsSung": "As they are sung",
+  "@settingsFactAsSung": {
+    "description": "Line under Lyrics in Settings: neither translated nor romanized"
+  },
+  "settingsFactGapless": "No gaps",
+  "@settingsFactGapless": {
+    "description": "Line under Playback in Settings: songs follow each other without a gap"
+  },
+  "settingsFactNoSongs": "No songs yet",
+  "@settingsFactNoSongs": {
+    "description": "Line under Library in Settings while it has no songs"
+  },
+  "settingsFactPause": "A pause between songs",
+  "@settingsFactPause": {
+    "description": "Line under Playback in Settings: gapless playback is off"
+  },
+  "settingsFactRomanized": "With romanization",
+  "@settingsFactRomanized": {
+    "description": "Line under Lyrics in Settings: lines also show in Latin letters"
+  },
+  "settingsFactThemeSystem": "Follows the device",
+  "@settingsFactThemeSystem": {
+    "description": "Line under Appearance in Settings: light or dark follows the system"
+  },
+  "settingsFactTranslated": "Translated to {language}",
+  "@settingsFactTranslated": {
+    "description": "Line under Lyrics in Settings; language is the name of a language in that language",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsFactWallpaper": "Wallpaper colors",
+  "@settingsFactWallpaper": {
+    "description": "Line under Appearance in Settings: the colors come from the wallpaper"
+  },
+  "settingsGroupDownloads": "Downloads",
+  "@settingsGroupDownloads": {
+    "description": "Heading over Download, Files, Metadata and Extensions on the phone Settings list"
+  },
+  "settingsPartAccounts": "Accounts",
+  "@settingsPartAccounts": {
+    "description": "A part of the App and storage settings: services that hear what is playing"
+  },
+  "settingsPartBackup": "Backup",
+  "@settingsPartBackup": {
+    "description": "A part of the App and storage settings: backup and restore"
+  },
+  "settingsPartFiles": "Files",
+  "@settingsPartFiles": {
+    "description": "A part of the Downloads settings: folders and file names"
+  },
+  "settingsPartGeneral": "General",
+  "@settingsPartGeneral": {
+    "description": "A part of the App and storage settings: options of the app itself"
+  },
+  "settingsPartReading": "Reading",
+  "@settingsPartReading": {
+    "description": "A part of the Lyrics settings: size, timing and where the lines show"
+  },
+  "settingsPartSpoken": "Podcasts and books",
+  "@settingsPartSpoken": {
+    "description": "A part of the Library settings: podcasts and audiobooks"
+  },
+  "settingsPartStorage": "Storage",
+  "@settingsPartStorage": {
+    "description": "A part of the App and storage settings: what the app keeps on the device"
+  },
+  "settingsPartTags": "Tags",
+  "@settingsPartTags": {
+    "description": "A part of the Downloads settings: what is written into a file"
+  },
+  "settingsPictureAskedFirst": "{name} is asked first",
+  "@settingsPictureAskedFirst": {
+    "description": "Words in the picture of the extensions: name is an extension",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPictureMixer": "Mixer",
+  "@settingsPictureMixer": {
+    "description": "Word in the picture of the output settings: the mixer of the system between the app and the headphones"
+  },
+  "settingsPictureNoBackup": "No backup yet",
+  "@settingsPictureNoBackup": {
+    "description": "Words in the picture of the backup settings"
+  },
+  "settingsPictureOutput": "{input} kHz in, {output} kHz out",
+  "@settingsPictureOutput": {
+    "description": "Words in the picture of the output settings: the sample rate of the song and of what is sent out",
+    "placeholders": {
+      "input": {
+        "type": "String"
+      },
+      "output": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPicturePlugIn": "Plug in your DAC",
+  "@settingsPicturePlugIn": {
+    "description": "Words in the picture of the output settings while the USB DAC it needs is missing"
+  },
+  "settingsPictureSongSize": "{format}, {size} MB a song",
+  "@settingsPictureSongSize": {
+    "description": "Words in the picture of the download quality: the format and about how large a song is",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPictureYourSongs": "your songs",
+  "@settingsPictureYourSongs": {
+    "description": "Words in the picture of the storage settings, after a size: what the songs take up"
+  },
+  "settingsSearchMostChanged": "Changed most often",
+  "@settingsSearchMostChanged": {
+    "description": "Heading over a few settings before a word is typed in the Settings search"
+  },
+  "settingsUseDark": "Use the dark theme",
+  "@settingsUseDark": {
+    "description": "Tooltip of the button in Settings that changes from light to dark"
+  },
+  "settingsUseLight": "Use the light theme",
+  "@settingsUseLight": {
+    "description": "Tooltip of the button in Settings that changes from dark to light"
+  },
+  "setupBackupRestored": "Your backup is restored. The next steps set up this device.",
+  "@setupBackupRestored": {
+    "description": "Shown on the welcome page of the first setup in place of the restore button once a backup is restored"
+  },
+  "setupRestoreBackup": "Restore a backup",
+  "@setupRestoreBackup": {
+    "description": "Button on the welcome page of the first setup: picks a backup file and restores it before setup goes on"
+  },
+  "shelfAdd": "Add",
+  "@shelfAdd": {
+    "description": "Button that adds the repository whose address was typed"
+  },
+  "shelfAnswersIn": "Answers in {milliseconds} ms",
+  "@shelfAnswersIn": {
+    "description": "How fast the service of an extension answers",
+    "placeholders": {
+      "milliseconds": {
+        "type": "int"
+      }
+    }
+  },
+  "shelfAsking": "Asking its service",
+  "@shelfAsking": {
+    "description": "While the service of an extension is checked"
+  },
+  "shelfBringsCovers": "Fills in titles and covers",
+  "@shelfBringsCovers": {
+    "description": "What one extension does, on its page"
+  },
+  "shelfBringsDownloads": "Finds and downloads songs",
+  "@shelfBringsDownloads": {
+    "description": "What one extension does, on its page"
+  },
+  "shelfBringsLyrics": "Brings lyrics for your songs",
+  "@shelfBringsLyrics": {
+    "description": "What one extension does, on its page"
+  },
+  "shelfBringsNewMusic": "Shows new music and charts",
+  "@shelfBringsNewMusic": {
+    "description": "What one extension does, on its page"
+  },
+  "shelfBringsPlaylists": "Brings your playlists over",
+  "@shelfBringsPlaylists": {
+    "description": "What one extension does, on its page"
+  },
+  "shelfBringsSongs": "Finds songs",
+  "@shelfBringsSongs": {
+    "description": "What one extension does, on its page, when it does not download"
+  },
+  "shelfCheck": "Check",
+  "@shelfCheck": {
+    "description": "Button that checks the service of an extension"
+  },
+  "shelfCheckAgain": "Check again",
+  "@shelfCheckAgain": {
+    "description": "Button that checks the service of an extension that did not answer"
+  },
+  "shelfConnection": "Connection",
+  "@shelfConnection": {
+    "description": "Heading on the page of an extension, over its service and the addresses it may use"
+  },
+  "shelfCoversLine": "The right name and cover on every file",
+  "@shelfCoversLine": {
+    "description": "Under the picture of the Covers tab of the Extensions page"
+  },
+  "shelfCoversMissing": "Nothing fixes names and covers yet",
+  "@shelfCoversMissing": {
+    "description": "Under the picture of the Covers tab while no installed extension brings them"
+  },
+  "shelfGetting": "Getting version {version}",
+  "@shelfGetting": {
+    "description": "An extension whose version is being downloaded",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfInstalledCount": "{count, plural, =1{1 extension installed} other{{count} extensions installed}}",
+  "@shelfInstalledCount": {
+    "description": "Under the picture of the Extensions page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shelfInstalling": "Installing",
+  "@shelfInstalling": {
+    "description": "An extension being installed"
+  },
+  "shelfLyricsLine": "Word by word, while a song plays",
+  "@shelfLyricsLine": {
+    "description": "Under the picture of the Lyrics tab of the Extensions page"
+  },
+  "shelfLyricsMissing": "Nothing brings lyrics yet",
+  "@shelfLyricsMissing": {
+    "description": "Under the picture of the Lyrics tab while no installed extension brings them"
+  },
+  "shelfMayKeepData": "May keep data of its own",
+  "@shelfMayKeepData": {
+    "description": "An extension that may store settings and sign-ins of its own"
+  },
+  "shelfMayReach": "May reach {address}",
+  "@shelfMayReach": {
+    "description": "An internet address an extension may use",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfMayReachAll": "May reach every address",
+  "@shelfMayReachAll": {
+    "description": "An extension that may use the whole internet"
+  },
+  "shelfMayReachCount": "{count, plural, other{May reach {count} addresses}}",
+  "@shelfMayReachCount": {
+    "description": "How many internet addresses an extension may use, when there are more than a few; a tap lists them",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shelfMaySaveFiles": "May save files in its own folder",
+  "@shelfMaySaveFiles": {
+    "description": "An extension that may write files, never outside its own folder"
+  },
+  "shelfNeedsApp": "Needs app version {version}",
+  "@shelfNeedsApp": {
+    "description": "An extension that only runs in a newer version of the app",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfNewMusicLine": "What is new and what everybody plays",
+  "@shelfNewMusicLine": {
+    "description": "Under the picture of the New music tab of the Extensions page"
+  },
+  "shelfNewMusicMissing": "Nothing brings charts yet",
+  "@shelfNewMusicMissing": {
+    "description": "Under the picture of the New music tab while no installed extension brings them"
+  },
+  "shelfNobodyBrings": "Your repositories have nothing for this yet",
+  "@shelfNobodyBrings": {
+    "description": "A tab of the Extensions page without extensions"
+  },
+  "shelfNotAnswering": "Not answering",
+  "@shelfNotAnswering": {
+    "description": "An extension whose service gives no answer"
+  },
+  "shelfNotStarting": "Could not start",
+  "@shelfNotStarting": {
+    "description": "An installed extension that failed to load"
+  },
+  "shelfOnComputer": "On this computer",
+  "@shelfOnComputer": {
+    "description": "Heading over the installed extensions"
+  },
+  "shelfOnPhone": "On this phone",
+  "@shelfOnPhone": {
+    "description": "Heading over the installed extensions"
+  },
+  "shelfOnTablet": "On this tablet",
+  "@shelfOnTablet": {
+    "description": "Heading over the installed extensions"
+  },
+  "shelfOpen": "Open",
+  "@shelfOpen": {
+    "description": "Button of the message after an extension was installed; it opens the page of that extension"
+  },
+  "shelfPickFirst": "Pick your first one",
+  "@shelfPickFirst": {
+    "description": "Under the picture of the Extensions page while no extension is installed"
+  },
+  "shelfPlaylistsLine": "Your playlists, brought over",
+  "@shelfPlaylistsLine": {
+    "description": "Under the picture of the Playlists tab of the Extensions page"
+  },
+  "shelfPlaylistsMissing": "Nothing brings playlists over yet",
+  "@shelfPlaylistsMissing": {
+    "description": "Under the picture of the Playlists tab while no installed extension brings them"
+  },
+  "shelfRepoNote": "Extensions come from repositories. Paste the address of one you trust, and everything it offers shows up here.",
+  "@shelfRepoNote": {
+    "description": "On the Extensions page before the first repository is added"
+  },
+  "shelfServiceSilent": "Its service is not answering",
+  "@shelfServiceSilent": {
+    "description": "On the page of an extension whose service gives no answer"
+  },
+  "shelfSongsFromHere": "{count, plural, =1{1 song came from here} other{{count} songs came from here}}",
+  "@shelfSongsFromHere": {
+    "description": "On the page of an extension: how many songs were downloaded with it",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shelfSongsLine": "Find songs and download them",
+  "@shelfSongsLine": {
+    "description": "Under the picture of the Songs tab of the Extensions page"
+  },
+  "shelfSongsMissing": "Nothing finds songs yet",
+  "@shelfSongsMissing": {
+    "description": "Under the picture of the Songs tab while no installed extension brings them"
+  },
+  "shelfSwitchedOff": "Switched off",
+  "@shelfSwitchedOff": {
+    "description": "An installed extension that is off"
+  },
+  "shelfTabCovers": "Covers",
+  "@shelfTabCovers": {
+    "description": "Tab of the Extensions page: what brings titles and cover art"
+  },
+  "shelfTabLyrics": "Lyrics",
+  "@shelfTabLyrics": {
+    "description": "Tab of the Extensions page: what brings lyrics"
+  },
+  "shelfTabNewMusic": "New music",
+  "@shelfTabNewMusic": {
+    "description": "Tab of the Extensions page: what brings new releases and charts"
+  },
+  "shelfTabPlaylists": "Playlists",
+  "@shelfTabPlaylists": {
+    "description": "Tab of the Extensions page: what brings playlists over from other services"
+  },
+  "shelfTabSongs": "Songs",
+  "@shelfTabSongs": {
+    "description": "Tab of the Extensions page: what brings songs"
+  },
+  "shelfToAdd": "To add",
+  "@shelfToAdd": {
+    "description": "Heading over the extensions that are not installed"
+  },
+  "shelfUpdateAll": "Update all",
+  "@shelfUpdateAll": {
+    "description": "Button that updates every extension with an update"
+  },
+  "shelfUpdateTo": "Update to {version}",
+  "@shelfUpdateTo": {
+    "description": "Button on the page of an extension",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfUpdatesReady": "{count, plural, =1{1 update is ready} other{{count} updates are ready}}",
+  "@shelfUpdatesReady": {
+    "description": "Under the picture of the Extensions page",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shelfUpdating": "Updating",
+  "@shelfUpdating": {
+    "description": "Extensions being updated"
+  },
+  "shelfVersionAndReady": "Version {version}, and {newest} is ready",
+  "@shelfVersionAndReady": {
+    "description": "An installed extension with an update, on its page",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "newest": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfVersionReady": "Version {version} is ready",
+  "@shelfVersionReady": {
+    "description": "An installed extension with an update",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfWhatItBrings": "What it brings",
+  "@shelfWhatItBrings": {
+    "description": "Heading on the page of an extension, over what it does"
+  },
+  "shelfWorksWith": "Works with",
+  "@shelfWorksWith": {
+    "description": "On the page of an extension: the app version it needs"
+  },
+  "shelfWorksWithVersion": "Version {version} and newer",
+  "@shelfWorksWithVersion": {
+    "description": "The app versions an extension works with",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "songAllNumbers": "All numbers",
+  "@songAllNumbers": {
+    "description": "Song page: button that shows every measured number"
+  },
+  "songAverageLevel": "Average level (RMS)",
+  "@songAverageLevel": {
+    "description": "Song page: name of the RMS level, in dB"
+  },
+  "songBitsInUse": "Bits in use",
+  "@songBitsInUse": {
+    "description": "Song page: name of a value such as 16 of 24, how many bits of each sample carry sound"
+  },
+  "songChannelPeaks": "Peak per channel",
+  "@songChannelPeaks": {
+    "description": "Song page: name of the loudest sample of each channel"
+  },
+  "songCheckAgain": "Check again",
+  "@songCheckAgain": {
+    "description": "Song page: hint of the button that says Checked"
+  },
+  "songChecked": "Checked",
+  "@songChecked": {
+    "description": "Song page: the Check button once the file was read; a tap reads it again"
+  },
+  "songChecking": "Checking…",
+  "@songChecking": {
+    "description": "Song page: the Check button while the whole file is read"
+  },
+  "songClippedSamples": "{count, plural, =1{1 sample} other{{count} samples}}",
+  "@songClippedSamples": {
+    "description": "Song page: value over Clipping, the number of samples cut off",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "songCompare": "Compare",
+  "@songCompare": {
+    "description": "Song page: button that compares the file with another version"
+  },
+  "songCopied": "Copied",
+  "@songCopied": {
+    "description": "Song page: shown for a moment in place of a fact's name after a tap copied it"
+  },
+  "songDynamicRange": "Dynamic range",
+  "@songDynamicRange": {
+    "description": "Song page: name of the distance between loud and quiet, in dB"
+  },
+  "songFewerNumbers": "Fewer numbers",
+  "@songFewerNumbers": {
+    "description": "Song page: button that hides the rarer numbers again"
+  },
+  "songHighestPeak": "Highest peak",
+  "@songHighestPeak": {
+    "description": "Song page: name of the loudest sample, in dB"
+  },
+  "songHighestPossible": "Highest possible",
+  "@songHighestPossible": {
+    "description": "Song page: name of the highest frequency the sample rate can hold"
+  },
+  "songHighestSound": "Highest sound",
+  "@songHighestSound": {
+    "description": "Song page: name of the highest frequency found in the file"
+  },
+  "songIntact": "Intact",
+  "@songIntact": {
+    "description": "Song page: the sound is what was written when the file was made"
+  },
+  "songLeavesOut": "{format} leaves out what lies above {frequency}.",
+  "@songLeavesOut": {
+    "description": "Song page: line under Normal for MP3",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "songLooking": "Looking…",
+  "@songLooking": {
+    "description": "Song page: a button while lyrics or missing details are looked for"
+  },
+  "songLoudness": "Loudness",
+  "@songLoudness": {
+    "description": "Song page: name of the loudness in LUFS"
+  },
+  "songLyricsInFile": "In the file",
+  "@songLyricsInFile": {
+    "description": "Song page: the lyrics are saved in the song's file"
+  },
+  "songLyricsLook": "Look online",
+  "@songLyricsLook": {
+    "description": "Song page: button that looks for the lyrics online"
+  },
+  "songLyricsSave": "Save to file",
+  "@songLyricsSave": {
+    "description": "Song page: button that saves the lyrics into the song's file"
+  },
+  "songMatchesChecksum": "Matches its checksum",
+  "@songMatchesChecksum": {
+    "description": "Song page: line under Intact"
+  },
+  "songMenuLove": "Love",
+  "@songMenuLove": {
+    "description": "Button of a phone's song menu that adds the song to Loved. A verb; keep it to one or two short words"
+  },
+  "songMenuLoved": "Loved",
+  "@songMenuLoved": {
+    "description": "The same button once the song, album or station is loved"
+  },
+  "songMenuSend": "Send and share",
+  "@songMenuSend": {
+    "description": "Row of a phone's song menu that opens the page with the ways to send it: share, to another device, to a server"
+  },
+  "songMenuTools": "Edit and convert",
+  "@songMenuTools": {
+    "description": "Row of a phone's song menu that opens the page with the tools for its file: edit details, convert, find details, ReplayGain"
+  },
+  "songNoClipping": "None",
+  "@songNoClipping": {
+    "description": "Song page: value over Clipping when no sample is cut off"
+  },
+  "songNormalFor": "Normal for {format}",
+  "@songNormalFor": {
+    "description": "Song page: a check found a lossy file as it should be, such as Normal for MP3",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "songNothingAbove": "Nothing above {frequency}",
+  "@songNothingAbove": {
+    "description": "Song page: the file holds no sound above this frequency, although it could",
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "songNothingAboveReason": "Low bitrates and old recordings sound like this.",
+  "@songNothingAboveReason": {
+    "description": "Song page: line under Nothing above 11 kHz"
+  },
+  "songNumberOfTotal": "{number} of {total}",
+  "@songNumberOfTotal": {
+    "description": "Song page: a place in a row or a part of a whole, such as 2 of 9",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "songReaches": "Up to {frequency}",
+  "@songReaches": {
+    "description": "Song page: the highest tone found in the file, such as Up to 21.8 kHz",
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
+  "songSavePicture": "Save picture",
+  "@songSavePicture": {
+    "description": "Song page: button that saves the spectrogram as an image"
+  },
+  "songSound": "Sound",
+  "@songSound": {
+    "description": "Song page: heading over the quality, the drawing of the sound and its numbers"
+  },
+  "songTempo": "Tempo",
+  "@songTempo": {
+    "description": "Song page: name of the beats per minute"
+  },
+  "songTruePeak": "True peak",
+  "@songTruePeak": {
+    "description": "Song page: name of the highest level between samples, in dBTP"
+  },
+  "trackOptionCopy": "Copy",
+  "@trackOptionCopy": {
+    "description": "Track menu row that opens the copy choices (title, artist, album, link)"
+  },
+  "upNextEmptyMessage": "The music stops when it ends.",
+  "@upNextEmptyMessage": {
+    "description": "Up next page: line under Nothing after this song"
+  },
+  "upNextEmptyTitle": "Nothing after this song",
+  "@upNextEmptyTitle": {
+    "description": "Up next page: title when no song follows the playing one"
+  },
+  "upNextEndsAt": "{songs}, ends at {time}",
+  "@upNextEndsAt": {
+    "description": "Up next page: line under the title; {songs} is the number of songs, such as 12 songs, and {time} the time of day the last one ends",
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextHidePlayed": "Hide",
+  "@upNextHidePlayed": {
+    "description": "Up next page: the Played button while the played songs show; hides them again"
+  },
+  "upNextLastSong": "Last song",
+  "@upNextLastSong": {
+    "description": "Up next page: line under the title while the last song of the queue plays and its length is not known"
+  },
+  "upNextLastSongEndsAt": "Last song, ends at {time}",
+  "@upNextLastSongEndsAt": {
+    "description": "Up next page: line under the title while the last song of the queue plays",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextMovedNext": "{title} plays next",
+  "@upNextMovedNext": {
+    "description": "Up next page: message after a song was moved to the front of the queue",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextMusicStopsAt": "Music stops at {time}",
+  "@upNextMusicStopsAt": {
+    "description": "Up next page: line between two songs where the sleep timer stops the music",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextPlayed": "Played",
+  "@upNextPlayed": {
+    "description": "Up next page: small button beside the covers of the songs that already played; shows them"
+  },
+  "upNextPlaysAt": "Plays at {time}",
+  "@upNextPlaysAt": {
+    "description": "Up next page: under the title of a song while a finger drags it, the time of day it would start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextRemoved": "Removed {title}",
+  "@upNextRemoved": {
+    "description": "Up next page: message after a song was swiped out of the queue, beside Undo",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextSimilarAfterLast": "Similar songs after the last one",
+  "@upNextSimilarAfterLast": {
+    "description": "Up next page: line under Autoplay, what the switch does once the queue ends"
+  },
+  "upNextSimilarFollow": "Similar songs follow",
+  "@upNextSimilarFollow": {
+    "description": "Up next page: line under Autoplay when the similar songs it added are listed below"
+  },
+  "upNextSimilarWaits": "Waits while the queue repeats",
+  "@upNextSimilarWaits": {
+    "description": "Up next page: line under Autoplay while it is on but repeat keeps the queue from ending"
+  },
+  "upNextSongCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@upNextSongCount": {
+    "description": "Up next page: how many songs wait after the playing one; also fills {songs} in the lines that say what follows",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "upNextStartsIn": "in {time}",
+  "@upNextStartsIn": {
+    "description": "Up next page: at the end of the next song's row, counting down to its start, such as in 2:27",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextStopsAt": "{songs}, stops at {time}",
+  "@upNextStopsAt": {
+    "description": "Up next page: line under the title while a sleep timer stops the music at {time}, before the last song",
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextSwipeHint": "Swipe up to see what plays next",
+  "@upNextSwipeHint": {
+    "description": "Player on a phone: shown for two seconds on the first openings, between the player that folds up a little and the next song's row; short, at most two lines"
+  },
+  "upNextThenRepeats": "{songs}, then from the start",
+  "@upNextThenRepeats": {
+    "description": "Up next page: line under the title while the queue repeats",
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      }
+    }
+  },
+  "upNextThenSimilar": "{songs}, then similar songs",
+  "@upNextThenSimilar": {
+    "description": "Up next page: line under the title while Autoplay adds similar songs after the last one",
+    "placeholders": {
+      "songs": {
+        "type": "String"
+      }
+    }
+  },
+  "updateAllChanges": "{count, plural, =1{See the change} other{See all {count} changes}}",
+  "@updateAllChanges": {
+    "description": "Last row under the first changes of a new version; opens the whole list",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateCatchUpText": "{count, plural, other{Mornye {current} is no longer supported. One update takes you past {count} releases, and your songs and playlists stay as they are.}}",
+  "@updateCatchUpText": {
+    "description": "Under that title; the count is three or more",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "5.5.0"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateCatchUpTitle": "Time to catch up",
+  "@updateCatchUpTitle": {
+    "description": "Title when the version in use is too old and has to be updated"
+  },
+  "updateCloseAndInstall": "Close and Install",
+  "@updateCloseAndInstall": {
+    "description": "Button of that state on macOS: opens the disk image and quits the app"
+  },
+  "updateDownloadingVersion": "Downloading {version}",
+  "@updateDownloadingVersion": {
+    "description": "Title while a new version of the app is being downloaded",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "5.6.1"
+      }
+    }
+  },
+  "updateInstall": "Install",
+  "@updateInstall": {
+    "description": "Update button - open the system installer again for an update that has already been downloaded"
+  },
+  "updateLeftMinutes": "{count, plural, =1{about 1 minute left} other{about {count} minutes left}}",
+  "@updateLeftMinutes": {
+    "description": "Time left of a download, at the end of updateReceivedLeft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateLeftMoment": "a few seconds left",
+  "@updateLeftMoment": {
+    "description": "Time left of a download that is nearly over, at the end of updateReceivedLeft"
+  },
+  "updateLeftSeconds": "{count, plural, other{about {count} seconds left}}",
+  "@updateLeftSeconds": {
+    "description": "Time left of a download in steps of five from 10 to 55, at the end of updateReceivedLeft",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateMissed": "What you have missed",
+  "@updateMissed": {
+    "description": "Title of the page with the changes of several versions, one tab for each"
+  },
+  "updateMore": "More",
+  "@updateMore": {
+    "description": "Small button after the first sentence of a change; shows the rest of its text"
+  },
+  "updateNewIn": "New in {version}",
+  "@updateNewIn": {
+    "description": "Title of the page with all changes of a version",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "5.6.1"
+      }
+    }
+  },
+  "updateNotInstalled": "The installation did not start. Try it once more.",
+  "@updateNotInstalled": {
+    "description": "Shown on that state when the installer or the disk image could not be opened"
+  },
+  "updateReadyAndroid": "Android asks you once more. Your songs, playlists and settings stay as they are.",
+  "@updateReadyAndroid": {
+    "description": "Under that title on Android, whose installer shows its own question"
+  },
+  "updateReadyComputer": "Mornye closes for a moment and opens again. Your songs, playlists and settings stay as they are.",
+  "@updateReadyComputer": {
+    "description": "Under that title on Windows and Linux"
+  },
+  "updateReadyMac": "Mornye closes and shows the new version in a window of its own. Drag it onto Applications there, then open Mornye again.",
+  "@updateReadyMac": {
+    "description": "Under that title on macOS, where the person replaces the app by hand"
+  },
+  "updateReadyTitle": "Ready to install",
+  "@updateReadyTitle": {
+    "description": "Title when a new version has been downloaded"
+  },
+  "updateReceived": "{received} of {total} MB",
+  "@updateReceived": {
+    "description": "How much of the new version has arrived",
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "updateReceivedLeft": "{received} of {total} MB, {left}",
+  "@updateReceivedLeft": {
+    "description": "The same with the time left, which is one of updateLeftMinutes, updateLeftSeconds and updateLeftMoment",
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "left": {
+        "type": "String",
+        "example": "about 10 seconds left"
+      }
+    }
+  },
+  "updateSkipVersion": "Skip this version",
+  "@updateSkipVersion": {
+    "description": "Button under a new version: do not mention this version again"
+  },
+  "updateStoppedAnew": "It did not get through. The next try starts from the beginning.",
+  "@updateStoppedAnew": {
+    "description": "Under that title when nothing was kept"
+  },
+  "updateStoppedKept": "It did not get through. {received} of {total} MB are already here, and the next try goes on from there.",
+  "@updateStoppedKept": {
+    "description": "Under that title when a part of the file was kept",
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "updateStoppedTitle": "The download stopped",
+  "@updateStoppedTitle": {
+    "description": "Title when the download of a new version has failed"
+  },
+  "updateVersionChanges": "{count, plural, =1{{version}, 1 change} other{{version}, {count} changes}}",
+  "@updateVersionChanges": {
+    "description": "Small line under the best change of a version that was missed",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "5.6.1"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "updateYouHave": "You have {current}.",
+  "@updateYouHave": {
+    "description": "Under the title that a new version of the app is here: the version in use",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "5.6.0"
+      }
+    }
+  },
+  "updateYouHaveSize": "You have {current}. The download is {size} MB.",
+  "@updateYouHaveSize": {
+    "description": "The same with the size of the download",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "5.6.0"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "verificationAgain": "Open the Page Again",
+  "@verificationAgain": {
+    "description": "Button that opens the page in the browser once more"
+  },
+  "verificationDoneText": "Mornye goes on by itself.",
+  "@verificationDoneText": {
+    "description": "Under that title"
+  },
+  "verificationDoneTitle": "Confirmed",
+  "@verificationDoneTitle": {
+    "description": "Title once the answer of the browser has arrived"
+  },
+  "verificationOpen": "Open the Page",
+  "@verificationOpen": {
+    "description": "Button that opens the page in the browser when it has not been opened yet"
+  },
+  "verificationPaste": "Paste the answer from the browser",
+  "@verificationPaste": {
+    "description": "Row that reads the address the browser ended on from the clipboard"
+  },
+  "verificationText": "{extension} wants to know that you are not a robot. The page is open in your browser, and Mornye waits here.",
+  "@verificationText": {
+    "description": "Under that title",
+    "placeholders": {
+      "extension": {
+        "type": "String",
+        "example": "Example Source"
+      }
+    }
+  },
+  "verificationTextClosed": "{extension} wants to know that you are not a robot. The page did not open by itself, so open it here or copy its link.",
+  "@verificationTextClosed": {
+    "description": "Under that title when the browser could not be opened",
+    "placeholders": {
+      "extension": {
+        "type": "String",
+        "example": "Example Source"
+      }
+    }
+  },
+  "verificationTitle": "Finish in your browser",
+  "@verificationTitle": {
+    "description": "Title while the app waits for a page of an extension that is open in the browser"
   }
 }
