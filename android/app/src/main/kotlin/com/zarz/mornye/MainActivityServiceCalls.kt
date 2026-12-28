@@ -57,11 +57,6 @@ internal fun MainActivity.handleUpdateBackgroundWork(call: MethodCall, result: M
         call.argument<String>("title") ?: "",
         call.argument<String>("text") ?: "",
         call.argument<Int>("progress") ?: -1,
-        BackgroundWorkService.WorkStep(
-            cover = call.argument<String>("cover") ?: "",
-            done = call.argument<Int>("done") ?: 0,
-            total = call.argument<Int>("total") ?: 0,
-        ),
     )
     result.success(null)
 }

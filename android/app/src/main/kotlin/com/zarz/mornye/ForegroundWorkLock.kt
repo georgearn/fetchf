@@ -128,28 +128,20 @@ internal fun Context.downloadsContentIntent(): PendingIntent =
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-/** Opens the app where [link] leads, or for what [button] of its notice does there. */
+/**
+ * Opens the app for a notice. FetchF has no app actions to follow [link]
+ * or [button] to a page, so the app opens where it was.
+ */
 internal fun Context.noticeIntent(link: String, button: String = ""): PendingIntent =
     PendingIntent.getActivity(
         this,
         "$link $button".hashCode(),
-        Intent("com.zarz.mornye.action.NOTICE")
-            .setClass(this, MainActivity::class.java)
-            .putExtra(AppActionBridge.EXTRA_NOTICE, link)
-            .putExtra(AppActionBridge.EXTRA_BUTTON, button)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        Intent(this, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
-/** Settles the notice [id] with [button] and leaves the app closed. */
+/** A notice button: in FetchF it opens the app, as the notice itself does. */
+@Suppress("UNUSED_PARAMETER")
 internal fun Context.noticeButtonIntent(id: Int, link: String, button: String): PendingIntent =
-    PendingIntent.getBroadcast(
-        this,
-        "$link $button".hashCode(),
-        Intent(WorkControlReceiver.ACTION_NOTICE)
-            .setClass(this, WorkControlReceiver::class.java)
-            .putExtra(WorkControlReceiver.EXTRA_ID, id)
-            .putExtra(AppActionBridge.EXTRA_NOTICE, link)
-            .putExtra(AppActionBridge.EXTRA_BUTTON, button),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-    )
+    noticeIntent(link, button)
