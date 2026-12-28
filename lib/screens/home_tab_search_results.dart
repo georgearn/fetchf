@@ -146,19 +146,15 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     // Nothing could have searched: the cause is a missing extension, not
     // the keyword.
     final canSearch =
-        HomeSearchProviderPolicy.hasProvider(
-          settings.searchProvider,
-          extensions,
-        ) ||
+        (resolveSearchExtension(extensions, settings.searchProvider) != null) ||
         (settings.useExtensionProviders &&
             extensions.any((e) => e.enabled && e.hasMetadataProvider));
     if (!canSearch) return _buildNoSearchProviderMessage(colorScheme);
-    final filter = HomeSearchProviderPolicy.canonicalFilterId(
+    final filter = canonicalExtensionSearchFilterId(
       HomeSearchProviderPolicy.displayFilterSelection(
         ref.read(trackProvider).selectedSearchFilter,
         settings.defaultSearchTab,
-        settings.searchProvider,
-        extensions,
+        _searchExtension(settings.searchProvider, extensions),
       ),
     );
     final emptyTitle = filter == 'track'
@@ -933,10 +929,10 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
   String _getSearchHint() {
     final settings = ref.read(settingsProvider);
     final extState = ref.read(extensionProvider);
-    final searchProvider = HomeSearchProviderPolicy.resolveProvider(
-      settings.searchProvider,
+    final searchProvider = resolveSearchExtension(
       extState.extensions,
-    );
+      settings.searchProvider,
+    )?.id;
 
     if (!extState.isInitialized) {
       return context.l10n.homeSearchHintDefault;
@@ -1143,16 +1139,6 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
     _performSearch(text, filterOverride: filter);
   }
 
-  void _onSearchProviderChanged() {
-    _lastSearchQuery = null;
-    ref.read(trackProvider.notifier).setSearchFilter(null);
-    setState(() {});
-    final text = _urlController.text.trim();
-    if (text.isNotEmpty && text.length >= _HomeTabState._minLiveSearchChars) {
-      _performSearch(text);
-    }
-  }
-
   Widget _buildSearchBar() {
     final hasText = _urlController.text.isNotEmpty;
     // Material keeps the resting field clean; import and paste appear once
@@ -1176,7 +1162,16 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
       prefixIcon: searchingLibrary
           ? null
           : _SearchProviderDropdown(
-              onProviderChanged: _onSearchProviderChanged,
+              onProviderChanged: () {
+                _lastSearchQuery = null;
+                ref.read(trackProvider.notifier).setSearchFilter(null);
+                setState(() {});
+                final text = _urlController.text.trim();
+                if (text.isNotEmpty &&
+                    text.length >= _HomeTabState._minLiveSearchChars) {
+                  _performSearch(text);
+                }
+              },
             ),
       suffixIcon: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1213,14 +1208,8 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
               tooltip: context.l10n.actionPaste,
             ),
           ],
-          if (!hasText &&
-              !searchingLibrary &&
-              !_searchFocusNode.hasFocus &&
-              _plainSearchRows(context))
-            _FeedSourceButton(onChanged: () => _feedCover.value = null),
           if (!hasText)
             AppIconButton(
-              key: _microphoneKey,
               icon: const AppIcon.adaptive(Icons.mic),
               onPressed: _openMusicRecognition,
               tooltip: context.l10n.recognizeSearchTooltip,
@@ -1234,9 +1223,9 @@ extension _HomeTabSearchResultsUI on _HomeTabState {
   /// Identifies a song nearby; searches for it when it is not in Mornye.
   Future<void> _openMusicRecognition() async {
     _searchFocusNode.unfocus();
-    final query = await openMusicRecognition(
+    final query = await pushPage<String>(
       context,
-      from: _microphoneKey.currentContext,
+      (_) => const MusicRecognitionScreen(),
     );
     if (!mounted || query == null || query.trim().isEmpty) return;
     _urlController.text = query;

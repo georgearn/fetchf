@@ -28,8 +28,7 @@ extension _HomeTabSearchWideUI on _HomeTabState {
     final displayFilter = HomeSearchProviderPolicy.displayFilterSelection(
       selectedSearchFilter,
       defaultSearchTab,
-      currentSearchProvider,
-      extensions,
+      _searchExtension(currentSearchProvider, extensions),
     );
     final overview = displayFilter == 'all';
     final filters = _resolveSearchFilters(
@@ -43,13 +42,12 @@ extension _HomeTabSearchWideUI on _HomeTabState {
         ?.id;
 
     final hasActualData = tracks.isNotEmpty;
-    // The results fade in once over the skeleton's place; Material also
-    // dissolves back to the skeleton for a new search.
+    // The results fade in once over the skeleton's place; a new search
+    // shows the skeleton again, while results that refine keep the stage.
     Widget reveal({required bool loading, required Widget sliver}) =>
         LoadedSliverFadeIn(
           key: const ValueKey('wide-search-results'),
           loading: loading,
-          stage: _plainSearchRows(context) ? loading : null,
           sliver: sliver,
         );
     if (!hasActualData && isLoading) {

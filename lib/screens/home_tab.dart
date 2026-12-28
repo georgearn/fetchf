@@ -34,7 +34,6 @@ import 'package:mornye/widgets/app_bottom_sheet.dart';
 import 'package:mornye/widgets/app_alert_dialog.dart';
 import 'package:mornye/widgets/app_sliver_header.dart';
 import 'package:mornye/widgets/sliver_layout_info_builder.dart';
-import 'package:mornye/widgets/song_menu/lifted_cover.dart';
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -359,10 +358,10 @@ class _HomeTabState extends ConsumerState<HomeTab>
     String? currentSearchProvider,
     List<Extension> extensions,
   ) {
-    final resolvedSearchProvider = HomeSearchProviderPolicy.resolveProvider(
-      currentSearchProvider,
+    final resolvedSearchProvider = resolveSearchExtension(
       extensions,
-    );
+      currentSearchProvider,
+    )?.id;
     final isUsingExtensionSearch =
         resolvedSearchProvider != null &&
         resolvedSearchProvider.isNotEmpty &&
@@ -488,10 +487,10 @@ class _HomeTabState extends ConsumerState<HomeTab>
     final extState = ref.read(extensionProvider);
     if (!extState.isInitialized && extState.error == null) return true;
 
-    final searchProvider = HomeSearchProviderPolicy.resolveProvider(
-      settings.searchProvider,
+    final searchProvider = resolveSearchExtension(
       extState.extensions,
-    );
+      settings.searchProvider,
+    )?.id;
 
     if (searchProvider == null || searchProvider.isEmpty) return false;
 
@@ -569,29 +568,27 @@ class _HomeTabState extends ConsumerState<HomeTab>
     if (!mounted || generation != _searchGeneration) return;
 
     final settings = ref.read(settingsProvider);
-    final searchProvider = HomeSearchProviderPolicy.resolveProvider(
-      settings.searchProvider,
+    final searchProvider = resolveSearchExtension(
       extState.extensions,
-    );
+      settings.searchProvider,
+    )?.id;
     final storedFilter = ref.read(trackProvider).selectedSearchFilter;
     final selectedFilter = switch (filterOverride) {
       'all' => null,
       final explicit? => HomeSearchProviderPolicy.sanitizeFilter(
         explicit,
-        searchProvider,
-        extState.extensions,
+        _searchExtension(searchProvider, extState.extensions),
       ),
       null => switch (storedFilter) {
         'all' => null,
         final stored? => HomeSearchProviderPolicy.sanitizeFilter(
           stored,
-          searchProvider,
-          extState.extensions,
+          _searchExtension(searchProvider, extState.extensions),
         ),
-        null => HomeSearchProviderPolicy.preferredFilter(
+        null => HomeSearchProviderPolicy.requestFilter(
+          null,
           settings.defaultSearchTab,
-          searchProvider,
-          extState.extensions,
+          _searchExtension(searchProvider, extState.extensions),
         ),
       },
     };
@@ -907,10 +904,8 @@ class _HomeTabState extends ConsumerState<HomeTab>
 
     final isSearchProviderLoading =
         !extensionReadiness.isInitialized && extensionReadiness.error == null;
-    final hasSearchProvider = HomeSearchProviderPolicy.hasProvider(
-      explicitSearchProvider,
-      extensions,
-    );
+    final hasSearchProvider =
+        (resolveSearchExtension(extensions, explicitSearchProvider) != null);
     final searchToolbar = _offersLibraryScope;
     // Search opens on the feed when one shows or may still arrive. The
     // Mornye desktop page turns it into Browse tiles instead.
@@ -1137,10 +1132,10 @@ class _HomeTabState extends ConsumerState<HomeTab>
   /// Centers the search field with the scope control at the trailing edge.
   Widget _buildDesktopSearchToolbarSliver() {
     final extensions = ref.watch(extensionProvider.select((s) => s.extensions));
-    final providerId = HomeSearchProviderPolicy.resolveProvider(
-      ref.watch(settingsProvider.select((s) => s.searchProvider)),
+    final providerId = resolveSearchExtension(
       extensions,
-    );
+      ref.watch(settingsProvider.select((s) => s.searchProvider)),
+    )?.id;
     final online =
         extensions
             .where((e) => e.id == providerId && e.enabled)
@@ -1376,8 +1371,7 @@ class _HomeTabState extends ConsumerState<HomeTab>
           final displayFilter = HomeSearchProviderPolicy.displayFilterSelection(
             selectedSearchFilter,
             defaultSearchTab,
-            currentSearchProvider,
-            extensions,
+            _searchExtension(currentSearchProvider, extensions),
           );
           // Section headers are shortcuts; the compact filter menu keeps
           // every extension-declared filter reachable, even without results.
@@ -1653,3 +1647,11 @@ class _HomeTabState extends ConsumerState<HomeTab>
     });
   }
 }
+
+/// The enabled extension [providerId] names, for Mornye's search filter
+/// policy, which takes the extension itself; FetchF's search screens pass
+/// the provider ID.
+Extension? _searchExtension(String? providerId, List<Extension> extensions) =>
+    providerId == null || providerId.isEmpty
+    ? null
+    : extensions.where((e) => e.id == providerId && e.enabled).firstOrNull;
