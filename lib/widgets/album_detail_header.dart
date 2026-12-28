@@ -18,6 +18,7 @@ import 'package:mornye/theme/mornye_icons.dart';
 import 'package:mornye/widgets/mornye_chrome.dart';
 import 'package:mornye/widgets/mornye_context_menu.dart';
 import 'package:mornye/widgets/mornye_glass_press.dart';
+import 'package:mornye/widgets/mornye_pick_motion.dart';
 import 'package:mornye/widgets/app_icon.dart';
 import 'package:mornye/widgets/app_icon_button.dart';
 import 'package:mornye/widgets/expressive_button.dart';
@@ -905,12 +906,14 @@ Widget headerToolbarTitle(
   ValueListenable<bool>? listenable,
   bool showTitle,
   Widget Function(bool showTitle) builder,
-) => listenable == null
-    ? builder(showTitle)
-    : ValueListenableBuilder<bool>(
-        valueListenable: listenable,
-        builder: (_, showTitle, _) => builder(showTitle),
-      );
+) => MornyePickFade(
+  child: listenable == null
+      ? builder(showTitle)
+      : ValueListenableBuilder<bool>(
+          valueListenable: listenable,
+          builder: (_, showTitle, _) => builder(showTitle),
+        ),
+);
 
 /// Keeps the pinned toolbar above the artwork without shifting the artwork or
 /// metadata down by the toolbar's safe-area height.
