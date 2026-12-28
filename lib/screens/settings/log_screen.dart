@@ -448,6 +448,13 @@ class _LogScreenState extends State<LogScreen> {
                           setState(() => _selectedLevel = _levels[index]),
                       note: context.l10n.logFilterBySeverity,
                     )
+                  else if (context.isMornye && !isDesktopPlatform)
+                    SettingsItem(
+                      icon: Icons.filter_list,
+                      title: context.l10n.logFilterLevel,
+                      subtitle: _levelLabel(context, _selectedLevel),
+                      onTap: () => _showLevelPicker(context),
+                    )
                   else
                     Padding(
                       padding: settingsRowPadding(
@@ -522,6 +529,7 @@ class _LogScreenState extends State<LogScreen> {
                       ),
                     ),
                   if (context.isMornye &&
+                      isDesktopPlatform &&
                       !MornyeSettingsForm.of(context) &&
                       !MornyeSettingsTheme.desktopList(context))
                     Divider(
@@ -533,7 +541,10 @@ class _LogScreenState extends State<LogScreen> {
                   Padding(
                     padding: settingsRowPadding(
                       context,
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                      EdgeInsets.symmetric(
+                        horizontal: context.isMornye ? 16 : 20,
+                        vertical: 12,
+                      ),
                     ),
                     child: AppSearchField(
                       compact:
