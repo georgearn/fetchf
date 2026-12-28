@@ -570,6 +570,10 @@ class AppSettings {
   /// store check, but only while no download is queued or running.
   final bool autoUpdateExtensions;
 
+  /// Asks Android for processor speed while something moves. The phone's
+  /// battery saver pauses it.
+  final bool performanceMode;
+
   /// Forces the shell's backdrop blur on even when the startup runtime
   /// profile disabled it for this device tier. Off means "follow the
   /// device default".
@@ -910,6 +914,7 @@ class AppSettings {
     this.startupTab = StartupTab.home,
     this.showExtensionStore = true,
     this.autoUpdateExtensions = true,
+    this.performanceMode = true,
     this.forceBackdropBlur = false,
     this.hideStatusBar = false,
     this.seasonalDecoration = true,
@@ -1160,6 +1165,7 @@ class AppSettings {
     StartupTab? startupTab,
     bool? showExtensionStore,
     bool? autoUpdateExtensions,
+    bool? performanceMode,
     bool? forceBackdropBlur,
     bool? hideStatusBar,
     bool? seasonalDecoration,
@@ -1408,6 +1414,7 @@ class AppSettings {
       startupTab: startupTab ?? this.startupTab,
       showExtensionStore: showExtensionStore ?? this.showExtensionStore,
       autoUpdateExtensions: autoUpdateExtensions ?? this.autoUpdateExtensions,
+      performanceMode: performanceMode ?? this.performanceMode,
       forceBackdropBlur: forceBackdropBlur ?? this.forceBackdropBlur,
       hideStatusBar: hideStatusBar ?? this.hideStatusBar,
       seasonalDecoration: seasonalDecoration ?? this.seasonalDecoration,
