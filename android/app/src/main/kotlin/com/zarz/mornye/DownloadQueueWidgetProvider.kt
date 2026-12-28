@@ -121,6 +121,41 @@ class DownloadQueueWidgetProvider : AppWidgetProvider() {
             }
         }
 
+        /**
+         * Mornye 5.6.1's call: the run as the download notification shows it,
+         * or null once no run is left. FetchF's widget shows the run alone.
+         */
+        internal fun push(context: Context, moment: DownloadMoment?) {
+            if (moment == null) {
+                push(context, running = false)
+                return
+            }
+            push(
+                context,
+                running = !moment.paused,
+                title = moment.title,
+                subtitle = moment.artist,
+                percent = moment.run.percent,
+                queued = (moment.run.total - moment.run.done).coerceAtLeast(0),
+            )
+        }
+
+        /** The songs a finished run brought; FetchF's widget doesn't list them. */
+        internal fun added(context: Context, songs: List<RunSong>) {}
+
+        /** Draws every widget again from the stored state. */
+        internal fun redraw(context: Context) {
+            val app = context.applicationContext
+            if (!widgetPreferences(app).getBoolean(KEY_ENABLED, false)) return
+            widgetExecutor.execute {
+                val manager = AppWidgetManager.getInstance(app)
+                val ids = manager.getAppWidgetIds(
+                    ComponentName(app, DownloadQueueWidgetProvider::class.java)
+                )
+                if (ids.isNotEmpty()) render(app, manager, ids)
+            }
+        }
+
         private fun widgetPreferences(context: Context) =
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
