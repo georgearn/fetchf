@@ -11,6 +11,7 @@ import 'package:mornye/services/concert_calendar_service.dart';
 import 'package:mornye/services/platform_bridge.dart';
 import 'package:mornye/services/shell_navigation_service.dart';
 import 'package:mornye/theme/cover_palette.dart';
+import 'package:mornye/theme/mornye_icons.dart';
 import 'package:mornye/theme/mornye_theme.dart';
 import 'package:mornye/utils/adaptive_layout.dart';
 import 'package:mornye/utils/desktop_platform.dart';
@@ -989,7 +990,7 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
   ) => ExpressiveButton(
     outlined: true,
     onPressed: onTap,
-    icon: Icon(icon, size: 19),
+    icon: Icon(context.adaptiveIcon(icon), size: 19),
     style: OutlinedButton.styleFrom(
       foregroundColor: Colors.white,
       backgroundColor: Colors.black.withValues(alpha: 0.15),
@@ -1034,7 +1035,7 @@ class _ConcertDetailScreenState extends State<ConcertDetailScreen> {
           AppIconButton(
             onPressed: onTap,
             tooltip: tooltip,
-            icon: Icon(icon, size: 21),
+            icon: Icon(context.adaptiveIcon(icon), size: 21),
             style: IconButton.styleFrom(
               backgroundColor: Colors.white.withValues(alpha: 0.12),
             ),

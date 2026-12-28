@@ -36,7 +36,10 @@ extension _ArtistScreenDiscography on _ArtistScreenState {
                 child: Row(
                   children: [
                     if (!context.isMornye) ...[
-                      Icon(Icons.download, color: colorScheme.primary),
+                      Icon(
+                        context.adaptiveIcon(Icons.download),
+                        color: colorScheme.primary,
+                      ),
                       const SizedBox(width: 12),
                     ],
                     Expanded(
@@ -435,7 +438,7 @@ class _DiscographyOptionTile extends StatelessWidget {
     if (context.isMornye && isDesktopPlatform) {
       // A computer's panel row: gray glyph, title and a gray note.
       return AppSheetOption(
-        leading: Icon(icon),
+        leading: Icon(context.adaptiveIcon(icon)),
         title: Text(title),
         subtitle: Text(subtitle),
         onTap: onTap,
@@ -587,7 +590,11 @@ class _FetchingProgressDialogState extends State<DiscographyFetchingDialog> {
                   strokeWidth: 4,
                   trackColor: colorScheme.surfaceContainerHighest,
                 ),
-                Icon(Icons.library_music, color: colorScheme.primary, size: 24),
+                Icon(
+                  context.adaptiveIcon(Icons.library_music),
+                  color: colorScheme.primary,
+                  size: 24,
+                ),
               ],
             ),
           ),

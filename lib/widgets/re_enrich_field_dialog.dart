@@ -818,13 +818,13 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
     final scheme = Theme.of(context).colorScheme;
     if (!context.isMornye) {
       return ListTile(
-        leading: Icon(icon),
+        leading: Icon(context.adaptiveIcon(icon)),
         title: Text(title),
         subtitle: Text(subtitle),
         selected: _mode == mode,
         selectedColor: scheme.onSurface,
         trailing: _mode == mode
-            ? Icon(Icons.check, color: scheme.primary)
+            ? Icon(context.adaptiveIcon(Icons.check), color: scheme.primary)
             : null,
         onTap: select,
       );
@@ -881,7 +881,9 @@ class _ReEnrichFieldSheetState extends State<_ReEnrichFieldSheet> {
         title: Text(title),
         value: value,
         onChanged: onChanged,
-        secondary: icon == null ? null : Icon(icon, size: 20),
+        secondary: icon == null
+            ? null
+            : Icon(context.adaptiveIcon(icon), size: 20),
         controlAffinity: ListTileControlAffinity.leading,
       );
     }

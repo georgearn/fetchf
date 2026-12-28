@@ -318,7 +318,9 @@ class MornyeArtistHeader extends StatelessWidget {
       const AppMotionSpec(Duration(milliseconds: 180), Curves.linear),
     );
     final back = Padding(
-      padding: EdgeInsetsDirectional.only(start: isDesktopPlatform ? 8 : 12),
+      padding: EdgeInsetsDirectional.only(
+        start: isDesktopPlatform ? 8 : mornyeBarDiscInset,
+      ),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
         widthFactor: 1,
@@ -392,7 +394,7 @@ class MornyeArtistHeader extends StatelessWidget {
                 ? null
                 : [MornyeActionCapsule(children: toolbarActions)],
             actionsPadding: EdgeInsetsDirectional.only(
-              end: isDesktopPlatform ? 8 : 12,
+              end: isDesktopPlatform ? 8 : mornyeBarEdge,
             ),
             // The desktop hero already displays the artist's name.
             title: isDesktopPlatform
