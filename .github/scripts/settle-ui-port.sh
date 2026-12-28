@@ -110,19 +110,13 @@ if [ "$errors" != 0 ]; then
   exit 1
 fi
 
-# Drop new upstream Dart files that nothing here uses, as when only a
-# file FetchF removed needed them. Repeat, since one can free another.
-while :; do
-  dropped=0
-  for f in $(git diff --name-only --diff-filter=A "$START" HEAD -- 'lib/*.dart'; git ls-files --others --exclude-standard -- 'lib/*.dart'); do
-    [ -f "$f" ] || continue
-    name=$(basename "$f")
-    if ! grep -rqE "package:mornye/${f#lib/}|['/]$name'" lib --include='*.dart' --exclude="$name"; then
-      git rm --quiet -f -- "$f" 2>/dev/null || rm -f -- "$f"
-      dropped=$((dropped + 1))
-    fi
-  done
-  [ "$dropped" = 0 ] && break
+# Drop new upstream Dart files the app never reaches from lib/main.dart,
+# as when only screens FetchF removed use them, even when they use each
+# other.
+for f in $(python3 .github/scripts/unreached-dart.py); do
+  if ! git cat-file -e "$START:$f" 2>/dev/null; then
+    git rm --quiet -f -- "$f" 2>/dev/null || rm -f -- "$f"
+  fi
 done
 
 git add -A lib third_party assets 2>/dev/null || true
