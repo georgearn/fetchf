@@ -265,8 +265,14 @@ class _TrackItemWithStatus extends ConsumerWidget {
                   held: true,
                   hasLocalPlaybackCandidate: isInHistory || isInLocalLibrary,
                 ),
-            splashColor: colorScheme.primary.withValues(alpha: 0.12),
-            highlightColor: colorScheme.primary.withValues(alpha: 0.08),
+            splashColor: rowSplash(
+              context,
+              colorScheme.primary.withValues(alpha: 0.12),
+            ),
+            highlightColor: rowHighlight(
+              context,
+              colorScheme.primary.withValues(alpha: 0.08),
+            ),
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(
                 12,
@@ -499,8 +505,14 @@ class _CollectionItemWidget extends StatelessWidget {
       children: [
         InkWell(
           onTap: onTap,
-          splashColor: colorScheme.primary.withValues(alpha: 0.12),
-          highlightColor: colorScheme.primary.withValues(alpha: 0.08),
+          splashColor: rowSplash(
+            context,
+            colorScheme.primary.withValues(alpha: 0.12),
+          ),
+          highlightColor: rowHighlight(
+            context,
+            colorScheme.primary.withValues(alpha: 0.08),
+          ),
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: 12,
