@@ -27,7 +27,11 @@ class MornyeArtistSurface extends StatefulWidget {
     required this.child,
     this.logoSource,
     this.neutralActions = false,
+    this.tintsShell = true,
   });
+
+  /// Whether the navigation around the page takes its tint and artwork too.
+  final bool tintsShell;
 
   final String? imageSource;
   final String? logoSource;
@@ -161,8 +165,11 @@ class _MornyeArtistSurfaceState extends State<MornyeArtistSurface> {
           owner: this,
           route: route,
           brightness: Brightness.dark,
-          surface: surface,
-          backdrop: isDesktopPlatform && !widget.neutralActions ? source : null,
+          surface: widget.tintsShell ? surface : null,
+          backdrop:
+              isDesktopPlatform && !widget.neutralActions && widget.tintsShell
+              ? source
+              : null,
         );
       }
       Widget finish(BuildContext context) {
