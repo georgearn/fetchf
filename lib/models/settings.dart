@@ -491,6 +491,9 @@ class AppSettings {
   final bool autoHideLyricsControlsWithAccessibility;
   // Material: idle lyrics shrink the player to a slim bar, not hide it.
   final bool compactPlayer;
+
+  /// The microphone beside the lyrics, where songs can be taken apart.
+  final bool songMixer;
   final bool isFirstLaunch;
   final bool checkForUpdates;
   final String updateChannel;
@@ -912,6 +915,7 @@ class AppSettings {
     this.autoHideLyricsControls = true,
     this.autoHideLyricsControlsWithAccessibility = false,
     this.compactPlayer = false,
+    this.songMixer = true,
     this.isFirstLaunch = true,
     this.checkForUpdates = true,
     this.updateChannel = 'stable',
@@ -1172,6 +1176,7 @@ class AppSettings {
     bool? autoHideLyricsControls,
     bool? autoHideLyricsControlsWithAccessibility,
     bool? compactPlayer,
+    bool? songMixer,
     bool? isFirstLaunch,
     bool? checkForUpdates,
     String? updateChannel,
@@ -1415,6 +1420,7 @@ class AppSettings {
           autoHideLyricsControlsWithAccessibility ??
           this.autoHideLyricsControlsWithAccessibility,
       compactPlayer: compactPlayer ?? this.compactPlayer,
+      songMixer: songMixer ?? this.songMixer,
       isFirstLaunch: isFirstLaunch ?? this.isFirstLaunch,
       checkForUpdates: checkForUpdates ?? this.checkForUpdates,
       updateChannel: updateChannel ?? this.updateChannel,
