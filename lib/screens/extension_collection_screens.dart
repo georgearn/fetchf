@@ -816,6 +816,7 @@ class ExtensionArtistScreen extends ConsumerStatefulWidget {
 class _ExtensionArtistScreenState extends ConsumerState<ExtensionArtistScreen>
     with _RouteSettled<ExtensionArtistScreen> {
   List<ArtistAlbum>? _albums;
+  List<ArtistAlbum>? _releases;
   List<Track>? _topTracks;
   String? _headerImageUrl;
   String? _headerVideoUrl;
@@ -862,6 +863,11 @@ class _ExtensionArtistScreenState extends ConsumerState<ExtensionArtistScreen>
               .toList() ??
           [];
 
+      final releases = [
+        for (final release in result['releases'] as List<dynamic>? ?? const [])
+          _parseAlbum(release as Map<String, dynamic>),
+      ];
+
       final topTracksList = result['top_tracks'] as List<dynamic>?;
       List<Track>? topTracks;
       if (topTracksList != null && topTracksList.isNotEmpty) {
@@ -886,6 +892,7 @@ class _ExtensionArtistScreenState extends ConsumerState<ExtensionArtistScreen>
 
       setState(() {
         _albums = albums;
+        _releases = releases.isEmpty ? null : releases;
         _topTracks = topTracks;
         _headerImageUrl = headerImage;
         _headerVideoUrl = headerVideo;
@@ -904,6 +911,7 @@ class _ExtensionArtistScreenState extends ConsumerState<ExtensionArtistScreen>
         if (saved != null && saved.artistId == widget.artistId) {
           _saved = saved;
           _albums = saved.albums;
+          _releases = saved.releases;
           _topTracks = saved.topTracks;
           _headerImageUrl = saved.headerImageUrl;
           _headerLogoUrl = saved.headerLogoUrl;
@@ -974,7 +982,7 @@ class _ExtensionArtistScreenState extends ConsumerState<ExtensionArtistScreen>
         albumsNext: _albumsNext,
         monthlyListeners: _monthlyListeners,
         albums: _albums,
-        releases: _saved?.releases,
+        releases: _releases,
         topTracks: _topTracks,
         extensionId: widget.extensionId, // Skip Spotify/Deezer fetch
         savedCopy: _saved != null,
