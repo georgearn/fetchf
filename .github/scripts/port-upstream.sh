@@ -107,6 +107,31 @@ port_ui() {
   done < <(git diff --name-status -M "$c^" "$c" -- "${ui_paths[@]}" | awk -F'\t' '{print substr($1,1,1) "\t" $2 "\t" $3}')
 }
 
+# When only rust_backend/Cargo.toml stops commit $1, the clash is
+# usually the [workspace] lines FetchF trimmed, or a crate it removed.
+# Apply the rest, and the Cargo.toml hunks that fit FetchF's workspace.
+cargo_notes=()
+port_with_trimmed_cargo() {
+  local c=$1 failing left
+  failing=$( (git diff --name-only --diff-filter=U; grep -oE 'error: [^:]+: patch does not apply' "$tmp/apply.err" \
+    | sed -E 's/error: (.*): patch does not apply/\1/') | sort -u | sed '/^$/d' || true)
+  [ "$failing" = "rust_backend/Cargo.toml" ] || return 1
+  git reset --quiet --hard HEAD
+  git diff --binary "$c^" "$c" -- "${paths[@]}" ':!rust_backend/Cargo.toml' > "$tmp/rest.patch"
+  if [ -s "$tmp/rest.patch" ] && ! git apply --3way --index "$tmp/rest.patch" 2>> "$tmp/apply.err"; then
+    return 1
+  fi
+  git diff "$c^" "$c" -- rust_backend/Cargo.toml > "$tmp/cargo.patch"
+  python3 .github/scripts/trim-cargo-patch.py "$tmp/cargo.patch" > "$tmp/cargo-trimmed.patch" 2> "$tmp/cargo-left.txt"
+  if [ -s "$tmp/cargo-trimmed.patch" ] && ! git apply --index --recount "$tmp/cargo-trimmed.patch" 2>> "$tmp/apply.err"; then
+    git reset --quiet --hard HEAD
+    return 1
+  fi
+  left=$(paste -sd',' "$tmp/cargo-left.txt" | sed 's/,/, /g')
+  if [ -n "$left" ]; then cargo_notes+=("- \`${c:0:9}\` left out of \`rust_backend/Cargo.toml\`: $left"); fi
+  return 0
+}
+
 mapfile -t commits < <(git rev-list --reverse --topo-order --no-merges \
   "$base..$head" -- "${paths[@]}" "${ui_paths[@]}")
 
@@ -121,7 +146,8 @@ for c in "${commits[@]}"; do
   fi
 
   git diff --binary "$c^" "$c" -- "${paths[@]}" > "$tmp/port.patch"
-  if [ -s "$tmp/port.patch" ] && ! git apply --3way --index "$tmp/port.patch" 2> "$tmp/apply.err"; then
+  if [ -s "$tmp/port.patch" ] && ! git apply --3way --index "$tmp/port.patch" 2> "$tmp/apply.err" \
+      && ! port_with_trimmed_cargo "$c"; then
     files=$(git diff --name-only --diff-filter=U; grep -oE 'error: [^:]+: patch does not apply' "$tmp/apply.err" \
       | sed -E 's/error: (.*): patch does not apply/\1/' || true)
     {
@@ -181,6 +207,10 @@ if git diff --quiet "$start" HEAD -- "${ui_paths[@]}"; then :; else ui=true; fi
   if [ "${#removed[@]}" -gt 0 ]; then
     echo; echo "### Look changes in files FetchF removed"
     printf '%s\n' "${removed[@]}" | sort -u | paste -sd' ' -
+  fi
+  if [ "${#cargo_notes[@]}" -gt 0 ]; then
+    echo; echo "### Rust workspace parts FetchF doesn't have"
+    printf '%s\n' "${cargo_notes[@]}"
   fi
   if [ "${#kept[@]}" -gt 0 ]; then
     echo; echo "### FetchF's own versions kept"
