@@ -27,11 +27,7 @@ class MornyeArtistSurface extends StatefulWidget {
     required this.child,
     this.logoSource,
     this.neutralActions = false,
-    this.tintsShell = true,
   });
-
-  /// Whether the navigation around the page takes its tint and artwork too.
-  final bool tintsShell;
 
   final String? imageSource;
   final String? logoSource;
@@ -165,11 +161,8 @@ class _MornyeArtistSurfaceState extends State<MornyeArtistSurface> {
           owner: this,
           route: route,
           brightness: Brightness.dark,
-          surface: widget.tintsShell ? surface : null,
-          backdrop:
-              isDesktopPlatform && !widget.neutralActions && widget.tintsShell
-              ? source
-              : null,
+          surface: surface,
+          backdrop: isDesktopPlatform && !widget.neutralActions ? source : null,
         );
       }
       Widget finish(BuildContext context) {
@@ -325,9 +318,7 @@ class MornyeArtistHeader extends StatelessWidget {
       const AppMotionSpec(Duration(milliseconds: 180), Curves.linear),
     );
     final back = Padding(
-      padding: EdgeInsetsDirectional.only(
-        start: isDesktopPlatform ? 8 : mornyeBarDiscInset,
-      ),
+      padding: EdgeInsetsDirectional.only(start: isDesktopPlatform ? 8 : 12),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
         widthFactor: 1,
@@ -401,7 +392,7 @@ class MornyeArtistHeader extends StatelessWidget {
                 ? null
                 : [MornyeActionCapsule(children: toolbarActions)],
             actionsPadding: EdgeInsetsDirectional.only(
-              end: isDesktopPlatform ? 8 : mornyeBarEdge,
+              end: isDesktopPlatform ? 8 : 12,
             ),
             // The desktop hero already displays the artist's name.
             title: isDesktopPlatform

@@ -12,7 +12,6 @@ import 'package:mornye/widgets/tv_navigation.dart';
 import 'package:mornye/theme/app_tokens.dart';
 import 'package:mornye/theme/cover_palette.dart';
 import 'package:mornye/theme/mornye_theme.dart';
-import 'package:mornye/theme/mornye_touch_ink.dart';
 import 'package:mornye/widgets/app_switch.dart';
 import 'package:mornye/widgets/app_checkbox.dart';
 import 'package:mornye/widgets/app_content_card.dart';
@@ -90,7 +89,6 @@ import 'package:mornye/widgets/loaded_sliver_fade_in.dart';
 import 'package:mornye/widgets/audio_quality_badges.dart';
 import 'package:mornye/widgets/cached_cover_image.dart';
 import 'package:mornye/widgets/cover_caption.dart';
-import 'package:mornye/widgets/settled_blur.dart';
 import 'package:mornye/widgets/shelf_tile_ink.dart';
 import 'package:mornye/widgets/extension_icon_image.dart';
 import 'package:mornye/widgets/error_card.dart';
@@ -201,10 +199,6 @@ class _HomeTabState extends ConsumerState<HomeTab>
   String? _searchSelectionAnchor;
 
   double _exploreCardSize(BuildContext context) {
-    // As wide as the covers of a Mornye tablet's own shelves.
-    if (context.isMornye && _homeTabletSize(context)) {
-      return _homeMornyeTabletCoverSize + 12;
-    }
     // Six phone-sized cards across an iPad made the feed look like a desktop
     // page zoomed out. A higher tablet cap gives roughly five generous cards
     // in portrait while leaving all phone sizes unchanged. A desktop pane is
@@ -1610,7 +1604,7 @@ class _HomeTabState extends ConsumerState<HomeTab>
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
-          context.adaptiveIcon(Icons.extension_outlined),
+          Icons.extension_outlined,
           size: 56,
           color: colorScheme.onSurfaceVariant,
         ),

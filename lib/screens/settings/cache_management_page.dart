@@ -237,7 +237,6 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
     String? successMessage,
   }) async {
     if (_isBusy || !mounted) return;
-    final sizes = ref.read(cacheOverviewProvider.notifier);
     setState(() => _busyAction = actionKey);
 
     try {
@@ -253,7 +252,6 @@ class _CacheManagementPageState extends ConsumerState<CacheManagementPage> {
         content: Text(context.l10n.snackbarError(context.friendlyError(e))),
       );
     } finally {
-      sizes.filesChanged();
       if (mounted) {
         setState(() => _busyAction = null);
         await _refreshOverview();

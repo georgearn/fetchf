@@ -23,7 +23,6 @@ class MornyeSegmentedControl extends ConsumerWidget {
     required this.onChanged,
     this.samplesBackdrop = true,
     this.compact = false,
-    this.shrinksLabels = false,
   });
 
   final List<String> labels;
@@ -35,9 +34,6 @@ class MornyeSegmentedControl extends ConsumerWidget {
 
   /// A pointer-sized control for a desktop toolbar, 36 tall.
   final bool compact;
-
-  /// Makes labels wider than their segment smaller instead of cutting them.
-  final bool shrinksLabels;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -82,22 +78,17 @@ class MornyeSegmentedControl extends ConsumerWidget {
               selectedIndex: selectedIndex,
               onChanged: onChanged,
               padding: EdgeInsets.all(compact ? 3 : 4),
-              itemBuilder: (context, index, selected) {
-                final label = Text(
+              itemBuilder: (context, index, selected) => Center(
+                child: Text(
                   labels[index],
                   maxLines: 1,
-                  overflow: shrinksLabels ? null : TextOverflow.ellipsis,
+                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurface,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                   ),
-                );
-                if (!shrinksLabels) return Center(child: label);
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 7),
-                  child: FittedBox(fit: BoxFit.scaleDown, child: label),
-                );
-              },
+                ),
+              ),
             ),
           ),
         ),

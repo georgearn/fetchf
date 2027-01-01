@@ -102,49 +102,6 @@ class SpringCurve extends Curve {
       _simulation.x(t * duration.inMicroseconds / 1e6);
 }
 
-/// Follow the control points of [source] even when a finger moves by less
-/// than Flutter's default time tolerance. Rounding the time and then easing
-/// again can otherwise hold a moving card in place for a frame.
-///
-/// An [inverse] is only defined for curves that rise monotonically.
-class MotionCubic extends Curve {
-  const MotionCubic(this.source, {this.inverse = false});
-
-  final Curve source;
-  final bool inverse;
-
-  static double _point(double t, double first, double second) {
-    final rest = 1 - t;
-    return t * (3 * rest * (rest * first + t * second) + t * t);
-  }
-
-  @override
-  double transformInternal(double t) {
-    final curve = source;
-    if (curve is! Cubic) {
-      return inverse ? curveTimeFor(curve, t) : curve.transform(t);
-    }
-    // Both axes of the page curves are monotone. Swap them to find the
-    // gesture time directly, with no second search over an eased value.
-    final x1 = inverse ? curve.b : curve.a;
-    final x2 = inverse ? curve.d : curve.c;
-    var low = 0.0;
-    var high = 1.0;
-    for (var i = 0; i < 24; i++) {
-      final mid = (low + high) / 2;
-      if (_point(mid, x1, x2) < t) {
-        low = mid;
-      } else {
-        high = mid;
-      }
-    }
-    final at = (low + high) / 2;
-    return inverse
-        ? _point(at, curve.a, curve.c)
-        : _point(at, curve.b, curve.d);
-  }
-}
-
 /// The time at which [curve], which must only rise, reaches [value].
 double curveTimeFor(Curve curve, double value) {
   if (value <= 0) return 0;
@@ -320,8 +277,6 @@ abstract final class MornyeMotion {
   static final SpringDescription _snappySpring = _spring(350, 0.15);
   static final SpringDescription _carrySpring = _spring(480, 0.15);
   static final SpringDescription _landingSpring = _spring(500, 0.22);
-  static final SpringDescription _replaceSpring = _spring(480, 0.38);
-  static final SpringDescription _stepForwardSpring = _spring(560, 0.35);
   static final SpringDescription _glassPressSpring = _spring(300, 0.25);
   static final SpringDescription _glassMorphSpring = _spring(480, 0.22);
   static final SpringDescription _effectsFastSpring = _spring(150);
@@ -380,8 +335,6 @@ abstract final class MornyeMotion {
   static final AppMotionSpec _standard = _spec(_standardSpring);
   static final AppMotionSpec _slow = _spec(_slowSpring);
   static final AppMotionSpec _snappy = _spec(_snappySpring);
-  static final AppMotionSpec _replace = _spec(_replaceSpring);
-  static final AppMotionSpec _stepForward = _spec(_stepForwardSpring);
   static final AppMotionSpec _glassPress = _spec(_glassPressSpring);
   static final AppMotionSpec _glassMorph = _spec(_glassMorphSpring);
   static final AppMotionSpec _effectsFast = _spec(_effectsFastSpring);
@@ -392,15 +345,6 @@ abstract final class MornyeMotion {
   static AppMotionSpec get standard => _standard.paced;
   static AppMotionSpec get slow => _slow.paced;
   static AppMotionSpec get snappy => _snappy.paced;
-
-  /// A glyph that grows in where another was, with a clear bounce, fitted
-  /// to the reference app: play turning to pause, a star filling.
-  static AppMotionSpec get replace => _replace.paced;
-
-  /// The player's cover coming forward as the music starts: a few points
-  /// past its size, and back. It goes back on [slow] as the music stops.
-  static AppMotionSpec get stepForward => _stepForward.paced;
-
   static AppMotionSpec get glassPress => _glassPress.paced;
   static AppMotionSpec get glassMorph => _glassMorph.paced;
   static AppMotionSpec get effectsFast => _effectsFast.paced;

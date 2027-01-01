@@ -12,7 +12,6 @@ import 'package:mornye/widgets/settings_form.dart'
 import 'package:mornye/widgets/expressive_button.dart';
 import 'package:mornye/widgets/metadata_text_field.dart';
 import 'package:mornye/widgets/settings_group.dart';
-import 'package:mornye/widgets/transition_tap_guard.dart';
 
 /// Grouped option list used by the metadata editor pickers.
 class MetadataEditorOptions extends StatelessWidget {
@@ -147,9 +146,8 @@ class MetadataEditorSwitchField extends StatelessWidget {
         ),
       );
     }
-    final last = context.isMornye && MetadataLastField.of(context);
     return Padding(
-      padding: EdgeInsets.only(bottom: last ? 0 : 14),
+      padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         children: [
           Material(
@@ -161,7 +159,7 @@ class MetadataEditorSwitchField extends StatelessWidget {
               value: value,
               onChanged: onChanged,
               contentPadding: EdgeInsets.symmetric(
-                horizontal: context.isMornye ? 0 : 16,
+                horizontal: context.isMornye ? 4 : 16,
               ),
               title: Text(label, style: Theme.of(context).textTheme.bodyLarge),
               subtitle: Text(
@@ -172,7 +170,7 @@ class MetadataEditorSwitchField extends StatelessWidget {
               ),
             ),
           ),
-          if (context.isMornye && !last) const Divider(height: 0.5),
+          if (context.isMornye) const Divider(height: 0.5),
         ],
       ),
     );
@@ -257,24 +255,25 @@ class MetadataEditorSelectionField extends StatelessWidget {
       );
     }
     if (context.isMornye) {
-      final last = MetadataLastField.of(context);
       return Padding(
-        padding: EdgeInsets.only(bottom: last ? 0 : 14),
+        padding: const EdgeInsets.only(bottom: 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              label,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
+              child: Text(
+                label,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+              ),
             ),
             CupertinoButton(
               color: metadataEditorFieldFill(context, cs),
               disabledColor: Colors.transparent,
               borderRadius: BorderRadius.circular(16),
-              padding: const EdgeInsets.only(top: 6, bottom: 12),
-              minimumSize: Size.zero,
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
               onPressed: enabled ? onTap : null,
               child: Row(
                 children: [
@@ -297,7 +296,7 @@ class MetadataEditorSelectionField extends StatelessWidget {
                 ],
               ),
             ),
-            if (!last) const Divider(height: 0.5),
+            const Divider(height: 0.5),
           ],
         ),
       );
@@ -382,7 +381,7 @@ class _OpenerBox extends StatelessWidget {
                 duration: turn.duration,
                 curve: turn.curve,
                 child: Icon(
-                  context.adaptiveIcon(Icons.expand_more_rounded),
+                  Icons.expand_more_rounded,
                   color: enabled ? cs.onSurfaceVariant : cs.outline,
                 ),
               ),
@@ -501,15 +500,11 @@ class MetadataEditorSectionCard extends StatelessWidget {
     );
 
     final Widget header = collapsible
-        ? Semantics(
-            button: true,
-            expanded: expanded,
-            child: InkWell(
-              onTap: onHeaderTap,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(inset, 16, inset, 16),
-                child: headerRow,
-              ),
+        ? InkWell(
+            onTap: onHeaderTap,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(inset, 16, inset, 16),
+              child: headerRow,
             ),
           )
         : Padding(
@@ -521,28 +516,25 @@ class MetadataEditorSectionCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         header,
-        _fields(
-          unfold,
-          children.isEmpty
-              ? null
-              : Padding(
-                  padding: EdgeInsets.fromLTRB(inset, 0, inset, 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: context.isMornye
-                        ? [
-                            for (final (index, child) in children.indexed)
-                              MetadataLastField(
-                                last: index == children.length - 1,
-                                child: child,
-                              ),
-                          ]
-                        : children,
-                  ),
-                ),
-        ),
+        if (children.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.fromLTRB(inset, 0, inset, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: children,
+            ),
+          ),
       ],
     );
+    // A zero-length AnimatedSize re-dirties itself during layout.
+    final content = unfold.duration == Duration.zero
+        ? column
+        : AnimatedSize(
+            duration: unfold.duration,
+            curve: unfold.curve,
+            alignment: Alignment.topCenter,
+            child: column,
+          );
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: context.isMornye
@@ -554,7 +546,7 @@ class MetadataEditorSectionCard extends StatelessWidget {
                 data: DividerTheme.of(
                   context,
                 ).copyWith(color: MornyeTheme.metadataDividerColor(context)),
-                child: column,
+                child: content,
               ),
             )
           : AppContentCard(
@@ -563,7 +555,7 @@ class MetadataEditorSectionCard extends StatelessWidget {
               color: settingsGroupColor(context),
               shape: _sectionCardShape(cs),
               clipBehavior: Clip.antiAlias,
-              child: column,
+              child: content,
             ),
     );
   }
@@ -588,14 +580,17 @@ class MetadataEditorSectionCard extends StatelessWidget {
     );
     final collapsible = onHeaderTap != null;
     final Widget header = collapsible && boxed
-        ? Semantics(
-            button: true,
-            expanded: expanded,
-            child: _OpenerBox(
-              colorScheme: cs,
-              text: title,
-              onTap: onHeaderTap,
-              open: expanded,
+        ? Padding(
+            padding: EdgeInsets.only(bottom: expanded ? tokens.gapMd : 0),
+            child: Semantics(
+              button: true,
+              expanded: expanded,
+              child: _OpenerBox(
+                colorScheme: cs,
+                text: title,
+                onTap: onHeaderTap,
+                open: expanded,
+              ),
             ),
           )
         : collapsible
@@ -617,7 +612,7 @@ class MetadataEditorSectionCard extends StatelessWidget {
                         duration: turn.duration,
                         curve: turn.curve,
                         child: Icon(
-                          context.adaptiveIcon(Icons.expand_more),
+                          Icons.expand_more,
                           size: 22,
                           color: cs.onSurfaceVariant,
                         ),
@@ -634,118 +629,19 @@ class MetadataEditorSectionCard extends StatelessWidget {
           );
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        header,
-        _fields(
-          unfold,
-          children.isEmpty
-              ? null
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (collapsible && boxed) SizedBox(height: tokens.gapMd),
-                    ...children,
-                  ],
-                ),
-        ),
-      ],
+      children: [header, ...children],
     );
     return Padding(
       // The fields keep 14 below each; a section starts 32 under the last.
       padding: EdgeInsets.only(top: collapsible && !boxed ? 4 : 18),
-      child: column,
-    );
-  }
-
-  Widget _fields(AppMotionSpec motion, Widget? child) {
-    // Keep animating changes inside an open section, such as the arrival
-    // of the search results. The fold itself only moves the clipping edge.
-    final fields = child == null || motion.duration == Duration.zero
-        ? child
-        : AnimatedSize(
-            duration: motion.duration,
-            curve: motion.curve,
-            alignment: Alignment.topCenter,
-            child: child,
-          );
-    if (onHeaderTap == null) return fields ?? const SizedBox.shrink();
-    return _FieldFold(motion: motion, child: fields);
-  }
-}
-
-/// A closing section keeps its fields under the moving edge. Tapping the
-/// header again uncovers the very same fields, including the text selection.
-class _FieldFold extends StatefulWidget {
-  const _FieldFold({required this.motion, required this.child});
-
-  final AppMotionSpec motion;
-  final Widget? child;
-
-  @override
-  State<_FieldFold> createState() => _FieldFoldState();
-}
-
-class _FieldFoldState extends State<_FieldFold>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _height;
-  Widget? _leaving;
-
-  @override
-  void initState() {
-    super.initState();
-    _height = AnimationController(
-      vsync: this,
-      value: widget.child == null ? 0 : 1,
-    )..addStatusListener(_settled);
-  }
-
-  void _settled(AnimationStatus status) {
-    if (status.isDismissed && _leaving != null) {
-      setState(() => _leaving = null);
-    }
-  }
-
-  @override
-  void didUpdateWidget(_FieldFold oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    final motion = widget.motion;
-    final open = widget.child != null;
-    if (motion.duration == Duration.zero) {
-      _leaving = null;
-      _height.value = open ? 1 : 0;
-    } else if (open && oldWidget.child == null) {
-      _leaving = null;
-      _height.animateTo(1, duration: motion.duration, curve: motion.curve);
-    } else if (!open && oldWidget.child != null) {
-      _leaving = oldWidget.child;
-      _height.animateBack(0, duration: motion.duration, curve: motion.curve);
-    }
-  }
-
-  @override
-  void dispose() {
-    _height.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final fields = widget.child ?? _leaving;
-    if (fields == null) return const SizedBox.shrink();
-    final closing = widget.child == null;
-    return SizeTransition(
-      sizeFactor: _height,
-      alignment: Alignment.topCenter,
-      child: ExcludeSemantics(
-        excluding: closing,
-        child: ExcludeFocus(
-          excluding: closing,
-          child: TransitionTapGuard(
-            ignoring: closing,
-            child: RepaintBoundary(child: fields),
-          ),
-        ),
-      ),
+      child: unfold.duration == Duration.zero
+          ? column
+          : AnimatedSize(
+              duration: unfold.duration,
+              curve: unfold.curve,
+              alignment: Alignment.topCenter,
+              child: column,
+            ),
     );
   }
 }

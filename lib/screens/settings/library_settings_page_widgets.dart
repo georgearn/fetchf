@@ -2,7 +2,6 @@ part of 'library_settings_page.dart';
 
 class _LibrarySourceSettingsItem extends StatelessWidget {
   final LocalLibrarySource source;
-  final LibraryFolderCounts? counts;
 
   /// Whether [source] is a paired computer or phone over Mornye Link.
   final bool link;
@@ -23,7 +22,6 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
 
   const _LibrarySourceSettingsItem({
     required this.source,
-    required this.counts,
     this.link = false,
     required this.failures,
     required this.isScanning,
@@ -206,16 +204,11 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
         ? context.l10n.notifLibraryScanFailed
         : context.l10n.librarySourceOnline;
     final pathLine = source.displayName == title ? null : source.displayName;
-    final scanned = counts?.scanned ?? source.trackCount;
-    final downloaded = counts?.downloaded ?? 0;
-    final lastScan = context.l10n.libraryLastScanned(_lastScanned(context));
     final details = [
       status,
-      if (counts == null && !isScanning) context.l10n.libraryFilterLocal,
-      context.l10n.tracksCount(scanned + downloaded),
-      if (downloaded == 0) lastScan,
+      context.l10n.tracksCount(source.trackCount),
+      context.l10n.libraryLastScanned(_lastScanned(context)),
     ].join(' · ');
-    late final number = NumberFormat.decimalPattern(context.l10n.localeName);
 
     return SettingsDimmed(
       enabled: enabled,
@@ -237,11 +230,6 @@ class _LibrarySourceSettingsItem extends StatelessWidget {
         subtitle: [
           ?pathLine,
           details,
-          if (downloaded > 0) ...[
-            '${context.l10n.libraryFilterLocal} ${number.format(scanned)} · '
-                '${context.l10n.libraryFilterDownloaded} ${number.format(downloaded)}',
-            lastScan,
-          ],
           if (!isScanning && source.lastScanError?.trim().isNotEmpty == true)
             context.friendlyError(source.lastScanError!)
           else if (!isScanning && failures != null)
@@ -332,7 +320,7 @@ class _AnimatedScanCount extends StatelessWidget {
 
 class _LibraryHeroCard extends StatelessWidget {
   final int itemCount;
-  final String countSource;
+  final int excludedDownloadedCount;
   final bool isScanning;
   final bool scanIsFinalizing;
   final bool scanIsPaused;
@@ -344,7 +332,7 @@ class _LibraryHeroCard extends StatelessWidget {
 
   const _LibraryHeroCard({
     required this.itemCount,
-    required this.countSource,
+    required this.excludedDownloadedCount,
     required this.isScanning,
     required this.scanIsFinalizing,
     required this.scanIsPaused,
@@ -408,18 +396,26 @@ class _LibraryHeroCard extends StatelessWidget {
     final note = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    final unit = isScanning
+        ? context.l10n.libraryFilesUnit(scannedFiles)
+        : context.l10n.libraryTracksUnit(displayCount);
     final file = scanCurrentFile?.trim() ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          isScanning
-              ? '$displayCount ${context.l10n.libraryFilesUnit(scannedFiles)}'
-              : '$countSource · ${context.l10n.tracksCount(displayCount)}',
+          '$displayCount $unit',
           style: theme.textTheme.bodyLarge?.copyWith(
             fontWeight: FontWeight.w600,
           ),
         ),
+        if (!isScanning && excludedDownloadedCount > 0)
+          Text(
+            context.l10n.libraryDownloadsHistoryExcluded(
+              excludedDownloadedCount,
+            ),
+            style: note,
+          ),
         if (isScanning) ...[
           const SizedBox(height: 6),
           AppProgressIndicator.linear(
@@ -459,7 +455,9 @@ class _LibraryHeroCard extends StatelessWidget {
         (scanIsFinalizing ||
             scanTotalFiles <= 0 ||
             (scannedFiles <= 0 && scanProgress <= 0));
-    final displayCount = isScanning ? scannedFiles : itemCount;
+    final displayCount = isScanning
+        ? scannedFiles
+        : itemCount + excludedDownloadedCount;
 
     if (MornyeSettingsForm.of(context)) {
       return _buildForm(
@@ -485,27 +483,6 @@ class _LibraryHeroCard extends StatelessWidget {
       );
     }
 
-    if (context.isMornye) {
-      // A phone or tablet states it in a plain group, as its other settings.
-      return SettingsGroup(
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.tokens.rowPaddingH,
-              vertical: context.tokens.gapMd,
-            ),
-            child: SizedBox(
-              width: double.infinity,
-              child: _summary(
-                context,
-                displayCount: displayCount,
-                indeterminate: showIndeterminateProgress,
-              ),
-            ),
-          ),
-        ],
-      );
-    }
     return Container(
       margin: EdgeInsets.symmetric(
         horizontal: 16 + wideListInset(context),
@@ -637,13 +614,29 @@ class _LibraryHeroCard extends StatelessWidget {
                 Text(
                   isScanning
                       ? context.l10n.libraryFilesUnit(scannedFiles)
-                      : '${context.l10n.libraryTracksUnit(displayCount)} · $countSource',
+                      : context.l10n.libraryTracksUnit(displayCount),
                   style: TextStyle(
                     fontSize: 16,
                     color: colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
+                if (!isScanning && excludedDownloadedCount > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    context.l10n.libraryDownloadsHistoryExcluded(
+                      excludedDownloadedCount,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colorScheme.onSurfaceVariant.withValues(
+                        alpha: 0.8,
+                      ),
+                    ),
+                  ),
+                ],
                 if (isScanning) ...[
                   const SizedBox(height: 16),
                   AppProgressIndicator.linear(

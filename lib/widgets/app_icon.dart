@@ -33,8 +33,8 @@ Widget symbolIconWidget(Widget widget) {
 
 /// [Icon] that draws the Material theme with rounded Material Symbols.
 ///
-/// Mornye draws the Cupertino counterpart ([mornyeIconFor]), so the two
-/// icon families never mix. Icons without a symbol fall back to [icon].
+/// Mornye keeps [icon] unchanged, or its Cupertino counterpart with
+/// [AppIcon.adaptive]. Icons without a symbol fall back to [icon].
 class AppIcon extends StatelessWidget {
   const AppIcon(
     this.icon, {
@@ -45,28 +45,19 @@ class AppIcon extends StatelessWidget {
     this.semanticLabel,
     this.shadows,
     this.textDirection,
-  });
+  }) : _adaptive = false;
 
-  /// The same as [AppIcon.new].
+  /// Uses [mornyeIconFor] when the Mornye theme is on.
   const AppIcon.adaptive(
-    IconData? icon, {
-    Key? key,
-    double? size,
-    Color? color,
-    double? fill,
-    String? semanticLabel,
-    List<Shadow>? shadows,
-    TextDirection? textDirection,
-  }) : this(
-         icon,
-         key: key,
-         size: size,
-         color: color,
-         fill: fill,
-         semanticLabel: semanticLabel,
-         shadows: shadows,
-         textDirection: textDirection,
-       );
+    this.icon, {
+    super.key,
+    this.size,
+    this.color,
+    this.fill,
+    this.semanticLabel,
+    this.shadows,
+    this.textDirection,
+  }) : _adaptive = true;
 
   final IconData? icon;
   final double? size;
@@ -77,13 +68,14 @@ class AppIcon extends StatelessWidget {
   final String? semanticLabel;
   final List<Shadow>? shadows;
   final TextDirection? textDirection;
+  final bool _adaptive;
 
   @override
   Widget build(BuildContext context) {
     final icon = this.icon;
     if (context.isMornye) {
       return Icon(
-        icon == null ? null : mornyeIconFor(icon),
+        _adaptive && icon != null ? mornyeIconFor(icon) : icon,
         size: size,
         color: color,
         semanticLabel: semanticLabel,

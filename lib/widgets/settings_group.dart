@@ -2104,13 +2104,13 @@ class SettingsSegmentedRow extends StatelessWidget {
                 SettingsSegmentOption(value: key, label: value),
             ],
           );
-    // A computer sets the choice at the row's end, beside its title, unless
-    // the window is narrow.
+    // A computer sets the choice at the row's end, beside its title.
+    final beside = MornyeSettingsTheme.desktopList(context);
     final control = IgnorePointer(
       ignoring: !enabled,
       child: ExcludeSemantics(excluding: !enabled, child: choice),
     );
-    Widget row(bool beside) => Opacity(
+    final content = Opacity(
       opacity: enabled ? 1 : 0.5,
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -2176,11 +2176,6 @@ class SettingsSegmentedRow extends StatelessWidget {
         ),
       ),
     );
-    final content = MornyeSettingsTheme.desktopList(context)
-        ? LayoutBuilder(
-            builder: (context, constraints) => row(constraints.maxWidth >= 560),
-          )
-        : row(false);
     return SettingsSearchTarget(
       label: title,
       child: Column(

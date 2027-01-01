@@ -270,11 +270,6 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
       _albums = widget.albums == null
           ? null
           : sortArtistAlbumsNewestFirst(widget.albums!);
-      _releases = switch (widget.releases) {
-        final releases? => sortArtistAlbumsNewestFirst(releases),
-        null => null,
-      };
-      _savedCopy = widget.savedCopy;
       _topTracks = widget.topTracks;
       _headerImageUrl = widget.headerImageUrl;
       _headerVideoUrl = widget.headerVideoUrl;
@@ -282,12 +277,9 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
       _albumsNext = widget.albumsNext;
       _monthlyListeners = widget.monthlyListeners;
 
-      // An artist can have albums and no popular songs; asking again would
-      // only hide the albums for a moment.
-      if (_albums == null || _albums!.isEmpty) {
+      if ((_albums == null || _albums!.isEmpty) ||
+          (_topTracks == null || _topTracks!.isEmpty)) {
         _fetchDiscography();
-      } else {
-        _saveSnapshot();
       }
       return;
     }
@@ -296,10 +288,7 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
 
     if (widget.albums != null) {
       _albums = sortArtistAlbumsNewestFirst(widget.albums!);
-      _releases = switch (widget.releases) {
-        final releases? => sortArtistAlbumsNewestFirst(releases),
-        null => null,
-      };
+      _releases = widget.releases;
       _savedCopy = widget.savedCopy;
       _topTracks = widget.topTracks;
       _headerImageUrl = widget.headerImageUrl;
@@ -1075,24 +1064,14 @@ class _ArtistScreenState extends ConsumerState<ArtistScreen>
     final providerId = _directMetadataProviderId();
     final imageUrl =
         _headerImageUrl ?? widget.headerImageUrl ?? widget.coverUrl;
-    final artistId = _metadataResourceId(providerId ?? '');
-    final collections = ref.read(libraryCollectionsProvider.notifier);
-    final state = ref.read(libraryCollectionsProvider);
-    // A star given in the Library stands for this artist too.
-    final byName = state.favoriteArtistByName(widget.artistName);
-    if (byName != null) await collections.removeFavoriteArtist(byName.key);
-    final starred = state.isFavoriteArtist(
-      artistId: artistId,
-      providerId: providerId,
-    );
-    final added = byName != null && !starred
-        ? false
-        : await collections.toggleFavoriteArtist(
-            artistId: artistId,
-            providerId: providerId,
-            name: widget.artistName,
-            imageUrl: imageUrl,
-          );
+    final added = await ref
+        .read(libraryCollectionsProvider.notifier)
+        .toggleFavoriteArtist(
+          artistId: _metadataResourceId(providerId ?? ''),
+          providerId: providerId,
+          name: widget.artistName,
+          imageUrl: imageUrl,
+        );
     if (!context.mounted) return;
     showAppSnackBar(
       context,

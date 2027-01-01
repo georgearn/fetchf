@@ -27,10 +27,6 @@ import 'package:mornye/widgets/settings_group.dart'
 // Every dialog caller can reach the prompt sheet and its progress block.
 export 'package:mornye/widgets/prompt_sheet.dart';
 
-/// A Mornye dialog holds words to read, so the page behind it is only a hint
-/// of color, never letters.
-const double _mornyeTint = 0.92;
-
 /// Dialog presentation follows the selected design, including on Android.
 Future<T?> showAppDialog<T>({
   required BuildContext context,
@@ -165,8 +161,6 @@ class AppDialogSurface extends StatelessWidget {
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: mornye
             ? MornyeGlassPanel.overlay(
-                refracts: false,
-                tintOpacity: _mornyeTint,
                 child: SingleChildScrollView(child: child),
               )
             : child,
@@ -409,8 +403,6 @@ class AppAlertDialog extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 320),
         child: MornyeGlassPanel.overlay(
-          refracts: false,
-          tintOpacity: _mornyeTint,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(

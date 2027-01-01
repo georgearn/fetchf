@@ -19353,5 +19353,738 @@
   "verificationTitle": "Finish in your browser",
   "@verificationTitle": {
     "description": "Title while the app waits for a page of an extension that is open in the browser"
+  },
+  "appearanceBlackAndWhite": "Black and white",
+  "@appearanceBlackAndWhite": {
+    "description": "Accessibility label of the accent swatch that gives a theme without color"
+  },
+  "appearanceColorCode": "Color code",
+  "@appearanceColorCode": {
+    "description": "Label of the field that takes a color as text, such as #1DB954"
+  },
+  "appearanceColorCodeError": "Write it as #1DB954 or 29, 185, 84",
+  "@appearanceColorCodeError": {
+    "description": "Shown when the text in the color code field is no color; keep both examples as they are"
+  },
+  "appearanceColorHue": "Hue",
+  "@appearanceColorHue": {
+    "description": "Accessibility label of the slider that goes through the colors of the rainbow"
+  },
+  "appearanceColorLightness": "Lightness",
+  "@appearanceColorLightness": {
+    "description": "Accessibility label of the slider from a dark to a light color"
+  },
+  "appearanceColorStrength": "Strength",
+  "@appearanceColorStrength": {
+    "description": "Accessibility label of the slider from a pale to a full color"
+  },
+  "appearanceOwnColor": "Your own color",
+  "@appearanceOwnColor": {
+    "description": "Settings row and first swatch: the accent color the person picked themselves"
+  },
+  "appearancePalette": "Palette",
+  "@appearancePalette": {
+    "description": "Settings row: how the theme's colors grow out of the accent color"
+  },
+  "appearancePaletteCalm": "Calm",
+  "@appearancePaletteCalm": {
+    "description": "Name of a palette, under a small tile; keep it to about ten letters"
+  },
+  "appearancePaletteCalmAbout": "Soft shades of your color",
+  "@appearancePaletteCalmAbout": {
+    "description": "What the Calm palette does with the accent color"
+  },
+  "appearancePaletteExpressive": "Expressive",
+  "@appearancePaletteExpressive": {
+    "description": "Name of a palette, under a small tile; keep it to about ten letters"
+  },
+  "appearancePaletteExpressiveAbout": "Other colors that go with yours",
+  "@appearancePaletteExpressiveAbout": {
+    "description": "What the Expressive palette does with the accent color"
+  },
+  "appearancePaletteFaithful": "Faithful",
+  "@appearancePaletteFaithful": {
+    "description": "Name of the palette that stays close to the picked color, under a small tile; keep it to about ten letters"
+  },
+  "appearancePaletteFaithfulAbout": "As close to your color as possible",
+  "@appearancePaletteFaithfulAbout": {
+    "description": "What the Faithful palette does with the accent color"
+  },
+  "appearancePaletteGray": "Black and white look the same in every palette",
+  "@appearancePaletteGray": {
+    "description": "Shown in place of the palette's description while the theme is black and white"
+  },
+  "appearancePaletteVibrant": "Vibrant",
+  "@appearancePaletteVibrant": {
+    "description": "Name of a palette, under a small tile; keep it to about ten letters"
+  },
+  "appearancePaletteVibrantAbout": "Strong shades of your color",
+  "@appearancePaletteVibrantAbout": {
+    "description": "What the Vibrant palette does with the accent color"
+  },
+  "findLyricsNotFound": "{count, plural, =1{No lyrics found for 1 song.} other{No lyrics found for {count} songs.}}",
+  "@findLyricsNotFound": {
+    "description": "Line in the result of Find lyrics",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "findLyricsProgress": "Looking for lyrics...",
+  "@findLyricsProgress": {
+    "description": "Progress title while lyrics are looked up for the selected songs"
+  },
+  "findLyricsSkipped": "{count, plural, =1{1 song already has lyrics and is skipped.} other{{count} songs already have lyrics and are skipped.}}",
+  "@findLyricsSkipped": {
+    "description": "Line in the confirmation and the result of Find lyrics: songs left alone because they have lyrics",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeFirstAddFolder": "Add a folder",
+  "@homeFirstAddFolder": {
+    "description": "Home without any music: button that picks a music folder for the Library"
+  },
+  "libraryArtistAppearsOn": "Appears On",
+  "@libraryArtistAppearsOn": {
+    "description": "Heading over other artists' albums in the Library that this artist has songs on"
+  },
+  "libraryArtistFavorites": "Favorites",
+  "@libraryArtistFavorites": {
+    "description": "Heading over the favorite artists at the top of the Library's artist list"
+  },
+  "libraryArtistNewestAlbum": "Newest Album",
+  "@libraryArtistNewestAlbum": {
+    "description": "Over the newest of an artist's albums in the Library"
+  },
+  "libraryArtistSelectSongs": "Select Songs",
+  "@libraryArtistSelectSongs": {
+    "description": "Menu item on a Library artist's page that lists their songs ready to pick several"
+  },
+  "libraryArtistSortAlbums": "Sort Albums",
+  "@libraryArtistSortAlbums": {
+    "description": "Menu item on a Library artist's page that opens the choice of album order, and that choice's title"
+  },
+  "libraryArtistSortName": "Name",
+  "@libraryArtistSortName": {
+    "description": "Order of the Library's artist list: by name"
+  },
+  "libraryArtistSortSongs": "Most Songs",
+  "@libraryArtistSortSongs": {
+    "description": "Order of the Library's artist list: the artists with the most songs first"
+  },
+  "libraryArtistsEmptyTitle": "No artists yet",
+  "@libraryArtistsEmptyTitle": {
+    "description": "Title of the empty Library artists page on a phone"
+  },
+  "libraryEmptySongsMessage": "Download songs or add a music folder to fill your Library.",
+  "@libraryEmptySongsMessage": {
+    "description": "Message of the empty Library songs and albums pages on a phone"
+  },
+  "libraryEmptySongsTitle": "No songs yet",
+  "@libraryEmptySongsTitle": {
+    "description": "Title of the empty Library songs page on a phone"
+  },
+  "listeningStatsRemoveSong": "Remove from statistics",
+  "@listeningStatsRemoveSong": {
+    "description": "Menu item and dialog title: takes one song out of the listening statistics of the days shown"
+  },
+  "listeningStatsRemoveSongMessage": "Delete the listening time and plays of “{title}” ({period})? The song itself is kept.",
+  "@listeningStatsRemoveSongMessage": {
+    "description": "Question before a song leaves the listening statistics; period names the days, such as Last 7 days or 29 Dec",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "lockLookBackgroundHint": "Fills the page behind everything else",
+  "@lockLookBackgroundHint": {
+    "description": "Hint before a picture is chosen as the background of a lock screen"
+  },
+  "lockLookCrowded": "Little room is left. Move or shrink a part",
+  "@lockLookCrowded": {
+    "description": "Message when a new part covers others because nothing is free"
+  },
+  "lockLookNotHere": "This is a lock screen. It works on Android and on computers.",
+  "@lockLookNotHere": {
+    "description": "Message when a shared lock screen is opened on an iPhone or a TV, which cannot show it"
+  },
+  "lockLookOpenFile": "Open a design file",
+  "@lockLookOpenFile": {
+    "description": "Menu item that adds a lock screen or a player someone shared as a file"
+  },
+  "lockLookPageLyrics": "Lyrics on the page",
+  "@lockLookPageLyrics": {
+    "description": "Part of a lock screen: the lyrics always show on it"
+  },
+  "lockLookShareTitle": "Share this design",
+  "@lockLookShareTitle": {
+    "description": "Button and title of the dialog that saves a lock screen people made as a file for someone else"
+  },
+  "lockLookStickerHint": "Tap a picture to put it on the page",
+  "@lockLookStickerHint": {
+    "description": "Hint before a picture is put on a lock screen"
+  },
+  "lockLookThickness": "Thickness",
+  "@lockLookThickness": {
+    "description": "Name of a slider for how thick the clock's digits are"
+  },
+  "lockLooks": "Lock screens",
+  "@lockLooks": {
+    "description": "Title of the page with the lock screens to choose from"
+  },
+  "lockLooksIdle": "Idle screens",
+  "@lockLooksIdle": {
+    "description": "Title of the page with the screens a computer shows while nobody uses it"
+  },
+  "lyricsPickerPlayToCheck": "Play the song to check the timing.",
+  "@lyricsPickerPlayToCheck": {
+    "description": "Note over a preview of synced lyrics, which has a play button below it"
+  },
+  "lyricsPickerReplaceMessage": "This replaces the lyrics saved with the song, including your own edits.",
+  "@lyricsPickerReplaceMessage": {
+    "description": "Note above Save lyrics when the song already has lyrics"
+  },
+  "lyricsPickerSave": "Save lyrics",
+  "@lyricsPickerSave": {
+    "description": "Button that writes the lyrics on show into the song file. Nothing is written before it"
+  },
+  "lyricsPickerUntimed": "No timing, so they will not follow the song.",
+  "@lyricsPickerUntimed": {
+    "description": "Note over a preview of lyrics without timestamps"
+  },
+  "lyricsPickerUse": "Use these lyrics",
+  "@lyricsPickerUse": {
+    "description": "Button that takes the lyrics on show over without writing the song file, such as into the metadata form"
+  },
+  "lyricsReviewHint": "Nothing is saved yet. Tap a song to read its lyrics or choose others.",
+  "@lyricsReviewHint": {
+    "description": "Note over the list of lyrics found for several songs"
+  },
+  "lyricsReviewSave": "Save lyrics ({count})",
+  "@lyricsReviewSave": {
+    "description": "Button that saves the found lyrics of the songs switched on",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lyricsReviewTitle": "Check the lyrics",
+  "@lyricsReviewTitle": {
+    "description": "Title of the list of lyrics found for several songs, before they are saved"
+  },
+  "mornyeEditFiles": "Edit Files",
+  "@mornyeEditFiles": {
+    "description": "Button of the bar for picked songs: a menu of the tools that change their files"
+  },
+  "nowPlayingTranscript": "Transcript",
+  "playerLookAddWords": "Add words",
+  "@playerLookAddWords": {
+    "description": "Button that puts a few words on the player"
+  },
+  "playerLookAlign": "Align",
+  "@playerLookAlign": {
+    "description": "Changes the title between left, middle and right"
+  },
+  "playerLookArtOwn": "Your own",
+  "@playerLookArtOwn": {
+    "description": "Choice of a picture of one's own in place of every cover"
+  },
+  "playerLookBackground": "Background",
+  "@playerLookBackground": {
+    "description": "Uses a picture behind the whole player"
+  },
+  "playerLookBackgroundHint": "Fills the page behind the player",
+  "@playerLookBackgroundHint": {
+    "description": "Explains the Background choice before a picture is chosen"
+  },
+  "playerLookBlur": "Blur",
+  "@playerLookBlur": {
+    "description": "Slider: how blurred the background picture is"
+  },
+  "playerLookCenter": "Center",
+  "@playerLookCenter": {
+    "description": "Text in the middle"
+  },
+  "playerLookCustomize": "Customize",
+  "@playerLookCustomize": {
+    "description": "Button that opens a player to change its parts"
+  },
+  "playerLookDragHint": "Drag any part. Pull its corner to make it larger",
+  "@playerLookDragHint": {
+    "description": "Line under the player while it is changed on a tablet"
+  },
+  "playerLookDragHintWheel": "Drag any part. Pull its corner to make it larger, or turn the wheel",
+  "@playerLookDragHintWheel": {
+    "description": "Line under the player while it is changed on a computer with a mouse"
+  },
+  "playerLookEditWords": "Edit words",
+  "@playerLookEditWords": {
+    "description": "Button that changes words on the player"
+  },
+  "playerLookFade": "Fade",
+  "@playerLookFade": {
+    "description": "Slider: how far the background picture fades into the page"
+  },
+  "playerLookFileFailed": "There is no player in this file",
+  "@playerLookFileFailed": {
+    "description": "Message when an opened file holds no player design or is damaged"
+  },
+  "playerLookFileNewer": "This player needs a newer version of Mornye",
+  "@playerLookFileNewer": {
+    "description": "Message when a shared player was made with a newer version of the app"
+  },
+  "playerLookFreeHint": "Choose Free to move the parts",
+  "@playerLookFreeHint": {
+    "description": "Message when a part is dragged in a layout with fixed places"
+  },
+  "playerLookGone": "{name} is gone",
+  "@playerLookGone": {
+    "description": "Message after a player people made was deleted",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerLookIsReset": "{name} is back to its default",
+  "@playerLookIsReset": {
+    "description": "Message after Reset to default, with a button to undo it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerLookKept": "{name} is added. You can use it in the Material style.",
+  "@playerLookKept": {
+    "description": "Message after a player file was opened while the Cupertino style is on, which cannot show it. Material is the name of the other style",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerLookLarge": "Large",
+  "@playerLookLarge": {
+    "description": "A layout with large parts, and a large timeline or large buttons"
+  },
+  "playerLookLayoutFree": "Free",
+  "@playerLookLayoutFree": {
+    "description": "Layout in which people move every part themselves"
+  },
+  "playerLookLeft": "Left",
+  "@playerLookLeft": {
+    "description": "Text aligned left"
+  },
+  "playerLookLeftHand": "Left hand",
+  "@playerLookLeftHand": {
+    "description": "Puts the controls of the Side layout on the left"
+  },
+  "playerLookLying": "Lying",
+  "@playerLookLying": {
+    "description": "The timeline runs from side to side"
+  },
+  "playerLookMadeBy": "Made by {name}",
+  "@playerLookMadeBy": {
+    "description": "Line under the name of a player that someone else made",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerLookMaker": "Made by",
+  "@playerLookMaker": {
+    "description": "Label of the field for the name of the person who made a player, before it is shared"
+  },
+  "playerLookMine": "My {name}",
+  "@playerLookMine": {
+    "description": "Name of a player made from a ready one, for example My Turntable",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playerLookMineNumber": "My {name} {number}",
+  "@playerLookMineNumber": {
+    "description": "Name of the second and later players made from one ready player, for example My Turntable 2",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "playerLookMoveParts": "Move parts",
+  "@playerLookMoveParts": {
+    "description": "Opens the larger view in which parts are dragged, and its title"
+  },
+  "playerLookNameQueue": "Queue",
+  "@playerLookNameQueue": {
+    "description": "Name of a player that shows the list of songs, and of its layout"
+  },
+  "playerLookOnCover": "On the cover",
+  "@playerLookOnCover": {
+    "description": "Uses a picture in place of every song's cover"
+  },
+  "playerLookOnCoverHint": "Takes the place of the song's cover, on a record too",
+  "@playerLookOnCoverHint": {
+    "description": "Explains the On the cover choice"
+  },
+  "playerLookOpenFile": "Open a player file",
+  "@playerLookOpenFile": {
+    "description": "Menu item that adds a player someone shared as a file"
+  },
+  "playerLookPartLyricLine": "Lyric line",
+  "@playerLookPartLyricLine": {
+    "description": "A part of the player: the line that is being sung"
+  },
+  "playerLookPartNextSong": "Next song",
+  "@playerLookPartNextSong": {
+    "description": "A part of the player: the song that plays next"
+  },
+  "playerLookPartQuality": "Quality",
+  "@playerLookPartQuality": {
+    "description": "A part of the player: the song's sound format"
+  },
+  "playerLookPartRepeat": "Repeat",
+  "@playerLookPartRepeat": {
+    "description": "A part of the player: the repeat button"
+  },
+  "playerLookPartShuffle": "Shuffle",
+  "@playerLookPartShuffle": {
+    "description": "A part of the player: the shuffle button"
+  },
+  "playerLookPartVolume": "Volume bar",
+  "@playerLookPartVolume": {
+    "description": "A part of the player: the bar that sets the volume"
+  },
+  "playerLookPicture": "Picture",
+  "@playerLookPicture": {
+    "description": "A vinyl disc printed with the cover, and a picture people add to a player"
+  },
+  "playerLookPictureFailed": "This picture could not be opened",
+  "@playerLookPictureFailed": {
+    "description": "Message when a chosen picture cannot be read"
+  },
+  "playerLookPlayers": "Players",
+  "@playerLookPlayers": {
+    "description": "Title of the page with the players to choose from"
+  },
+  "playerLookReset": "Reset to default",
+  "@playerLookReset": {
+    "description": "Button that makes a player or lock screen people changed look as it did at first"
+  },
+  "playerLookRight": "Right",
+  "@playerLookRight": {
+    "description": "Text aligned right"
+  },
+  "playerLookRightHand": "Right hand",
+  "@playerLookRightHand": {
+    "description": "Puts the controls of the Side layout on the right"
+  },
+  "playerLookRow": "Row",
+  "@playerLookRow": {
+    "description": "The buttons stand side by side"
+  },
+  "playerLookSampleArtist": "Artist",
+  "@playerLookSampleArtist": {
+    "description": "Stands for a song's artist in a player while nothing plays"
+  },
+  "playerLookSampleTitle": "Song title",
+  "@playerLookSampleTitle": {
+    "description": "Stands for a song's title in a player while nothing plays"
+  },
+  "playerLookSharePictures": "Your pictures go with it",
+  "@playerLookSharePictures": {
+    "description": "Note before a player is shared: the file holds the person's own pictures too"
+  },
+  "playerLookShareTitle": "Share this player",
+  "@playerLookShareTitle": {
+    "description": "Button and title of the dialog that saves a player people made as a file for someone else"
+  },
+  "playerLookSize": "Size",
+  "@playerLookSize": {
+    "description": "Slider: how large the background picture is"
+  },
+  "playerLookSongCover": "The song's own cover",
+  "@playerLookSongCover": {
+    "description": "Goes back from one's own picture to the covers of the songs"
+  },
+  "playerLookStanding": "Standing",
+  "@playerLookStanding": {
+    "description": "The timeline or the buttons run from top to bottom"
+  },
+  "playerLookSticker": "Sticker",
+  "@playerLookSticker": {
+    "description": "Lays a picture on the player; also a style with a white rim"
+  },
+  "playerLookStickerHint": "Tap a picture to put it on the player",
+  "@playerLookStickerHint": {
+    "description": "Explains the Sticker choice before a picture is chosen"
+  },
+  "playerLookStyle": "Style",
+  "@playerLookStyle": {
+    "description": "Goes from moving a part back to its styles"
+  },
+  "playerLookSurprise": "Surprise me",
+  "@playerLookSurprise": {
+    "description": "Button with a die that mixes a player by chance"
+  },
+  "playerLookTabButtons": "Buttons",
+  "@playerLookTabButtons": {
+    "description": "Section of the player editor, and the part itself: previous, play and next"
+  },
+  "playerLookTabColor": "Color",
+  "@playerLookTabColor": {
+    "description": "Section of the player editor: where the player's colors come from"
+  },
+  "playerLookTabCover": "Cover",
+  "@playerLookTabCover": {
+    "description": "Section of the player editor, and the part itself: the song's cover"
+  },
+  "playerLookTabLayout": "Layout",
+  "@playerLookTabLayout": {
+    "description": "Section of the player editor: how the player is arranged"
+  },
+  "playerLookTabParts": "Parts",
+  "@playerLookTabParts": {
+    "description": "Section of the player editor: what else the player shows"
+  },
+  "playerLookTabPictures": "Pictures",
+  "@playerLookTabPictures": {
+    "description": "Section of the player editor: people's own pictures"
+  },
+  "playerLookTabTimeline": "Timeline",
+  "@playerLookTabTimeline": {
+    "description": "Section of the player editor, and the part itself: the line that shows and changes the position in the song"
+  },
+  "playerLookTabTitle": "Title",
+  "@playerLookTabTitle": {
+    "description": "Section of the player editor, and the part itself: the song's title"
+  },
+  "playerLookTinted": "Tinted",
+  "@playerLookTinted": {
+    "description": "Draws the background picture in the player's color"
+  },
+  "playerLookToBack": "To back",
+  "@playerLookToBack": {
+    "description": "Puts a part under all others"
+  },
+  "playerLookToFront": "To front",
+  "@playerLookToFront": {
+    "description": "Puts a part over all others"
+  },
+  "playerLookTurn": "Turn",
+  "@playerLookTurn": {
+    "description": "Turns a part of the player"
+  },
+  "playerLookUse": "Use",
+  "@playerLookUse": {
+    "description": "Button that makes the shown player the one the app uses"
+  },
+  "playerLookWords": "Words",
+  "@playerLookWords": {
+    "description": "A few words of one's own on the player"
+  },
+  "playerLookYourWords": "Your words",
+  "@playerLookYourWords": {
+    "description": "Title of the dialog in which words for the player are written"
+  },
+  "radioYourStationsEmptyTitle": "No saved stations yet",
+  "@radioYourStationsEmptyTitle": {
+    "description": "Title of the note shown on a phone while the listener has saved no station"
+  },
+  "recognizeKeptShort": "Send it again when you're back online.",
+  "@recognizeKeptShort": {
+    "description": "Short form of recognizeKeptMessage for a small sheet, over the Send Again button"
+  },
+  "selectionFindLyrics": "Find lyrics",
+  "@selectionFindLyrics": {
+    "description": "Action for selected songs, and the title of its dialogs: look up lyrics online for the songs that have none"
+  },
+  "songMixerDirection": "Slider direction",
+  "@songMixerDirection": {
+    "description": "Mixer setting: whether its sliders run sideways or up and down, with songMixerHorizontal and songMixerVertical"
+  },
+  "songMixerHorizontal": "Horizontal",
+  "@songMixerHorizontal": {
+    "description": "Choice under songMixerDirection: the sliders run sideways"
+  },
+  "songMixerJoin": "One slider for the music",
+  "@songMixerJoin": {
+    "description": "Button of the mixer: joins the sliders of the instruments into one"
+  },
+  "songMixerMusicOnly": "Music only",
+  "@songMixerMusicOnly": {
+    "description": "Mixer choice: without the singer. Short, one of three beside each other"
+  },
+  "songMixerPreparing": "Taking the song apart",
+  "@songMixerPreparing": {
+    "description": "Shown in the mixer until the singer and the music can be turned down on their own"
+  },
+  "songMixerSetting": "Mixer in the lyrics menu",
+  "@songMixerSetting": {
+    "description": "Playback setting: puts the mixer into the menu beside the lyrics"
+  },
+  "songMixerSettingHint": "Turn the singer or the music down while a song plays",
+  "@songMixerSettingHint": {
+    "description": "Subtitle of the mixer setting"
+  },
+  "songMixerSplit": "Split the music",
+  "@songMixerSplit": {
+    "description": "Button of the mixer: gives the drums, the bass and the other instruments a slider each"
+  },
+  "songMixerTitle": "Vocals and instruments",
+  "@songMixerTitle": {
+    "description": "Row of the player's lyrics menu that opens the mixer, and the name of the button where it opens nothing else"
+  },
+  "songMixerUnavailable": "This song can't be taken apart",
+  "@songMixerUnavailable": {
+    "description": "Shown in the mixer for a live stream or protected audio"
+  },
+  "songMixerVertical": "Vertical",
+  "@songMixerVertical": {
+    "description": "Choice under songMixerDirection: the sliders run up and down"
+  },
+  "songMixerVocalsOnly": "Vocals only",
+  "@songMixerVocalsOnly": {
+    "description": "Mixer choice: without the music. Short, one of three beside each other"
+  },
+  "songMixerWhole": "Whole song",
+  "@songMixerWhole": {
+    "description": "Mixer choice: singer and music as they were mixed. Short, one of three beside each other"
+  },
+  "songPartBass": "Bass",
+  "@songPartBass": {
+    "description": "Name of the slider for the bass, the instrument, in the mixer. Short"
+  },
+  "songPartDrums": "Drums",
+  "@songPartDrums": {
+    "description": "Name of the slider for the drums in the mixer. Short"
+  },
+  "songPartMusic": "Music",
+  "@songPartMusic": {
+    "description": "Name of the slider for everything but the singer in the mixer"
+  },
+  "songPartOther": "Other",
+  "@songPartOther": {
+    "description": "Name of the slider for all other instruments in the mixer. Short"
+  },
+  "songPartVocals": "Vocals",
+  "@songPartVocals": {
+    "description": "Name of the slider for the singer in the mixer"
+  },
+  "songPartsAbout": "The singer, the drums, the bass and the rest get a slider each. That needs a model, which is downloaded once.",
+  "@songPartsAbout": {
+    "description": "Explains the model where nothing else can take a song apart"
+  },
+  "songPartsAddAbout": "The drums, the bass and the other instruments get a slider each. That needs a model, which is downloaded once.",
+  "@songPartsAddAbout": {
+    "description": "Explains the model where the vocals and the music can already be mixed"
+  },
+  "songPartsAddTitle": "Split the music too",
+  "@songPartsAddTitle": {
+    "description": "Title of the sheet that offers the model where the vocals and the music can already be mixed"
+  },
+  "songPartsAll": "Vocals, drums, bass and other",
+  "@songPartsAll": {
+    "description": "Settings row: the model tells all four parts apart"
+  },
+  "songPartsBuiltIn": "Vocals and music",
+  "@songPartsBuiltIn": {
+    "description": "Settings row: the system tells the vocals from the music"
+  },
+  "songPartsBuiltInInfo": "Built in, made by Apple",
+  "@songPartsBuiltInInfo": {
+    "description": "Subtitle of the row for what the system can do by itself"
+  },
+  "songPartsChecking": "Checking how fast this device is",
+  "@songPartsChecking": {
+    "description": "While the downloaded model is tried"
+  },
+  "songPartsDelete": "Delete the model",
+  "@songPartsDelete": {
+    "description": "Button and question that remove the downloaded model"
+  },
+  "songPartsDeleteInfo": "You can download it again at any time.",
+  "@songPartsDeleteInfo": {
+    "description": "In the question before the model is removed"
+  },
+  "songPartsFailed": "Could not download the model. Check your connection and free space.",
+  "@songPartsFailed": {
+    "description": "The download did not finish"
+  },
+  "songPartsHeader": "Parts of a song",
+  "@songPartsHeader": {
+    "description": "Heading in Settings over what can take a song apart"
+  },
+  "songPartsHide": "Hide",
+  "@songPartsHide": {
+    "description": "Button that closes the sheet while the download goes on"
+  },
+  "songPartsLoading": "Keep listening. The sliders open when it is done.",
+  "@songPartsLoading": {
+    "description": "In place of the explanation while the model downloads"
+  },
+  "songPartsNeedsModel": "Needs a model, {size}",
+  "@songPartsNeedsModel": {
+    "description": "Subtitle of the row for the model before it is downloaded",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "songPartsNote": "Offered because this device is fast enough. Your songs never leave it.",
+  "@songPartsNote": {
+    "description": "Under the rows in Settings, on devices that may use the model"
+  },
+  "songPartsPrivate": "{size} · Your songs never leave this device",
+  "@songPartsPrivate": {
+    "description": "Under the download button. {size} is the size of the download",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "songPartsSlow": "This device is not fast enough for the model, so it was deleted again.",
+  "@songPartsSlow": {
+    "description": "The model was tried, and it works slower than songs play"
+  },
+  "songPartsTitle": "Mix the song yourself",
+  "@songPartsTitle": {
+    "description": "Title of the sheet that offers the model where nothing else can take a song apart"
+  },
+  "wordTimingDownloading": "Downloading, {percent}%",
+  "@wordTimingDownloading": {
+    "description": "Progress of the language download on the lyrics menu row",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "wordTimingOnDevice": "{size} on this device",
+  "@wordTimingOnDevice": {
+    "description": "Room a downloaded language takes, such as 36.9 MB",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
   }
 }

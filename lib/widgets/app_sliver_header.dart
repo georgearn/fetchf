@@ -259,7 +259,6 @@ class AppSliverHeader extends StatelessWidget {
         actions.isEmpty ||
         actions.any(
           (action) =>
-              action is HeaderPassingAction ||
               action is HeaderToolbarGroup ||
               action is HeaderToolbarActions ||
               action is HeaderCircleButton ||
@@ -285,7 +284,7 @@ class AppSliverHeader extends StatelessWidget {
     if (_showLeading && MornyePageSheetScope.maybeOf(context) != null) {
       return MornyePageSheetHeader(
         title: title,
-        actions: _barActions(actions),
+        actions: actions,
         alignToContent: alignToContent,
       );
     }
@@ -649,7 +648,7 @@ class AppSliverHeader extends StatelessWidget {
             onPressed: onBack ?? () => Navigator.pop(context),
             leavesPage: onBack == null,
           )
-        : BarDiscTarget(
+        : _BackTarget(
             enabled: barGlass && ownLeading == null,
             inset: tokens.gapLg,
             child: Padding(
@@ -690,9 +689,6 @@ class AppSliverHeader extends StatelessWidget {
         leading: leadingButton,
       );
     }
-    // As in iOS, the large title leaves with the page and a small one comes
-    // in at the middle of the bar.
-    final centersSmallTitle = barGlass;
     final header = SliverAppBar(
       expandedHeight: maxHeight,
       collapsedHeight: kToolbarHeight,
@@ -709,21 +705,13 @@ class AppSliverHeader extends StatelessWidget {
           : kToolbarHeight + edgeInset,
       leading: leadingButton,
       actionsPadding: EdgeInsetsDirectional.only(
-        // Without a way back at its start, a tablet's bar ends with the
-        // content of its page.
-        end: !showLeading && MornyeTabletScope.maybeOf(context) != null
-            ? mornyePageMargin() + contentOffset
-            : barGlass
-            ? tokens.gapLg
-            : edgeInset,
+        end: barGlass ? tokens.gapLg : edgeInset,
       ),
       actions: barGlass
           ? _barActions(actions)
           : refreshed
           ? barActions(context, actions)
           : actions,
-      centerTitle: centersSmallTitle ? true : null,
-      title: centersSmallTitle ? _SmallBarTitle(title) : null,
       flexibleSpace: LayoutBuilder(
         builder: (context, constraints) {
           // SliverAppBar adds the platform's actual top safe-area inset to its
@@ -741,7 +729,7 @@ class AppSliverHeader extends StatelessWidget {
           final expandRatio = extentDelta > 0
               ? ((currentExtent - minExtent) / extentDelta).clamp(0.0, 1.0)
               : 0.0;
-          final leftPadding = showLeading && !centersSmallTitle
+          final leftPadding = showLeading
               ? (_leadingClearance + edgeInset) -
                     (((_leadingClearance + edgeInset) - contentMargin) *
                         expandRatio)
@@ -798,13 +786,7 @@ class AppSliverHeader extends StatelessWidget {
           // the expanded title during intermediate collapse frames so scrolling
           // does not rebuild the GPU glyph atlas at a new font size each frame.
           final Widget titleWidget;
-          if (centersSmallTitle) {
-            titleWidget = Opacity(
-              opacity: _SmallBarTitle.largeOpacity(expandRatio),
-              alwaysIncludeSemantics: expandRatio > 0.001,
-              child: titleText(expandedTitleStyle),
-            );
-          } else if (expandRatio <= 0.001) {
+          if (expandRatio <= 0.001) {
             titleWidget = titleText(collapsedTitleStyle);
           } else if (expandRatio >= 0.999) {
             titleWidget = titleText(expandedTitleStyle);
@@ -1359,60 +1341,10 @@ class _BarGlass extends StatelessWidget {
   );
 }
 
-/// The small title in the middle of a Mornye phone's bar. It comes in once
-/// the large title under it has faded on its way behind the bar.
-class _SmallBarTitle extends StatelessWidget {
-  const _SmallBarTitle(this.title);
-
-  final String title;
-
-  /// How visible the large title is while [ratio] of its room is still open.
-  static double largeOpacity(double ratio) =>
-      const Interval(0.45, 0.85).transform(ratio);
-
-  static double _smallOpacity(double ratio) =>
-      1 - const Interval(0, 0.3).transform(ratio);
-
-  @override
-  Widget build(BuildContext context) {
-    final space = context
-        .dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
-    final room = space == null ? 0.0 : space.maxExtent - space.minExtent;
-    final ratio = room > 0
-        ? ((space!.currentExtent - space.minExtent) / room).clamp(0.0, 1.0)
-        : 0.0;
-    final opacity = _smallOpacity(ratio);
-    if (opacity == 0) return const SizedBox.shrink();
-    return ExcludeSemantics(
-      // The large title speaks until it is gone.
-      excluding: ratio > 0.001,
-      child: Semantics(
-        header: true,
-        child: Opacity(
-          opacity: opacity,
-          child: Text(
-            title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: Theme.of(context).textTheme.titleLarge?.fontFamily,
-              fontSize: context.tokens.headerCollapsedTitleSize,
-              fontWeight: FontWeight.w600,
-              letterSpacing: -0.4,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A slot with one of Mornye's 44 pt glass discs, such as a bar's back: its
-/// tap target and semantic box grow to 48 dp around the disc as drawn.
-class BarDiscTarget extends SingleChildRenderObjectWidget {
-  const BarDiscTarget({
-    super.key,
+/// The leading slot of a bar with Mornye's 44 pt glass back: its tap target
+/// and semantic box grow to 48 dp around the disc, which stays as drawn.
+class _BackTarget extends SingleChildRenderObjectWidget {
+  const _BackTarget({
     required this.enabled,
     required this.inset,
     required super.child,
@@ -1424,20 +1356,20 @@ class BarDiscTarget extends SingleChildRenderObjectWidget {
   final double inset;
 
   @override
-  RenderObject createRenderObject(BuildContext context) =>
-      _RenderBarDiscTarget(enabled, inset, Directionality.of(context));
+  _RenderBackTarget createRenderObject(BuildContext context) =>
+      _RenderBackTarget(enabled, inset, Directionality.of(context));
 
   @override
-  void updateRenderObject(BuildContext context, RenderObject renderObject) {
-    (renderObject as _RenderBarDiscTarget)
+  void updateRenderObject(BuildContext context, _RenderBackTarget target) {
+    target
       ..enabled = enabled
       ..inset = inset
       ..textDirection = Directionality.of(context);
   }
 }
 
-class _RenderBarDiscTarget extends RenderProxyBox {
-  _RenderBarDiscTarget(this._enabled, this._inset, this._textDirection);
+class _RenderBackTarget extends RenderProxyBox {
+  _RenderBackTarget(this._enabled, this._inset, this._textDirection);
 
   bool _enabled;
   set enabled(bool value) {

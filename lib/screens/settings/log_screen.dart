@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
-import 'package:mornye/theme/mornye_icons.dart';
 import 'package:mornye/widgets/app_alert_dialog.dart';
 import 'package:mornye/widgets/app_bottom_sheet.dart';
 import 'package:mornye/widgets/app_content_card.dart';
@@ -448,13 +447,6 @@ class _LogScreenState extends State<LogScreen> {
                           setState(() => _selectedLevel = _levels[index]),
                       note: context.l10n.logFilterBySeverity,
                     )
-                  else if (context.isMornye && !isDesktopPlatform)
-                    SettingsItem(
-                      icon: Icons.filter_list,
-                      title: context.l10n.logFilterLevel,
-                      subtitle: _levelLabel(context, _selectedLevel),
-                      onTap: () => _showLevelPicker(context),
-                    )
                   else
                     Padding(
                       padding: settingsRowPadding(
@@ -518,10 +510,7 @@ class _LogScreenState extends State<LogScreen> {
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                Icon(
-                                  context.adaptiveIcon(Icons.arrow_drop_down),
-                                  size: 20,
-                                ),
+                                const Icon(Icons.arrow_drop_down, size: 20),
                               ],
                             ),
                           ),
@@ -529,7 +518,6 @@ class _LogScreenState extends State<LogScreen> {
                       ),
                     ),
                   if (context.isMornye &&
-                      isDesktopPlatform &&
                       !MornyeSettingsForm.of(context) &&
                       !MornyeSettingsTheme.desktopList(context))
                     Divider(
@@ -541,10 +529,7 @@ class _LogScreenState extends State<LogScreen> {
                   Padding(
                     padding: settingsRowPadding(
                       context,
-                      EdgeInsets.symmetric(
-                        horizontal: context.isMornye ? 16 : 20,
-                        vertical: 12,
-                      ),
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                     ),
                     child: AppSearchField(
                       compact:
