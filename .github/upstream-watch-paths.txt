@@ -70,3 +70,11 @@ android/app/src/main/res/values-in/download_strings.xml
 android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerContainer.kt
 android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerDecrypt.kt
 android/app/src/main/kotlin/com/zarz/mornye/NativeFinalizerFFmpeg.kt
+lib/providers/download_queue_provider_verification.dart
+lib/providers/download_queue_policy.dart
+lib/services/download_retry_backoff.dart
+lib/services/download_scheduler.dart
+lib/services/backend_network_watch.dart
+lib/providers/download_run_songs.dart
+lib/services/outside/notice.dart
+lib/services/download_container_finalizer.dart
